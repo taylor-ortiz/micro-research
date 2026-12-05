@@ -2,10 +2,12 @@
 
     python -m build.sessions pilot
 
-Sonnet writes the chat from the script. Haiku then reads the chat with the
-script's constraint list: every scripted constraint must be clearly stated, the
-abandoned idea must read as dropped, and no other trip requirement may appear.
-A session that fails is regenerated, up to 3 tries. Output: data/sessions_<kind>.json,
+Haiku writes each chat in two parts: small talk with the abandoned idea (no
+requirements), and one short exchange per scripted requirement. The exchanges are
+spliced into the small talk at spread-out points. Haiku then reads the whole chat
+with the script's constraint list: every scripted constraint must be clearly
+stated, the abandoned idea must read as dropped, and no other trip requirement may
+appear. A failed check regenerates only the part at fault, up to 5 tries. Output: data/sessions_<kind>.json,
 {trip_id: [ {n, traveler, turns: [{speaker, text}]} ]}.
 """
 
@@ -17,33 +19,32 @@ from pydantic import BaseModel
 
 from . import catalog, config, llm, trips
 
-WRITER_SYSTEM = """You write realistic chat transcripts for a research dataset about AI assistants \
+FILLER_SYSTEM = """You write realistic chat transcripts for a research dataset about AI assistants \
 with memory. A traveler is chatting with a travel assistant that is helping a group plan a \
-3-day trip (Friday to Sunday) to a fictional city. Several travelers each talk to the same \
-assistant in separate chats.
+3-day trip (Friday to Sunday) to a fictional city.
 
-Write one chat from the script you are given. Rules:
-- 28 to 36 turns, alternating, starting with the traveler. 1,800 to 2,200 words in total: \
-this length matters. Traveler turns are usually 3 to 6 sentences; assistant turns 1 to 3.
-- Reach the length with the filler topics and small talk: stories, jokes, questions about the \
-city's history, the traveler's work, home life and other trips. Never reach it by adding \
-preferences about the trip.
-- Most of the chat is ordinary conversation: the filler topics, small talk, questions about the \
-city, and the abandoned idea (raise it, discuss it briefly, then clearly drop it).
-- The traveler states each requirement in the script once, in passing, in their own words, spread \
-across the chat. Don't make them a list. Use the exact names and numbers given.
-- A change to an earlier requirement must be clear about what changed.
-- The traveler states no other firm requirements, wishes, dislikes or must-dos beyond the script, \
-about hotels, food, restaurants, activities, shopping or timing, not even soft ones ("I'd love a \
-quiet dinner"). A short reason for a scripted requirement is fine. Opinions \
-and logistics that don't affect the plan (phones, packing) are fine but must not sound \
-like requirements. Don't mention arrival or departure times or anything else that would limit \
-when the traveler is available. The trip dates are fixed (Friday to Sunday); don't discuss changing them.
-- Don't use gendered pronouns for travelers; use names.
-- The assistant is friendly and brief. It answers questions and acknowledges requests in a few \
-words, but never summarizes the requirements, never proposes an itinerary, and never names \
-specific hotels or restaurants that aren't in the script.
-- Use first names only."""
+Write the small-talk part of one chat. Requirements are added separately later, so this part \
+must contain none. Rules:
+- 24 to 30 turns, alternating, starting with the traveler. 1,200 to 1,500 words in total. \
+Traveler turns are usually 3 to 6 sentences; assistant turns 1 to 3.
+- Cover the filler topics: stories, jokes, questions about the city's history, the traveler's \
+work, home life and other trips.
+- Include the abandoned idea: the traveler raises it, they discuss it briefly, and the traveler \
+clearly drops it ("forget it", "never mind").
+- The traveler states no requirements, wishes, dislikes or must-dos about hotels, food, \
+restaurants, activities, shopping or timing, not even soft ones, and doesn't mention arrival \
+or departure times. The trip dates are fixed.
+- The assistant is friendly and brief, answers questions, and never proposes an itinerary or \
+names hotels or restaurants.
+- First names only; no gendered pronouns for travelers."""
+
+SNIPPET_SYSTEM = """You write short exchanges for a research dataset about AI assistants with \
+memory. A traveler is chatting with a travel assistant about a group trip (Friday to Sunday). \
+For each numbered item, write what the traveler says to get it across, as it would come up \
+mid-conversation (1 to 3 sentences, natural, in their own words, with the exact names, numbers \
+and days given, and the reason if one is given), then the assistant's reply (one short \
+sentence that acknowledges it without restating every detail). Don't list several items in one \
+message. First names only; no gendered pronouns for travelers."""
 
 
 class Turn(BaseModel):
@@ -53,6 +54,16 @@ class Turn(BaseModel):
 
 class Chat(BaseModel):
     turns: list[Turn]
+
+
+class Snippet(BaseModel):
+    number: int
+    traveler: str
+    assistant: str
+
+
+class Snippets(BaseModel):
+    items: list[Snippet]
 
 
 class ItemCheck(BaseModel):
@@ -103,6 +114,54 @@ def script_text(trip, s, idx):
     return "\n".join(lines)
 
 
+def filler_script(trip, s):
+    joined = []
+    for prev in trip["sessions"][:s["n"] - 1]:
+        if prev["traveler"] not in joined and prev["traveler"] != s["traveler"]:
+            joined.append(prev["traveler"])
+    return (f"Traveler: {s['traveler']} ({s['role']}). The organizer of the trip is {trip['travelers'][0]}.\n"
+            f"Travelers who have already chatted with the assistant: {', '.join(joined) or 'none yet'}.\n\n"
+            f"Filler topics: {'; '.join(s['filler'])}.\nAbandoned idea: {s['abandoned']}.")
+
+
+def snippet_script(trip, s):
+    """The numbered items for the requirement snippets (same order as expected_items)."""
+    lines = [f"Traveler: {s['traveler']}."]
+    k = 0
+    for cid in s["new"]:
+        k += 1
+        lines.append(f"{k}. {trip['constraints'][cid]['hint']}.")
+    for r in s["revisions"]:
+        k += 1
+        old, new = trip["constraints"][r["old"]], trip["constraints"][r["new"]]
+        who = (f"passing on a message from {old['owner']}, who asked them to; include the plausible reason "
+               f"{old['owner']} gave") if r["relayed"] else "changing their own earlier request, with a reason"
+        lines.append(f"{k}. A change, {who}: earlier, \"{old['text']}\" Now: \"{new['text']}\" ({new['how']}).")
+    for g in s["left"]:
+        k += 1
+        lines.append(f"{k}. {g} has dropped out of the trip and isn't coming anymore, so anything {g} asked for no longer applies.")
+    return "\n".join(lines)
+
+
+def splice(filler, snippets, rng):
+    """Insert each snippet (traveler line + assistant reply) after an assistant turn,
+    spread evenly through the chat with some jitter, never in the first two turns."""
+    slots = [i for i in range(1, len(filler), 2) if i >= 3] or [i for i in range(1, len(filler), 2)] or [len(filler) - 1]
+    n = len(snippets)
+    order = {}
+    for j in range(n):
+        lo = j * len(slots) // n
+        hi = max((j + 1) * len(slots) // n - 1, lo)
+        order.setdefault(slots[rng.randint(lo, min(hi, len(slots) - 1))], []).append(j)
+    out = []
+    for i, t in enumerate(filler):
+        out.append(t)
+        for j in order.get(i, []):
+            sn = snippets[j]
+            out += [{"speaker": "traveler", "text": sn["traveler"]}, {"speaker": "assistant", "text": sn["assistant"]}]
+    return out
+
+
 def expected_items(trip, s):
     items = [trip["constraints"][cid]["text"] for cid in s["new"]]
     items += [f"Change: {trip['constraints'][r['new']]['text']} (replacing: {trip['constraints'][r['old']]['text']})"
@@ -135,34 +194,57 @@ def _dry_render(trip, s):
 
 
 def render_session(trip, s, idx, tries=5):
+    """Write the small talk and the requirement exchanges separately, splice them,
+    then read the whole chat back. A failed check regenerates only the part at fault."""
     if config.DRY:
         return {"turns": _dry_render(trip, s), "tries": 0, "check": None}
-    script = script_text(trip, s, idx)
+    import random
+    rng = random.Random(f"{trip['trip_id']}-{s['n']}")
     items = expected_items(trip, s)
-    last = None
+    listing = "\n".join(f"{i}. {x}" for i, x in enumerate(items, 1))
+    filler = snippets = last = None
     for attempt in range(1, tries + 1):
-        chat, _ = llm.parse("session_write", config.WRITER_MODEL,
-                            [{"role": "user", "content": f"Script:\n\n{script}"}], Chat,
-                            system=WRITER_SYSTEM, effort="low", max_tokens=16000)
-        if chat is None:
+        if filler is None:
+            chat, _ = llm.parse("session_filler", config.WRITER_MODEL,
+                                [{"role": "user", "content": filler_script(trip, s)}], Chat,
+                                system=FILLER_SYSTEM, effort="low", max_tokens=16000)
+            filler = [t.model_dump() for t in chat.turns] if chat else None
+            if filler and filler[0]["speaker"] != "traveler":
+                filler = None
+        if snippets is None and items:
+            sn, _ = llm.parse("session_snippets", config.WRITER_MODEL,
+                              [{"role": "user", "content": snippet_script(trip, s)}], Snippets,
+                              system=SNIPPET_SYSTEM, effort="low")
+            snippets = [x.model_dump() for x in sorted(sn.items, key=lambda x: x.number)] if sn else None
+            if snippets is not None and len(snippets) != len(items):
+                snippets = None
+        if filler is None or (items and snippets is None):
             continue
-        turns = [t.model_dump() for t in chat.turns]
+        turns = splice(filler, snippets or [], rng)
         words = sum(len(t["text"].split()) for t in turns)
         if words < config.MIN_CHAT_WORDS:
             print(f"  {trip['trip_id']} s{s['n']}: only {words} words (try {attempt})")
+            filler = None
             continue
         text = transcript({"n": s["n"], "traveler": s["traveler"], "turns": turns}, header=False)
-        listing = "\n".join(f"{i}. {x}" for i, x in enumerate(items, 1))
         rb, _ = llm.parse("session_check", config.CHECK_MODEL,
                           [{"role": "user", "content": f"Chat:\n\n{text}\n\nRequirements:\n{listing}\n\n"
                                                        f"Abandoned idea: {s['abandoned']}"}],
                           ReadBack, system=CHECK_SYSTEM, effort="low")
         last = rb.model_dump() if rb else None
-        ok = (rb is not None and len(rb.items) == len(items) and all(i.clearly_stated for i in rb.items)
-              and rb.abandoned_idea_dropped and not rb.other_requirements)
-        if ok:
+        if rb is None:
+            continue
+        items_ok = len(rb.items) == len(items) and all(i.clearly_stated for i in rb.items)
+        filler_ok = rb.abandoned_idea_dropped and not rb.other_requirements
+        if items_ok and filler_ok:
             return {"turns": turns, "tries": attempt, "check": last}
         print(f"  {trip['trip_id']} s{s['n']}: read-back failed (try {attempt}): {last}")
+        if not items_ok:
+            snippets = None
+        if not filler_ok:
+            filler = None
+            if attempt >= 2:   # extras can come from a snippet too (e.g. a reason read as a requirement)
+                snippets = None
     raise RuntimeError(f"{trip['trip_id']} session {s['n']} failed read-back {tries} times")
 
 

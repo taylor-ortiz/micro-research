@@ -10,4 +10,5 @@ dependencies = [
     "pydantic>=2.13",
     "sentence-transformers>=5.1",
     "transformers>=4.57",
+    "torchvision>=0.20",
 ]
