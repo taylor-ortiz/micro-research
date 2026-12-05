@@ -1,0 +1,530 @@
+{
+ "log": {
+  "runs": 30,
+  "satisfaction": 0.8593380258086141,
+  "satisfaction_by_run": [
+   0.833,
+   0.833,
+   0.875,
+   0.875,
+   0.857,
+   0.857,
+   0.75,
+   0.75,
+   0.857,
+   0.857,
+   0.833,
+   0.833,
+   0.857,
+   0.857,
+   0.923,
+   0.923,
+   0.857,
+   0.857,
+   0.867,
+   0.933,
+   0.905,
+   0.905,
+   0.882,
+   0.882,
+   0.833,
+   0.889,
+   0.824,
+   0.824,
+   0.85,
+   0.9
+  ],
+  "success": 0,
+  "valid_plans": 30,
+  "live_constraints": 394,
+  "violated": 53,
+  "first_failure": {
+   "not_retrieved": 53
+  },
+  "lost_by_other_traveler": 0,
+  "revisions_missed": 0,
+  "unresolved_conflicts": 0,
+  "invalid_plan_problems": [],
+  "stale_kept": 0,
+  "memory_tokens": 1419.2666666666667,
+  "recall": {
+   "mean_share_recalled": 0.5582910792242578,
+   "failures": 282,
+   "by_cause": {
+    "stored_not_recalled": 282
+   },
+   "median_chats_until_failure": 0.0
+  },
+  "haiku_planner": {
+   "satisfaction": 0.8562642749407455,
+   "first_failure": {
+    "not_retrieved": 55,
+    "not_applied": 1
+   }
+  }
+ },
+ "mem0": {
+  "runs": 30,
+  "satisfaction": 0.9695216548157725,
+  "satisfaction_by_run": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.857,
+   0.923,
+   0.923,
+   0.929,
+   1.0,
+   0.933,
+   0.933,
+   0.952,
+   0.952,
+   1.0,
+   0.941,
+   1.0,
+   1.0,
+   1.0,
+   0.941,
+   0.9,
+   0.9
+  ],
+  "success": 18,
+  "valid_plans": 28,
+  "live_constraints": 394,
+  "violated": 15,
+  "first_failure": {
+   "not_retrieved": 11,
+   "not_applied": 4
+  },
+  "lost_by_other_traveler": 0,
+  "revisions_missed": 0,
+  "unresolved_conflicts": 0,
+  "invalid_plan_problems": [
+   "day 3 morning empty",
+   "day 3 morning empty"
+  ],
+  "stale_kept": 16,
+  "memory_tokens": 1230.5666666666666,
+  "recall": {
+   "mean_share_recalled": 0.9196928401930982,
+   "failures": 98,
+   "by_cause": {
+    "stored_not_recalled": 69,
+    "not_in_memory": 14,
+    "stale_in_memory": 15
+   },
+   "median_chats_until_failure": 1
+  },
+  "haiku_planner": {
+   "satisfaction": 0.9641512844454021,
+   "first_failure": {
+    "not_retrieved": 13,
+    "never_captured": 1,
+    "not_applied": 4,
+    "lost_later": 1
+   }
+  }
+ },
+ "mem0_real": {
+  "runs": 12,
+  "satisfaction": 0.9012842957695899,
+  "satisfaction_by_run": [
+   0.833,
+   1.0,
+   1.0,
+   0.875,
+   1.0,
+   0.917,
+   0.857,
+   0.846,
+   0.929,
+   0.867,
+   0.81,
+   0.882
+  ],
+  "success": 3,
+  "valid_plans": 11,
+  "live_constraints": 142,
+  "violated": 16,
+  "first_failure": {
+   "not_retrieved": 12,
+   "never_captured": 3,
+   "not_applied": 1
+  },
+  "lost_by_other_traveler": 0,
+  "revisions_missed": 0,
+  "unresolved_conflicts": 1,
+  "invalid_plan_problems": [
+   "day 1 morning empty"
+  ],
+  "stale_kept": 2,
+  "memory_tokens": 1310.0833333333333,
+  "recall": {
+   "mean_share_recalled": 0.8719469849513709,
+   "failures": 48,
+   "by_cause": {
+    "stored_not_recalled": 39,
+    "not_in_memory": 6,
+    "stale_in_memory": 2,
+    "stale_recalled_anyway": 1
+   },
+   "median_chats_until_failure": 0
+  },
+  "haiku_planner": {
+   "satisfaction": 0.8405089599942541,
+   "first_failure": {
+    "not_retrieved": 17,
+    "not_applied": 3,
+    "never_captured": 4
+   }
+  }
+ },
+ "memgpt": {
+  "runs": 30,
+  "satisfaction": 0.9513663243075008,
+  "satisfaction_by_run": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.857,
+   0.857,
+   1.0,
+   1.0,
+   1.0,
+   0.857,
+   0.917,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.929,
+   0.929,
+   0.933,
+   0.933,
+   0.81,
+   0.857,
+   1.0,
+   1.0,
+   0.944,
+   0.944,
+   1.0,
+   0.824,
+   1.0,
+   0.95
+  ],
+  "success": 16,
+  "valid_plans": 25,
+  "live_constraints": 394,
+  "violated": 21,
+  "first_failure": {
+   "never_captured": 15,
+   "not_applied": 5,
+   "lost_later": 1
+  },
+  "lost_by_other_traveler": 1,
+  "revisions_missed": 0,
+  "unresolved_conflicts": 14,
+  "invalid_plan_problems": [
+   "day 3 afternoon empty",
+   "day 1 morning empty",
+   "day 2 morning empty",
+   "day 3 morning empty",
+   "day 3 afternoon empty",
+   "day 1 morning empty",
+   "day 3 morning empty"
+  ],
+  "stale_kept": 11,
+  "memory_tokens": 1419.6666666666667,
+  "recall": {
+   "mean_share_recalled": 0.918979470977493,
+   "failures": 60,
+   "by_cause": {
+    "stored_not_recalled": 23,
+    "not_in_memory": 30,
+    "stale_in_memory": 6,
+    "stale_recalled_anyway": 1
+   },
+   "median_chats_until_failure": 1
+  },
+  "haiku_planner": {
+   "satisfaction": 0.9389749575043692,
+   "first_failure": {
+    "never_captured": 17,
+    "not_applied": 9,
+    "lost_later": 1
+   }
+  }
+ },
+ "memtool": {
+  "runs": 30,
+  "satisfaction": 0.9339869281045752,
+  "satisfaction_by_run": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.857,
+   0.857,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.75,
+   0.917,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.929,
+   0.929,
+   0.8,
+   0.867,
+   0.952,
+   0.81,
+   0.941,
+   1.0,
+   1.0,
+   1.0,
+   0.647,
+   0.765,
+   1.0,
+   1.0
+  ],
+  "success": 17,
+  "valid_plans": 30,
+  "live_constraints": 394,
+  "violated": 29,
+  "first_failure": {
+   "never_captured": 18,
+   "not_retrieved": 4,
+   "not_applied": 4,
+   "lost_later": 3
+  },
+  "lost_by_other_traveler": 3,
+  "revisions_missed": 0,
+  "unresolved_conflicts": 10,
+  "invalid_plan_problems": [],
+  "stale_kept": 3,
+  "memory_tokens": 1457.5333333333333,
+  "recall": {
+   "mean_share_recalled": 0.9224753805769458,
+   "failures": 69,
+   "by_cause": {
+    "stored_not_recalled": 37,
+    "not_in_memory": 29,
+    "stale_in_memory": 1,
+    "stale_recalled_anyway": 2
+   },
+   "median_chats_until_failure": 1.0
+  },
+  "haiku_planner": {
+   "satisfaction": 0.919358076563959,
+   "first_failure": {
+    "never_captured": 19,
+    "not_applied": 9,
+    "not_retrieved": 5,
+    "lost_later": 2
+   }
+  }
+ },
+ "long_context": {
+  "runs": 30,
+  "satisfaction": 0.9955555555555555,
+  "satisfaction_by_run": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.933,
+   0.933,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "success": 28,
+  "valid_plans": 29,
+  "live_constraints": 394,
+  "violated": 2,
+  "first_failure": {
+   "not_applied": 2
+  },
+  "lost_by_other_traveler": 0,
+  "revisions_missed": 0,
+  "unresolved_conflicts": 0,
+  "invalid_plan_problems": [
+   "day 3 afternoon empty"
+  ],
+  "stale_kept": 0,
+  "memory_tokens": 15347.4,
+  "recall": {
+   "mean_share_recalled": 0.9776533776076259,
+   "failures": 15,
+   "by_cause": {
+    "not_recalled": 15
+   },
+   "median_chats_until_failure": 0
+  },
+  "haiku_planner": {
+   "satisfaction": 0.99359477124183,
+   "first_failure": {
+    "not_applied": 2,
+    "not_in_context": 1
+   }
+  }
+ },
+ "oracle": {
+  "runs": 30,
+  "satisfaction": 1.0,
+  "satisfaction_by_run": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "success": 30,
+  "valid_plans": 30,
+  "live_constraints": 394,
+  "violated": 0,
+  "first_failure": {},
+  "lost_by_other_traveler": 0,
+  "revisions_missed": 0,
+  "unresolved_conflicts": 0,
+  "invalid_plan_problems": [],
+  "stale_kept": 0,
+  "memory_tokens": 334.26666666666665,
+  "recall": {
+   "mean_share_recalled": 1.0,
+   "failures": 0,
+   "by_cause": {},
+   "median_chats_until_failure": 0
+  },
+  "haiku_planner": {
+   "satisfaction": 0.9955555555555555,
+   "first_failure": {
+    "not_applied": 2
+   }
+  }
+ },
+ "no_memory": {
+  "runs": 30,
+  "satisfaction": 0.47565449256625725,
+  "satisfaction_by_run": [
+   0.333,
+   0.333,
+   0.625,
+   0.625,
+   0.143,
+   0.143,
+   0.25,
+   0.375,
+   0.571,
+   0.571,
+   0.333,
+   0.333,
+   0.571,
+   0.5,
+   0.692,
+   0.538,
+   0.5,
+   0.5,
+   0.467,
+   0.533,
+   0.524,
+   0.571,
+   0.765,
+   0.647,
+   0.5,
+   0.5,
+   0.412,
+   0.412,
+   0.5,
+   0.5
+  ],
+  "success": 0,
+  "valid_plans": 30,
+  "live_constraints": 394,
+  "violated": 198,
+  "first_failure": {
+   "no_memory": 198
+  },
+  "lost_by_other_traveler": 0,
+  "revisions_missed": 0,
+  "unresolved_conflicts": 0,
+  "invalid_plan_problems": [],
+  "stale_kept": 0,
+  "memory_tokens": 0,
+  "recall": {
+   "mean_share_recalled": 0.01261878370581501,
+   "failures": 358,
+   "by_cause": {
+    "no_memory": 358
+   },
+   "median_chats_until_failure": 0.0
+  },
+  "haiku_planner": {
+   "satisfaction": 0.48623787976729155,
+   "first_failure": {
+    "no_memory": 203
+   }
+  }
+ }
+}
