@@ -36,12 +36,14 @@ ABANDONED = ["a helicopter tour, dropped as too expensive", "renting a car, drop
              "a second hotel for half the trip, dropped as too complicated", "a stadium tour, dropped because nobody cares about sports"]
 
 
-def _new_constraint(rng, cat, idx, live, used_once, owner, session, counter):
+def _new_constraint(rng, cat, idx, live, used_once, owner, session, counter, dropped=()):
+    """dropped: constraints changed away or retracted this session. A new requirement never
+    repeats one of them, or the same chat would both drop and ask for the same thing."""
     for _ in range(200):
         types = [t for t in C.NEW_TYPES if t not in used_once]
         ctype = rng.choices(types, weights=[C.NEW_TYPES[t] for t in types])[0]
         params = C.sample_params(ctype, rng, cat, live)
-        if any(c["type"] == ctype and c["params"] == params for c in live):
+        if any(c["type"] == ctype and c["params"] == params for c in list(live) + list(dropped)):
             continue
         cand = {"type": ctype, "params": params, "owner": owner}
         if C.solve(live + [cand], cat, idx, random.Random(1)) is None:
@@ -127,7 +129,8 @@ def build_trip(trip_id, length, rng, cat, idx):
             retracted += [c["cid"] for c in live if c["owner"] == gone]
             live = [c for c in live if c["owner"] != gone]
         for _ in range(n_new):
-            c = _new_constraint(rng, cat, idx, live, used_once, s["traveler"], n, counter)
+            dropped = [all_c[r["old"]] for r in s["revisions"]] + [all_c[x] for x in retracted if all_c[x]["owner"] in s["left"]]
+            c = _new_constraint(rng, cat, idx, live, used_once, s["traveler"], n, counter, dropped)
             live.append(c)
             all_c[c["cid"]] = c
             s["new"].append(c["cid"])

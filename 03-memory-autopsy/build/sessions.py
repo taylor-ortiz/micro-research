@@ -277,6 +277,11 @@ def render_session(trip, s, idx, tries=6):
     raise RuntimeError(f"{trip['trip_id']} session {s['n']} failed read-back {tries} times")
 
 
+def script_id(trip, s):
+    import hashlib
+    return hashlib.sha1((filler_script(trip, s) + snippet_script(trip, s)).encode()).hexdigest()[:12]
+
+
 def build(kind):
     cat = catalog.load()
     idx = catalog.index(cat)
@@ -284,10 +289,15 @@ def build(kind):
     out_path = config.OUT / f"sessions_{kind}.json"
     out = json.loads(out_path.read_text()) if out_path.exists() else {}
     for trip in trips.load(kind):
-        done = out.get(trip["trip_id"], [])
+        done = []
+        for saved, s in zip(out.get(trip["trip_id"], []), trip["sessions"]):
+            # keep saved chats only while they still match the trip's script
+            if saved["traveler"] != s["traveler"] or saved.get("script", script_id(trip, s)) != script_id(trip, s):
+                break
+            done.append(saved)
         for s in trip["sessions"][len(done):]:
             r = render_session(trip, s, idx)
-            done.append({"n": s["n"], "traveler": s["traveler"], **r})
+            done.append({"n": s["n"], "traveler": s["traveler"], "script": script_id(trip, s), **r})
             out[trip["trip_id"]] = done
             out_path.write_text(json.dumps(out, indent=1))
             words = sum(len(t["text"].split()) for t in r["turns"])
