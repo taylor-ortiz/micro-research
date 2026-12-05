@@ -122,6 +122,7 @@ def main():
     ap.add_argument("--haiku-planner", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--estimate", action="store_true")
+    ap.add_argument("--trips", default="", help="comma-separated trip ids (default: all)")
     ap.add_argument("--no-recall", action="store_true", help="skip the per-chat recall check")
     ap.add_argument("--from-kind", default="pilot", help="which pilot ledger the estimate scales from")
     a = ap.parse_args()
@@ -134,6 +135,8 @@ def main():
         llm.LEDGER.rows = json.loads(led_path.read_text())["rows"]
     llm.LEDGER.cap_dollars = a.max_dollars
     all_trips = trips.load(a.kind)
+    if a.trips:
+        all_trips = [t for t in all_trips if t["trip_id"] in a.trips.split(",")]
     chats = sessions.load(a.kind)
     jobs = [(t, s, r) for t in all_trips for s in a.setups.split(",") for r in range(a.reps)]
 

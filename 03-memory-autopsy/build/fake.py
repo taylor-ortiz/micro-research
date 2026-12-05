@@ -54,6 +54,10 @@ class _Messages:
         reqs = _requirements(first)
         rnd = sum(1 for m in msgs if m["role"] == "assistant")
         is_memtool = any(t.get("type") == "memory_20250818" for t in kw.get("tools", []))
+        if "Memory Extractor" in str(kw.get("system", "")):   # real Mem0's extraction call
+            mem = [{"id": str(i), "text": r} for i, r in enumerate(reqs)]
+            return NS(content=[NS(type="text", text=json.dumps({"memory": mem}))], stop_reason="end_turn",
+                      usage=_usage(msgs, 200))
         calls = []
         if is_memtool:
             if rnd == 0:

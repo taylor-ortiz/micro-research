@@ -11,4 +11,7 @@ dependencies = [
     "sentence-transformers>=5.1",
     "transformers>=4.57",
     "torchvision>=0.20",
+    "mem0ai==2.2.1",        # real-Mem0 check (build/systems/mem0_real.py)
+    "fastembed>=0.3.1",     # Mem0 keyword (BM25) search
+    "spacy>=3.7",           # Mem0 lemmatizer and entity linking
 ]

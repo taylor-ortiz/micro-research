@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.ticker  # noqa: E402,F401
 
 from . import config, trips  # noqa: E402
-from .systems import MEMORY_SYSTEMS, REFERENCES  # noqa: E402
+from .systems import EXTRA_SYSTEMS, MEMORY_SYSTEMS, REFERENCES  # noqa: E402
 
 STEPS = ["never_captured", "lost_later", "not_retrieved", "not_applied"]
 STEP_LABEL = {"never_captured": "Never captured", "lost_later": "Lost in a later session",
@@ -30,7 +30,7 @@ COLORS = {"never_captured": "#257de0", "lost_later": "#f47230", "not_retrieved":
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e5e5e5"
 STATUS_COLORS = {"current": "#257de0", "conflicted": "#f2a600", "stale": "#f47230", "absent": "#c9c9c9",
                  "unsaid": "#ffffff"}
-ORDER = MEMORY_SYSTEMS + REFERENCES
+ORDER = MEMORY_SYSTEMS[:2] + EXTRA_SYSTEMS + MEMORY_SYSTEMS[2:] + REFERENCES
 
 
 def load_runs(kind):
