@@ -80,11 +80,11 @@ def run_one(trip, chats, setup, rep, out_dir, haiku_planner=False):
     return result
 
 
-def estimate_main(out_dir):
+def estimate_main(out_dir, src="pilot"):
     """Scale the pilot's measured cost per session and per plan to the main run."""
-    led = json.loads((config.OUT / "runs" / "pilot" / "ledger.json").read_text())
-    pilot = trips.load("pilot")[0]
-    runs = [json.loads(p.read_text()) for p in (config.OUT / "runs" / "pilot").glob("*__r*.json")]
+    led = json.loads((config.OUT / "runs" / src / "ledger.json").read_text())
+    pilot = trips.load(src)[0]
+    runs = [json.loads(p.read_text()) for p in (config.OUT / "runs" / src).glob("*__r*.json")]
     reps = max(r["rep"] for r in runs) + 1
     sess_pilot = pilot["length"] * reps
     sess_main = sum(L * k for L, k in config.TRIP_LENGTHS.items())
@@ -97,7 +97,8 @@ def estimate_main(out_dir):
     scale = (sess_main / trips_main) / pilot["length"]
     est = {p: d * sess_main * scale for p, d in per_session.items()}
     est.update({p: d * trips_main * (scale if p == "label_context" else 1) for p, d in per_trip.items()})
-    gen = bp.get("session_write", {"dollars": 0})["dollars"] + bp.get("session_check", {"dollars": 0})["dollars"]
+    sl = config.OUT / f"ledger_sessions_{src}.json"
+    gen = sum(v["dollars"] for p, v in json.loads(sl.read_text())["by_purpose"].items()) if sl.exists() else 0.0
     est["sessions"] = gen / pilot["length"] * sess_main
     for p, d in sorted(est.items()):
         print(f"  {p:18s} ${d:6.2f}")
@@ -109,18 +110,19 @@ def estimate_main(out_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["pilot", "main"])
+    ap.add_argument("kind", choices=["pilot", "long", "main"])   # long: one 10-session main trip (t13)
     ap.add_argument("--setups", default=",".join(MEMORY_SYSTEMS + REFERENCES))
     ap.add_argument("--reps", type=int, default=2)
     ap.add_argument("--max-dollars", type=float, default=1.5)
     ap.add_argument("--haiku-planner", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--estimate", action="store_true")
+    ap.add_argument("--from-kind", default="pilot", help="which pilot ledger the estimate scales from")
     a = ap.parse_args()
     out_dir = config.OUT / "runs" / a.kind
     out_dir.mkdir(parents=True, exist_ok=True)
     if a.estimate:
-        return estimate_main(out_dir)
+        return estimate_main(out_dir, a.from_kind)
     led_path = out_dir / "ledger.json"
     if led_path.exists():
         llm.LEDGER.rows = json.loads(led_path.read_text())["rows"]
