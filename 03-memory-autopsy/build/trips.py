@@ -26,6 +26,8 @@ RELATIONS = ["college friend", "coworker", "cousin", "neighbor", "old roommate",
 FILLER = ["the weather forecast and what to pack", "how to get from the airport", "a story about a past trip",
           "whether to bring cash or cards", "a famous landmark they read about", "a book they're reading",
           "phone data plans abroad", "a local dish they're curious about", "travel insurance",
+          "their job and a funny story from work", "a pet back home and who's minding it",
+          "a movie set in a similar city", "the city's history and old architecture",
           "what the city is known for", "a podcast episode about the city", "how long the walk is between areas"]
 ABANDONED = ["a helicopter tour, dropped as too expensive", "renting a car, dropped because parking is hard",
              "a day trip to the coast, dropped because it's too far", "a cooking class at the hotel, dropped for lack of time",
@@ -82,7 +84,7 @@ def build_trip(trip_id, length, rng, cat, idx):
     new_names = iter(names)
     for n in range(1, length + 1):
         s = {"n": n, "new": [], "revisions": [], "left": [],
-             "filler": rng.sample(FILLER, 2), "abandoned": rng.choice(ABANDONED)}
+             "filler": rng.sample(FILLER, 4), "abandoned": rng.choice(ABANDONED)}
         returning = n >= 3 and rng.random() < 0.25 and travelers
         if n == 1:
             s.update(traveler=next(new_names), role="organizer", returning=False)

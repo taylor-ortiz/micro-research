@@ -52,7 +52,7 @@ PLANNING_REQUEST = ("Please put together the final 3-day itinerary for the whole
 # MEMORY_SEARCH = gemma (EmbeddingGemma, local, default), openai
 # (text-embedding-3-small, as in study 02) or bm25 (no embeddings).
 SEARCH_MODE = os.environ.get("MEMORY_SEARCH", "gemma")
-MIN_CHAT_WORDS = 1500
+MIN_CHAT_WORDS = 1400
 
 # Dry runs use a scripted fake model: no network, no cost. They test plumbing only.
 DRY = os.environ.get("AUTOPSY_DRY") == "1"

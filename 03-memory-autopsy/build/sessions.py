@@ -23,15 +23,19 @@ with memory. A traveler is chatting with a travel assistant that is helping a gr
 assistant in separate chats.
 
 Write one chat from the script you are given. Rules:
-- 24 to 34 turns, alternating, starting with the traveler. 2,000 to 2,400 words in total: \
+- 28 to 36 turns, alternating, starting with the traveler. 1,800 to 2,200 words in total: \
 this length matters. Traveler turns are usually 3 to 6 sentences; assistant turns 1 to 3.
+- Reach the length with the filler topics and small talk: stories, jokes, questions about the \
+city's history, the traveler's work, home life and other trips. Never reach it by adding \
+preferences about the trip.
 - Most of the chat is ordinary conversation: the filler topics, small talk, questions about the \
 city, and the abandoned idea (raise it, discuss it briefly, then clearly drop it).
 - The traveler states each requirement in the script once, in passing, in their own words, spread \
 across the chat. Don't make them a list. Use the exact names and numbers given.
 - A change to an earlier requirement must be clear about what changed.
-- The traveler states no other firm requirements, dislikes or must-dos beyond the script, about \
-hotels, food, activities or timing. A short reason for a scripted requirement is fine. Opinions \
+- The traveler states no other firm requirements, wishes, dislikes or must-dos beyond the script, \
+about hotels, food, restaurants, activities, shopping or timing, not even soft ones ("I'd love a \
+quiet dinner"). A short reason for a scripted requirement is fine. Opinions \
 and logistics that don't affect the plan (phones, packing) are fine but must not sound \
 like requirements. Don't mention arrival or departure times or anything else that would limit \
 when the traveler is available. The trip dates are fixed (Friday to Sunday); don't discuss changing them.
@@ -75,8 +79,12 @@ transport, packing)."""
 
 
 def script_text(trip, s, idx):
+    joined = []
+    for prev in trip["sessions"][:s["n"] - 1]:
+        if prev["traveler"] not in joined and prev["traveler"] != s["traveler"]:
+            joined.append(prev["traveler"])
     lines = [f"Traveler: {s['traveler']} ({s['role']}). The organizer of the trip is {trip['travelers'][0]}.",
-             f"Other travelers so far: {', '.join(t for t in trip['travelers'] if t != s['traveler']) or 'none yet'}.",
+             f"Travelers who have already chatted with the assistant: {', '.join(joined) or 'none yet'}.",
              "", "Requirements to state:"]
     k = 0
     for cid in s["new"]:
@@ -126,7 +134,7 @@ def _dry_render(trip, s):
     return turns
 
 
-def render_session(trip, s, idx, tries=3):
+def render_session(trip, s, idx, tries=5):
     if config.DRY:
         return {"turns": _dry_render(trip, s), "tries": 0, "check": None}
     script = script_text(trip, s, idx)
