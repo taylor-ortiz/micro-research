@@ -11,8 +11,9 @@ per session and share one memory store.
 ## Reproduce the pilot
 
 Credentials come from the SDK's normal lookup: `ant auth login` (or set `ANTHROPIC_API_KEY`).
-Shared search uses OpenAI `text-embedding-3-small` as in study 02, so set `OPENAI_API_KEY`
-too, or run with `MEMORY_SEARCH=bm25` to use BM25 alone.
+Shared search is BM25 plus EmbeddingGemma 2 (`google/embeddinggemma-2`, run locally, free), merged
+by reciprocal rank fusion. `MEMORY_SEARCH=openai` uses `text-embedding-3-small` as in study 02
+(needs `OPENAI_API_KEY`); `MEMORY_SEARCH=bm25` uses BM25 alone.
 
 ```bash
 uv sync
