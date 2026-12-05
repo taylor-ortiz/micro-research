@@ -10,12 +10,19 @@ ran 1 rep; our Mem0 is shown for rep 0 and for both reps. Cost of the real Mem0 
 |---|---|---|---|
 | Runs | 12 | 12 | 24 |
 | Plan satisfaction (Sonnet planner) | 90.1% | 97.8% | 97.3% |
-| Per-chat recall | 74.9% | 90.0% | 89.6% |
+| Per-chat recall, per-run average (summary.py metric) | 87.2% | 94.3% | 94.5% |
+| Per-chat recall, pooled over all requirement × check pairs | 74.9% | 90.0% | 89.6% |
 | Plan satisfaction (Haiku planner) | 84.1% | 97.9% | 97.3% |
 | First failures | 12 not retrieved, 3 never captured, 1 not applied | 3 not retrieved, 1 not applied | 8 not retrieved, 2 not applied |
 | Runs with stale requirements kept | 1 | 1 | 3 |
 
-## By trip length (plan satisfaction / per-chat recall, rep 0)
+The two recall metrics differ only in weighting. summary.py takes the mean share correct per
+recall check, averaged over checks and then over runs, so every run counts equally. The pooled
+figure counts every requirement at every check, so long trips (more requirements, more checks)
+weigh more. Long trips are where real Mem0 is weakest, so the gap is about 7 points on the
+summary.py metric and about 15 pooled.
+
+## By trip length (plan satisfaction / per-chat recall, pooled, rep 0)
 
 | Sessions | Trips | Real Mem0 | Our Mem0 |
 |---|---|---|---|
@@ -61,3 +68,29 @@ current library. Write-ups should say "Mem0-paper design" vs "Mem0 2.2 library".
    vineyard cycling tour on the upcoming trip if it fits the schedule…": hedged and without a
    name. Our Mem0's recall answers carry the same "if it fits", so the hedge probably comes from
    the chat itself.
+
+## H6: revised vs unrevised requirements (all main runs)
+
+Violation rate of live requirements in the final plan (Sonnet planner, 30 runs per setup;
+requirements of travelers who dropped out are excluded). "Revised" means version > 1.
+
+| Setup | Revised | Unrevised |
+|---|---|---|
+| Pooled (log, mem0, memgpt, memtool) | 26/200 = 13.0% | 92/1376 = 6.7% |
+| log | 4/50 = 8.0% | 49/344 = 14.2% |
+| mem0 | 0/50 = 0.0% | 15/344 = 4.4% |
+| memgpt | 13/50 = 26.0% | 8/344 = 2.3% |
+| memtool | 9/50 = 18.0% | 20/344 = 5.8% |
+
+Pooled by who made the revision: relayed by another traveler 18/104 = 17.3%; made by the
+owner 8/96 = 8.3%.
+
+H6 holds overall: revised requirements fail about twice as often. That's driven by memgpt and
+memtool, which distrust relayed changes. Our mem0 handled every revision. The log is reversed,
+because a revision mentions the requirement twice, which helps its search.
+
+Owner check for Mem0-style losses: neither mem0 nor mem0_real has any lost_later failures. All
+18 stale_kept items (mem0: 16 over 9 runs, mem0_real: 2) come from travelers who dropped out.
+A dropout is always announced by another traveler, so "was the owner speaking in the losing
+session" is false by construction and says nothing. Separating cases would need staleness from
+revisions, which stale_kept doesn't track.
