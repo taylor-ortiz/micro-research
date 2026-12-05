@@ -104,6 +104,10 @@ class _Messages:
             obj = output_format(operations=ops)
         elif name == "Labels":
             obj = output_format(items=self._labels(text))
+        elif name == "Recall":
+            mem = text.split("</memory>")[0]
+            lines = _requirements(mem) + [m.group(1) for m in re.finditer(r"^\s*[-*] (.+)$", mem, flags=re.M)]
+            obj = output_format(requirements=[r for r in lines if rng.random() > 0.1])
         elif name == "Plan":
             obj = output_format(**self._plan(text, rng))
         else:

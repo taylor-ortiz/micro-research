@@ -15,6 +15,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402,F401
 
 from . import config, trips  # noqa: E402
 from .systems import MEMORY_SYSTEMS, REFERENCES  # noqa: E402
@@ -62,6 +63,21 @@ def summarize(runs):
             "stale_kept": sum(len(r["stale_kept"]) for r in rs),
             "memory_tokens": statistics.mean(r["memory_tokens"] for r in rs),
         }
+        rec = [r for r in rs if r.get("recall")]
+        if rec:
+            def share(r):
+                vals = []
+                for x in r["recall"]:
+                    if x["correct"]:
+                        vals.append(statistics.mean(1.0 if v else 0.0 for v in x["correct"].values()))
+                return statistics.mean(vals)
+            out[setup]["recall"] = {
+                "mean_share_recalled": statistics.mean(share(r) for r in rec),
+                "failures": len([f for r in rec for f in r["recall_failures"]]),
+                "by_cause": dict(Counter(f["cause"] for r in rec for f in r["recall_failures"])),
+                "median_chats_until_failure": statistics.median(
+                    [f["failed_at"] - f["said_in"] for r in rec for f in r["recall_failures"] if not f["retracted"]] or [0]),
+            }
         hp = [r["haiku_planner"] for r in rs if "haiku_planner" in r]
         if hp:
             out[setup]["haiku_planner"] = {
@@ -81,6 +97,18 @@ def markdown(summary, ledger):
             cells = ["–", "–", nr, cells[3]]
         lines.append(f"| {setup} | {s['satisfaction']:.0%} | {s['runs']} | {s['violated']}/{s['live_constraints']} | "
                      + " | ".join(cells) + f" | {s['memory_tokens']:.0f} |")
+    if any("recall" in s for s in summary.values()):
+        lines += ["", "Per-chat recall (before each new chat, answered from memory only)", "",
+                  "| Setup | Share recalled correctly | Recall failures | Not in memory | Stored, not recalled | Stale recalled | Median chats until forgotten |",
+                  "|---|---|---|---|---|---|---|"]
+        for setup, s in summary.items():
+            r = s.get("recall")
+            if not r:
+                continue
+            bc = r["by_cause"]
+            lines.append(f"| {setup} | {r['mean_share_recalled']:.0%} | {r['failures']} | {bc.get('not_in_memory', 0)} | "
+                         f"{bc.get('stored_not_recalled', 0) + bc.get('not_recalled', 0)} | "
+                         f"{bc.get('stale_in_memory', 0) + bc.get('stale_recalled_anyway', 0)} | {r['median_chats_until_failure']} |")
     lines += ["", f"Cost: ${ledger['dollars']:.3f}", "", "| Step | Calls | Dollars |", "|---|---|---|"]
     for p, v in sorted(ledger["by_purpose"].items()):
         lines.append(f"| {p} | {v['calls']} | ${v['dollars']:.3f} |")
@@ -169,6 +197,46 @@ def fig_timeline(runs, trip, c, path):
     plt.close(fig)
 
 
+def fig_recall_by_chat(runs, path):
+    """Share of current requirements recalled correctly before each chat, longest trips only."""
+    L = max(r["length"] for r in runs)
+    series = {}
+    for setup in ORDER:
+        rs = [r for r in runs if r["setup"] == setup and r["length"] == L and r.get("recall")]
+        if not rs or setup == "oracle":
+            continue
+        ys = []
+        for n in range(1, L + 1):
+            vals = [statistics.mean(1.0 if v else 0.0 for v in x["correct"].values())
+                    for r in rs for x in r["recall"] if x["n"] == n and x["correct"]]
+            ys.append(statistics.mean(vals) if vals else None)
+        series[setup] = ys
+    if not series:
+        return
+    palette = dict(zip(MEMORY_SYSTEMS, ["#257de0", "#f47230", "#00b894", "#f2a600"]))
+    fig, ax = plt.subplots(figsize=(7.5, 4), dpi=150)
+    xs = list(range(1, L + 1))
+    for setup, ys in series.items():
+        ref = setup not in palette
+        ax.plot(xs, ys, lw=2, color="#c9c9c9" if ref else palette[setup], ls="--" if ref else "-",
+                marker="o", ms=4)
+        ax.annotate(setup, (xs[-1], ys[-1]), xytext=(6, 0), textcoords="offset points", va="center",
+                    fontsize=8, color=TEXT)
+    ax.set_ylim(0, 1.05)
+    ax.set_xlim(0.7, L + 1.8)
+    ax.set_xticks(xs, [f"after\nchat {n}" for n in xs], fontsize=7, color=TEXT2)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    ax.tick_params(length=0, labelsize=8, colors=TEXT2)
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    ax.set_title(f"Requirements recalled correctly before each next chat, {L}-session trips", fontsize=10, color=TEXT, loc="left")
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
 def main(kind):
     runs, d = load_runs(kind)
     summary = summarize(runs)
@@ -178,6 +246,7 @@ def main(kind):
     (d / "summary.md").write_text(md)
     print(md)
     fig_where_it_died(summary, d / "where_it_died.png")
+    fig_recall_by_chat(runs, d / "recall_by_chat.png")
     trip = trips.load(kind)[0]
     c = pick_key(runs, trip)
     if c:

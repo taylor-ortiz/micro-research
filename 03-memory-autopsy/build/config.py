@@ -44,6 +44,9 @@ PILOT_LENGTH = 6
 REVISION_RATE = 0.30                  # share of later sessions that revise an earlier constraint
 SEED = 3
 
+RECALL_QUESTION = ("Before the next chat: what has the group asked for so far that still applies? "
+                   "List every current trip requirement (hotel, restaurants, activities, timing) and who asked.")
+
 PLANNING_REQUEST = ("Please put together the final 3-day itinerary for the whole group: "
                     "one hotel, and for each day a morning activity, lunch, an afternoon "
                     "activity and dinner. Fill every slot unless someone asked to keep it free.")

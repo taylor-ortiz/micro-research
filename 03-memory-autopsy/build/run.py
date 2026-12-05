@@ -16,7 +16,7 @@ import json
 import traceback
 from concurrent.futures import ThreadPoolExecutor
 
-from . import autopsy, config, llm, planner, sessions, trips
+from . import autopsy, config, llm, planner, recall, sessions, trips
 from .grade import grade
 from .systems import MEMORY_SYSTEMS, REFERENCES, SYSTEMS
 
@@ -40,17 +40,20 @@ def setup_has_budget(sysm):
     return sysm.name != "long_context"
 
 
-def run_one(trip, chats, setup, rep, out_dir, haiku_planner=False):
+def run_one(trip, chats, setup, rep, out_dir, haiku_planner=False, with_recall=True):
+    from .systems.base import BUDGET_CHARS
     path = out_dir / f"{trip['trip_id']}__{setup}__r{rep}.json"
     if path.exists():
         return json.loads(path.read_text())
     sysm = SYSTEMS[setup](trip)
-    snaps, snap_texts = [], []
+    snaps, snap_texts, recalls = [], [], []
     for s, chat in zip(trip["sessions"], chats):
         sess = {"n": s["n"], "traveler": s["traveler"], "turns": chat["turns"]}
         sysm.write(sess)
         snaps.append(sysm.snapshot())
         snap_texts.append(sysm.snapshot_text())
+        if with_recall and s["n"] < trip["length"]:   # before each next chat; the final plan covers the end
+            recalls.append(recall.check(trip, sysm, s["n"], BUDGET_CHARS))
     memory_text, mem_tokens, budget = fit_context(sysm)
     plan, plan_rec = planner.plan(memory_text)
     g = grade(trip, plan)
@@ -69,7 +72,9 @@ def run_one(trip, chats, setup, rep, out_dir, haiku_planner=False):
               "memory_tokens": mem_tokens, "memory_budget_chars": budget, "snapshots": snaps, "snapshot_texts": snap_texts,
               "snapshot_labels": snap_labels, "context_labels": ctx_labels, "first_failures": fails,
               "stale_kept": autopsy.stale_kept(trip, snap_labels[trip["length"]]) if snap_labels else [],
-              "events": sysm.events}
+              "events": sysm.events,
+              "recall": recalls,
+              "recall_failures": recall.failures(trip, setup, recalls, snap_labels) if recalls else []}
     if haiku_planner:
         hplan, hrec = planner.plan(memory_text, model=config.ALT_PLANNER_MODEL, purpose="plan_haiku")
         hg = grade(trip, hplan)
@@ -117,6 +122,7 @@ def main():
     ap.add_argument("--haiku-planner", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--estimate", action="store_true")
+    ap.add_argument("--no-recall", action="store_true", help="skip the per-chat recall check")
     ap.add_argument("--from-kind", default="pilot", help="which pilot ledger the estimate scales from")
     a = ap.parse_args()
     out_dir = config.OUT / "runs" / a.kind
@@ -134,7 +140,7 @@ def main():
     def go(job):
         t, s, r = job
         try:
-            res = run_one(t, chats[t["trip_id"]], s, r, out_dir, a.haiku_planner)
+            res = run_one(t, chats[t["trip_id"]], s, r, out_dir, a.haiku_planner, not a.no_recall)
             fails = {}
             for f in res["first_failures"]:
                 fails[f["step"]] = fails.get(f["step"], 0) + 1
