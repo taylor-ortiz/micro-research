@@ -1,0 +1,738 @@
+{
+ "hotels": [
+  {
+   "id": "H01",
+   "name": "Meridian House",
+   "price": 260,
+   "neighborhood": "Old Harbor",
+   "features": [
+    "gym",
+    "pet_friendly"
+   ]
+  },
+  {
+   "id": "H02",
+   "name": "Quill Lodge",
+   "price": 260,
+   "neighborhood": "Stadium District",
+   "features": [
+    "gym",
+    "pet_friendly",
+    "pool",
+    "quiet"
+   ]
+  },
+  {
+   "id": "H03",
+   "name": "Tidewater Lodge",
+   "price": 290,
+   "neighborhood": "Riverside",
+   "features": [
+    "breakfast_included",
+    "gym"
+   ]
+  },
+  {
+   "id": "H04",
+   "name": "Copper Suites",
+   "price": 320,
+   "neighborhood": "Hilltop",
+   "features": [
+    "pool",
+    "quiet"
+   ]
+  },
+  {
+   "id": "H05",
+   "name": "Saltmarsh Rooms",
+   "price": 140,
+   "neighborhood": "Market Quarter",
+   "features": [
+    "pet_friendly",
+    "pool",
+    "quiet",
+    "step_free"
+   ]
+  },
+  {
+   "id": "H06",
+   "name": "Quill Rooms",
+   "price": 240,
+   "neighborhood": "Arts Mile",
+   "features": [
+    "breakfast_included",
+    "gym",
+    "pet_friendly",
+    "quiet"
+   ]
+  },
+  {
+   "id": "H07",
+   "name": "Orchard House",
+   "price": 320,
+   "neighborhood": "Old Harbor",
+   "features": [
+    "gym",
+    "pet_friendly",
+    "pool",
+    "step_free"
+   ]
+  },
+  {
+   "id": "H08",
+   "name": "Quill Inn",
+   "price": 100,
+   "neighborhood": "Stadium District",
+   "features": [
+    "gym",
+    "pet_friendly"
+   ]
+  },
+  {
+   "id": "H09",
+   "name": "Gull Inn",
+   "price": 170,
+   "neighborhood": "Riverside",
+   "features": [
+    "breakfast_included",
+    "gym",
+    "quiet",
+    "step_free"
+   ]
+  },
+  {
+   "id": "H10",
+   "name": "Lantern Hotel",
+   "price": 210,
+   "neighborhood": "Hilltop",
+   "features": [
+    "breakfast_included",
+    "gym",
+    "quiet",
+    "step_free"
+   ]
+  },
+  {
+   "id": "H11",
+   "name": "Marlow House",
+   "price": 160,
+   "neighborhood": "Market Quarter",
+   "features": [
+    "pool",
+    "quiet",
+    "step_free"
+   ]
+  },
+  {
+   "id": "H12",
+   "name": "Meridian Lodge",
+   "price": 280,
+   "neighborhood": "Arts Mile",
+   "features": [
+    "gym",
+    "pet_friendly",
+    "quiet",
+    "step_free"
+   ]
+  }
+ ],
+ "restaurants": [
+  {
+   "id": "R01",
+   "name": "The Anchor",
+   "cuisine": "italian",
+   "price_level": 3,
+   "diets": [
+    "halal",
+    "vegetarian"
+   ],
+   "allergens": [
+    "peanut",
+    "sesame",
+    "tree_nut"
+   ],
+   "neighborhood": "Old Harbor"
+  },
+  {
+   "id": "R02",
+   "name": "Lotus Garden",
+   "cuisine": "thai",
+   "price_level": 3,
+   "diets": [
+    "gluten_free",
+    "halal"
+   ],
+   "allergens": [
+    "peanut"
+   ],
+   "neighborhood": "Hilltop"
+  },
+  {
+   "id": "R03",
+   "name": "Driftwood",
+   "cuisine": "seafood",
+   "price_level": 3,
+   "diets": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "shellfish"
+   ],
+   "neighborhood": "Arts Mile"
+  },
+  {
+   "id": "R04",
+   "name": "Wasabi Row",
+   "cuisine": "mexican",
+   "price_level": 3,
+   "diets": [
+    "gluten_free",
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [
+    "tree_nut"
+   ],
+   "neighborhood": "Riverside"
+  },
+  {
+   "id": "R05",
+   "name": "Plum Kitchen",
+   "cuisine": "indian",
+   "price_level": 4,
+   "diets": [
+    "halal",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "neighborhood": "Riverside"
+  },
+  {
+   "id": "R06",
+   "name": "Marigold",
+   "cuisine": "japanese",
+   "price_level": 2,
+   "diets": [
+    "gluten_free",
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "neighborhood": "Stadium District"
+  },
+  {
+   "id": "R07",
+   "name": "Sakura Yard",
+   "cuisine": "mediterranean",
+   "price_level": 3,
+   "diets": [
+    "gluten_free",
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [
+    "sesame"
+   ],
+   "neighborhood": "Arts Mile"
+  },
+  {
+   "id": "R08",
+   "name": "Fig Tree",
+   "cuisine": "american",
+   "price_level": 1,
+   "diets": [
+    "gluten_free",
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "neighborhood": "Market Quarter"
+  },
+  {
+   "id": "R09",
+   "name": "Rojo",
+   "cuisine": "ethiopian",
+   "price_level": 3,
+   "diets": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [
+    "peanut"
+   ],
+   "neighborhood": "Hilltop"
+  },
+  {
+   "id": "R10",
+   "name": "Casa Verde",
+   "cuisine": "vegan",
+   "price_level": 2,
+   "diets": [
+    "gluten_free",
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "neighborhood": "Arts Mile"
+  },
+  {
+   "id": "R11",
+   "name": "Tamarind",
+   "cuisine": "italian",
+   "price_level": 2,
+   "diets": [
+    "gluten_free",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "neighborhood": "Hilltop"
+  },
+  {
+   "id": "R12",
+   "name": "Chili Lane",
+   "cuisine": "thai",
+   "price_level": 4,
+   "diets": [
+    "gluten_free",
+    "halal",
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [
+    "peanut"
+   ],
+   "neighborhood": "Stadium District"
+  },
+  {
+   "id": "R13",
+   "name": "Harbor Shack",
+   "cuisine": "seafood",
+   "price_level": 3,
+   "diets": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "shellfish"
+   ],
+   "neighborhood": "Riverside"
+  },
+  {
+   "id": "R14",
+   "name": "Pita Corner",
+   "cuisine": "mexican",
+   "price_level": 1,
+   "diets": [
+    "gluten_free",
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "neighborhood": "Old Harbor"
+  },
+  {
+   "id": "R15",
+   "name": "Nori Bar",
+   "cuisine": "indian",
+   "price_level": 1,
+   "diets": [
+    "gluten_free",
+    "halal",
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [
+    "shellfish",
+    "tree_nut"
+   ],
+   "neighborhood": "Riverside"
+  },
+  {
+   "id": "R16",
+   "name": "Teff House",
+   "cuisine": "japanese",
+   "price_level": 1,
+   "diets": [
+    "gluten_free",
+    "vegetarian"
+   ],
+   "allergens": [
+    "shellfish",
+    "tree_nut"
+   ],
+   "neighborhood": "Stadium District"
+  },
+  {
+   "id": "R17",
+   "name": "Green Fork",
+   "cuisine": "mediterranean",
+   "price_level": 2,
+   "diets": [
+    "halal",
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "neighborhood": "Stadium District"
+  },
+  {
+   "id": "R18",
+   "name": "Pomodoro",
+   "cuisine": "american",
+   "price_level": 1,
+   "diets": [
+    "gluten_free",
+    "vegetarian"
+   ],
+   "allergens": [
+    "peanut",
+    "sesame",
+    "tree_nut"
+   ],
+   "neighborhood": "Old Harbor"
+  },
+  {
+   "id": "R19",
+   "name": "Mesa",
+   "cuisine": "ethiopian",
+   "price_level": 4,
+   "diets": [
+    "halal",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "neighborhood": "Hilltop"
+  },
+  {
+   "id": "R20",
+   "name": "Olmo",
+   "cuisine": "vegan",
+   "price_level": 1,
+   "diets": [
+    "gluten_free",
+    "halal",
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "neighborhood": "Market Quarter"
+  },
+  {
+   "id": "R21",
+   "name": "Kinme",
+   "cuisine": "italian",
+   "price_level": 2,
+   "diets": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "neighborhood": "Arts Mile"
+  },
+  {
+   "id": "R22",
+   "name": "Osteria Lupa",
+   "cuisine": "thai",
+   "price_level": 3,
+   "diets": [
+    "gluten_free",
+    "vegetarian"
+   ],
+   "allergens": [
+    "peanut"
+   ],
+   "neighborhood": "Stadium District"
+  },
+  {
+   "id": "R23",
+   "name": "Lemon Pier",
+   "cuisine": "seafood",
+   "price_level": 1,
+   "diets": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "shellfish"
+   ],
+   "neighborhood": "Arts Mile"
+  },
+  {
+   "id": "R24",
+   "name": "Basil & Brine",
+   "cuisine": "mexican",
+   "price_level": 1,
+   "diets": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "tree_nut"
+   ],
+   "neighborhood": "Hilltop"
+  },
+  {
+   "id": "R25",
+   "name": "Ember",
+   "cuisine": "indian",
+   "price_level": 1,
+   "diets": [
+    "gluten_free",
+    "halal",
+    "vegetarian"
+   ],
+   "allergens": [
+    "sesame",
+    "shellfish",
+    "tree_nut"
+   ],
+   "neighborhood": "Old Harbor"
+  },
+  {
+   "id": "R26",
+   "name": "Blue Heron",
+   "cuisine": "japanese",
+   "price_level": 3,
+   "diets": [],
+   "allergens": [
+    "tree_nut"
+   ],
+   "neighborhood": "Market Quarter"
+  },
+  {
+   "id": "R27",
+   "name": "Smoke & Salt",
+   "cuisine": "mediterranean",
+   "price_level": 2,
+   "diets": [
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [
+    "shellfish"
+   ],
+   "neighborhood": "Stadium District"
+  },
+  {
+   "id": "R28",
+   "name": "Little Habesha",
+   "cuisine": "american",
+   "price_level": 1,
+   "diets": [
+    "vegetarian"
+   ],
+   "allergens": [],
+   "neighborhood": "Hilltop"
+  },
+  {
+   "id": "R29",
+   "name": "Cedar Grill",
+   "cuisine": "ethiopian",
+   "price_level": 3,
+   "diets": [
+    "gluten_free",
+    "vegetarian"
+   ],
+   "allergens": [
+    "shellfish"
+   ],
+   "neighborhood": "Arts Mile"
+  },
+  {
+   "id": "R30",
+   "name": "Cardamom",
+   "cuisine": "vegan",
+   "price_level": 3,
+   "diets": [
+    "halal",
+    "vegan",
+    "vegetarian"
+   ],
+   "allergens": [],
+   "neighborhood": "Market Quarter"
+  }
+ ],
+ "activities": [
+  {
+   "type": "boat",
+   "name": "river kayak tour",
+   "slot": "afternoon",
+   "start": "14:00",
+   "step_free": true,
+   "id": "A01"
+  },
+  {
+   "type": "market",
+   "name": "Saturday flea market",
+   "slot": "morning",
+   "start": "10:00",
+   "step_free": false,
+   "id": "A02"
+  },
+  {
+   "type": "museum",
+   "name": "City History Museum",
+   "slot": "morning",
+   "start": "09:30",
+   "step_free": true,
+   "id": "A03"
+  },
+  {
+   "type": "cooking_class",
+   "name": "dumpling cooking class",
+   "slot": "afternoon",
+   "start": "13:00",
+   "step_free": true,
+   "id": "A04"
+  },
+  {
+   "type": "hiking",
+   "name": "Sunrise Bluff hike",
+   "slot": "morning",
+   "start": "10:30",
+   "step_free": false,
+   "id": "A05"
+  },
+  {
+   "type": "boat",
+   "name": "harbor sailing trip",
+   "slot": "afternoon",
+   "start": "15:00",
+   "step_free": true,
+   "id": "A06"
+  },
+  {
+   "type": "market",
+   "name": "fish market visit",
+   "slot": "morning",
+   "start": "10:00",
+   "step_free": false,
+   "id": "A07"
+  },
+  {
+   "type": "cycling",
+   "name": "vineyard cycling tour",
+   "slot": "morning",
+   "start": "09:00",
+   "step_free": false,
+   "id": "A08"
+  },
+  {
+   "type": "spa",
+   "name": "thermal baths",
+   "slot": "morning",
+   "start": "09:00",
+   "step_free": false,
+   "id": "A09"
+  },
+  {
+   "type": "food_tour",
+   "name": "street food walk",
+   "slot": "morning",
+   "start": "10:00",
+   "step_free": false,
+   "id": "A10"
+  },
+  {
+   "type": "spa",
+   "name": "hilltop spa",
+   "slot": "morning",
+   "start": "09:00",
+   "step_free": false,
+   "id": "A11"
+  },
+  {
+   "type": "boat",
+   "name": "lantern boat tour",
+   "slot": "afternoon",
+   "start": "14:00",
+   "step_free": false,
+   "id": "A12"
+  },
+  {
+   "type": "hiking",
+   "name": "Falls Loop hike",
+   "slot": "afternoon",
+   "start": "14:00",
+   "step_free": false,
+   "id": "A13"
+  },
+  {
+   "type": "museum",
+   "name": "Glassworks Museum",
+   "slot": "morning",
+   "start": "09:00",
+   "step_free": true,
+   "id": "A14"
+  },
+  {
+   "type": "museum",
+   "name": "Maritime Museum",
+   "slot": "afternoon",
+   "start": "15:00",
+   "step_free": false,
+   "id": "A15"
+  },
+  {
+   "type": "cycling",
+   "name": "riverside bike ride",
+   "slot": "morning",
+   "start": "10:00",
+   "step_free": false,
+   "id": "A16"
+  },
+  {
+   "type": "show",
+   "name": "shadow puppet show",
+   "slot": "morning",
+   "start": "09:00",
+   "step_free": true,
+   "id": "A17"
+  },
+  {
+   "type": "park",
+   "name": "sculpture park",
+   "slot": "morning",
+   "start": "11:00",
+   "step_free": false,
+   "id": "A18"
+  },
+  {
+   "type": "park",
+   "name": "botanical garden",
+   "slot": "morning",
+   "start": "09:30",
+   "step_free": true,
+   "id": "A19"
+  },
+  {
+   "type": "hiking",
+   "name": "Ridge Trail hike",
+   "slot": "morning",
+   "start": "09:00",
+   "step_free": false,
+   "id": "A20"
+  },
+  {
+   "type": "food_tour",
+   "name": "night market tasting tour",
+   "slot": "afternoon",
+   "start": "16:00",
+   "step_free": true,
+   "id": "A21"
+  },
+  {
+   "type": "cooking_class",
+   "name": "pasta cooking class",
+   "slot": "morning",
+   "start": "08:00",
+   "step_free": true,
+   "id": "A22"
+  },
+  {
+   "type": "show",
+   "name": "jazz matinee",
+   "slot": "morning",
+   "start": "09:30",
+   "step_free": true,
+   "id": "A23"
+  }
+ ]
+}

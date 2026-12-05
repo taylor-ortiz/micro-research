@@ -11,3 +11,7 @@ __pycache__/
 # Logs
 *.log
 *.out
+
+# Study 03: dry-run outputs and local embedding cache
+03-memory-autopsy/data/dry/
+03-memory-autopsy/data/embeddings/
