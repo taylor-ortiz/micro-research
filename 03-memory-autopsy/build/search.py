@@ -2,9 +2,8 @@
 fusion (k = 60), as in study 02. Used by the log, Mem0 and MemGPT's archive.
 
 MEMORY_SEARCH picks the embeddings:
-  gemma   google/embeddinggemma-300m, run locally with sentence-transformers
-          (default; the model is gated: accept its license on Hugging Face and
-          run `hf auth login` once)
+  gemma   google/embeddinggemma-2 (Apache 2.0), text encoder only, run locally
+          with sentence-transformers (default)
   openai  text-embedding-3-small, as in study 02 (needs OPENAI_API_KEY)
   bm25    no embeddings
 Dry runs always use BM25 alone. OpenAI vectors are cached in data/embeddings/.
@@ -52,7 +51,8 @@ def _save_cache():
     np.save(CACHE / "vectors.npy", np.stack([_vectors[k] for k in keys]).astype(np.float32))
 
 
-GEMMA_MODEL = "google/embeddinggemma-300m"
+GEMMA_MODEL = "google/embeddinggemma-2"
+GEMMA_PROMPTS = {"query": "SearchQuery", "document": "Document"}
 _gemma = None
 _gemma_cache: dict[tuple[str, str], np.ndarray] = {}
 
@@ -62,11 +62,12 @@ def embed_gemma(texts, kind):
     global _gemma
     if _gemma is None:
         from sentence_transformers import SentenceTransformer
-        _gemma = SentenceTransformer(GEMMA_MODEL)
+        # Text only: drop the vision and audio encoders (about 270M parameters left).
+        _gemma = SentenceTransformer(GEMMA_MODEL,
+                                     config_kwargs={"vision_config": None, "audio_config": None})
     missing = [t for t in dict.fromkeys(texts) if (kind, t) not in _gemma_cache]
     if missing:
-        enc = _gemma.encode_query if kind == "query" else _gemma.encode_document
-        vecs = enc(missing, normalize_embeddings=True)
+        vecs = _gemma.encode(missing, prompt_name=GEMMA_PROMPTS[kind], normalize_embeddings=True)
         for t, v in zip(missing, vecs):
             _gemma_cache[(kind, t)] = np.asarray(v, dtype=np.float32)
     return np.stack([_gemma_cache[(kind, t)] for t in texts])

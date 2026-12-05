@@ -49,7 +49,7 @@ PLANNING_REQUEST = ("Please put together the final 3-day itinerary for the whole
                     "activity and dinner. Fill every slot unless someone asked to keep it free.")
 
 # Shared search: BM25 + embeddings with reciprocal rank fusion, as in study 02.
-# MEMORY_SEARCH = gemma (EmbeddingGemma, local, default), openai
+# MEMORY_SEARCH = gemma (EmbeddingGemma 2, local, default), openai
 # (text-embedding-3-small, as in study 02) or bm25 (no embeddings).
 SEARCH_MODE = os.environ.get("MEMORY_SEARCH", "gemma")
 MIN_CHAT_WORDS = 1400
