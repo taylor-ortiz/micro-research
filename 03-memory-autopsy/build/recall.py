@@ -54,7 +54,7 @@ def failures(trip, setup, recall, snap_labels):
     cause comes from the snapshot at that point."""
     out = []
     by_n = {r["n"]: r["labels"] for r in recall}
-    L = trip["length"]
+    L = max(by_n)   # last chat with a recall check
     for it in autopsy.items_at(trip, L):
         key = it["key"]
         said = min(n for n in by_n if key in by_n[n])

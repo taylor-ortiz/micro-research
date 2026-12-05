@@ -206,7 +206,7 @@ def fig_recall_by_chat(runs, path):
         if not rs or setup == "oracle":
             continue
         ys = []
-        for n in range(1, L + 1):
+        for n in range(1, L):
             vals = [statistics.mean(1.0 if v else 0.0 for v in x["correct"].values())
                     for r in rs for x in r["recall"] if x["n"] == n and x["correct"]]
             ys.append(statistics.mean(vals) if vals else None)
@@ -215,15 +215,14 @@ def fig_recall_by_chat(runs, path):
         return
     palette = dict(zip(MEMORY_SYSTEMS, ["#257de0", "#f47230", "#00b894", "#f2a600"]))
     fig, ax = plt.subplots(figsize=(7.5, 4), dpi=150)
-    xs = list(range(1, L + 1))
+    xs = list(range(1, L))
     for setup, ys in series.items():
         ref = setup not in palette
         ax.plot(xs, ys, lw=2, color="#c9c9c9" if ref else palette[setup], ls="--" if ref else "-",
-                marker="o", ms=4)
-        ax.annotate(setup, (xs[-1], ys[-1]), xytext=(6, 0), textcoords="offset points", va="center",
-                    fontsize=8, color=TEXT)
+                marker="o", ms=4, label=setup)
     ax.set_ylim(0, 1.05)
-    ax.set_xlim(0.7, L + 1.8)
+    ax.set_xlim(0.7, L - 0.7)
+    ax.legend(ncol=len(series), fontsize=8, frameon=False, loc="upper left", bbox_to_anchor=(0, -0.18))
     ax.set_xticks(xs, [f"after\nchat {n}" for n in xs], fontsize=7, color=TEXT2)
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     ax.tick_params(length=0, labelsize=8, colors=TEXT2)
