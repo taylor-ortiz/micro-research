@@ -77,7 +77,8 @@ def markdown(summary, ledger):
         ff = s["first_failure"]
         cells = [str(ff.get(st, 0)) for st in STEPS]
         if setup in REFERENCES:   # no store: a miss can only be "not in the planner's memory"
-            cells = ["–", "–", str(ff.get("not_in_context", 0) + ff.get("no_memory", 0)), cells[3]]
+            nr = str(ff.get("not_in_context", 0)) if setup != "no_memory" else f"– ({ff.get('no_memory', 0)} with no memory)"
+            cells = ["–", "–", nr, cells[3]]
         lines.append(f"| {setup} | {s['satisfaction']:.0%} | {s['runs']} | {s['violated']}/{s['live_constraints']} | "
                      + " | ".join(cells) + f" | {s['memory_tokens']:.0f} |")
     lines += ["", f"Cost: ${ledger['dollars']:.3f}", "", "| Step | Calls | Dollars |", "|---|---|---|"]

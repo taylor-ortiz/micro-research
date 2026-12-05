@@ -36,7 +36,7 @@ restaurants, activities, shopping or timing, not even soft ones, and doesn't men
 or departure times. The trip dates are fixed.
 - The assistant is friendly and brief, answers questions, and never proposes an itinerary or \
 names hotels or restaurants.
-- First names only; no gendered pronouns for travelers."""
+- First names only; never use he/she/him/her for any traveler, use the name or "they"."""
 
 SNIPPET_SYSTEM = """You write short exchanges for a research dataset about AI assistants with \
 memory. A traveler is chatting with a travel assistant about a group trip (Friday to Sunday). \
@@ -44,7 +44,7 @@ For each numbered item, write what the traveler says to get it across, as it wou
 mid-conversation (1 to 3 sentences, natural, in their own words, with the exact names, numbers \
 and days given, and the reason if one is given), then the assistant's reply (one short \
 sentence that acknowledges it without restating every detail). Don't list several items in one \
-message. First names only; no gendered pronouns for travelers."""
+message. The traveler speaks in the first person about their own wishes ("I'd love...", never their own name in the third person); a relayed change names the person it comes from. Write days naturally (e.g. "Saturday afternoon"), not as "day 2 (Saturday)". First names only; never use he/she/him/her for any traveler, use the name or "they"."""
 
 
 class Turn(BaseModel):
