@@ -15,6 +15,8 @@ import json
 import sys
 from typing import Literal
 
+import re
+
 from pydantic import BaseModel
 
 from . import catalog, config, llm, trips
@@ -30,7 +32,8 @@ Traveler turns are usually 3 to 6 sentences; assistant turns 1 to 3.
 - Cover the filler topics: stories, jokes, questions about the city's history, the traveler's \
 work, home life and other trips.
 - Include the abandoned idea: the traveler raises it, they discuss it briefly, and the traveler \
-clearly drops it ("forget it", "never mind").
+clearly drops it ("forget it", "never mind"). Report the index (0-based) of the turn where the \
+traveler first raises it and of the turn where the traveler drops it; keep that stretch short.
 - The traveler states no requirements, wishes, dislikes or must-dos about hotels, food, \
 restaurants, activities, shopping or timing, not even soft ones, and doesn't mention arrival \
 or departure times. The trip dates are fixed.
@@ -44,7 +47,8 @@ For each numbered item, write what the traveler says to get it across, as it wou
 mid-conversation (1 to 3 sentences, natural, in their own words, with the exact names, numbers \
 and days given, and the reason if one is given), then the assistant's reply (one short \
 sentence that acknowledges it without restating every detail). Don't list several items in one \
-message. The traveler speaks in the first person about their own wishes ("I'd love...", never their own name in the third person); a relayed change names the person it comes from. Write days naturally (e.g. "Saturday afternoon"), not as "day 2 (Saturday)". First names only; never use he/she/him/her for any traveler, use the name or "they"."""
+message. Say exactly what the item says and nothing more: add no day, time, place, condition or \
+extra wish that the item doesn't give. The traveler speaks in the first person about their own wishes ("I'd love...", never their own name in the third person); a relayed change names the person it comes from. Write days naturally (e.g. "Saturday afternoon"), not as "day 2 (Saturday)". First names only; never use he/she/him/her for any traveler, use the name or "they"."""
 
 
 class Turn(BaseModel):
@@ -54,6 +58,8 @@ class Turn(BaseModel):
 
 class Chat(BaseModel):
     turns: list[Turn]
+    abandoned_raised_turn: int    # 0-based index of the turn where the traveler raises the abandoned idea
+    abandoned_dropped_turn: int   # 0-based index of the turn where the traveler drops it
 
 
 class Snippet(BaseModel):
@@ -69,6 +75,8 @@ class Snippets(BaseModel):
 class ItemCheck(BaseModel):
     number: int
     clearly_stated: bool
+    added_condition: bool   # the traveler adds a day, time, place or condition the item doesn't have
+    undercut: bool          # something later in the chat seems to take it back or cast doubt on it
 
 
 class ReadBack(BaseModel):
@@ -80,7 +88,9 @@ class ReadBack(BaseModel):
 CHECK_SYSTEM = """You check chat transcripts for a research dataset. You get a chat between a \
 traveler and a travel assistant, and a numbered list of trip requirements that the chat should \
 contain. For each numbered item, say whether the chat clearly states it, with the same names, \
-numbers, days and meaning (paraphrase is fine). Then say whether the abandoned idea is clearly \
+numbers, days and meaning (paraphrase is fine); whether the traveler adds a day, time, place or \
+condition the item doesn't have (added_condition); and whether anything later in the chat seems to \
+take it back or cast doubt on it, such as a "never mind" right after it (undercut). Then say whether the abandoned idea is clearly \
 dropped. Finally, list any other firm trip requirement the traveler states that is not in the \
 list: a new hard requirement about which hotel, restaurants or activities to choose, or when \
 activities happen. Do not list: reasons or background for an item already on the list, \
@@ -143,10 +153,10 @@ def snippet_script(trip, s):
     return "\n".join(lines)
 
 
-def splice(filler, snippets, rng):
+def splice(filler, snippets, rng, avoid=()):
     """Insert each snippet (traveler line + assistant reply) after an assistant turn,
     spread evenly through the chat with some jitter, never in the first two turns."""
-    slots = [i for i in range(1, len(filler), 2) if i >= 3] or [i for i in range(1, len(filler), 2)] or [len(filler) - 1]
+    slots = [i for i in range(1, len(filler), 2) if i >= 3 and i not in avoid] or [i for i in range(1, len(filler), 2)] or [len(filler) - 1]
     n = len(snippets)
     order = {}
     for j in range(n):
@@ -160,6 +170,13 @@ def splice(filler, snippets, rng):
             sn = snippets[j]
             out += [{"speaker": "traveler", "text": sn["traveler"]}, {"speaker": "assistant", "text": sn["assistant"]}]
     return out
+
+
+PRONOUN = re.compile(r"\b(he|she|him|her|his|hers|himself|herself)\b", re.I)
+
+
+def has_pronoun(texts):
+    return any(PRONOUN.search(t) for t in texts)
 
 
 def expected_items(trip, s):
@@ -193,7 +210,7 @@ def _dry_render(trip, s):
     return turns
 
 
-def render_session(trip, s, idx, tries=5):
+def render_session(trip, s, idx, tries=6):
     """Write the small talk and the requirement exchanges separately, splice them,
     then read the whole chat back. A failed check regenerates only the part at fault."""
     if config.DRY:
@@ -203,6 +220,7 @@ def render_session(trip, s, idx, tries=5):
     items = expected_items(trip, s)
     listing = "\n".join(f"{i}. {x}" for i, x in enumerate(items, 1))
     filler = snippets = last = None
+    avoid = set()
     for attempt in range(1, tries + 1):
         if filler is None:
             chat, _ = llm.parse("session_filler", config.WRITER_MODEL,
@@ -211,16 +229,25 @@ def render_session(trip, s, idx, tries=5):
             filler = [t.model_dump() for t in chat.turns] if chat else None
             if filler and filler[0]["speaker"] != "traveler":
                 filler = None
+            elif filler:
+                a, b = chat.abandoned_raised_turn, chat.abandoned_dropped_turn
+                if not (0 <= a <= b < len(filler)):   # (he/she here is usually family or staff, so not checked)
+                    print(f"  {trip['trip_id']} s{s['n']}: filler rejected (abandoned idea turns {a}-{b})")
+                    filler = None
+                else:
+                    avoid = set(range(a, b))   # never splice between raising and dropping the idea
         if snippets is None and items:
             sn, _ = llm.parse("session_snippets", config.WRITER_MODEL,
                               [{"role": "user", "content": snippet_script(trip, s)}], Snippets,
                               system=SNIPPET_SYSTEM, effort="low")
             snippets = [x.model_dump() for x in sorted(sn.items, key=lambda x: x.number)] if sn else None
-            if snippets is not None and len(snippets) != len(items):
+            if snippets is not None and (len(snippets) != len(items) or
+                                         has_pronoun(x for sn_ in snippets for x in (sn_["traveler"], sn_["assistant"]))):
+                print(f"  {trip['trip_id']} s{s['n']}: snippets rejected (count or he/she)")
                 snippets = None
         if filler is None or (items and snippets is None):
             continue
-        turns = splice(filler, snippets or [], rng)
+        turns = splice(filler, snippets or [], rng, avoid)
         words = sum(len(t["text"].split()) for t in turns)
         if words < config.MIN_CHAT_WORDS:
             print(f"  {trip['trip_id']} s{s['n']}: only {words} words (try {attempt})")
@@ -234,13 +261,15 @@ def render_session(trip, s, idx, tries=5):
         last = rb.model_dump() if rb else None
         if rb is None:
             continue
-        items_ok = len(rb.items) == len(items) and all(i.clearly_stated for i in rb.items)
+        items_ok = len(rb.items) == len(items) and all(i.clearly_stated and not i.added_condition and not i.undercut
+                                                       for i in rb.items)
         filler_ok = rb.abandoned_idea_dropped and not rb.other_requirements
         if items_ok and filler_ok:
             return {"turns": turns, "tries": attempt, "check": last}
         print(f"  {trip['trip_id']} s{s['n']}: read-back failed (try {attempt}): {last}")
-        if not items_ok:
-            snippets = None
+        wording_bad = len(rb.items) != len(items) or any(not i.clearly_stated or i.added_condition for i in rb.items)
+        if wording_bad:
+            snippets = None   # an item only undercut by its neighbour just gets re-spliced at new positions
         if not filler_ok:
             filler = None
             if attempt >= 2:   # extras can come from a snippet too (e.g. a reason read as a requirement)
