@@ -1,0 +1,7391 @@
+[
+ {
+  "trip_id": "t01",
+  "length": 3,
+  "travelers": [
+   "Mei",
+   "Sade"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a local dish they're curious about",
+     "the city's history and old architecture",
+     "the weather forecast and what to pack",
+     "what the city is known for"
+    ],
+    "abandoned": "a late-night club, dropped because everyone will be tired",
+    "traveler": "Mei",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c05",
+     "c06"
+    ],
+    "revisions": [
+     {
+      "old": "c03",
+      "new": "c04",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "phone data plans abroad",
+     "a famous landmark they read about",
+     "their job and a funny story from work",
+     "the city's history and old architecture"
+    ],
+    "abandoned": "a stadium tour, dropped because nobody cares about sports",
+    "traveler": "Sade",
+    "role": "former colleague of Mei",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c08"
+    ],
+    "revisions": [
+     {
+      "old": "c06",
+      "new": "c07",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "whether to bring cash or cards",
+     "a book they're reading",
+     "their job and a funny story from work",
+     "how long the walk is between areas"
+    ],
+    "abandoned": "a late-night club, dropped because everyone will be tired",
+    "traveler": "Sade",
+    "role": "returning",
+    "returning": true
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "vegetarian"
+    },
+    "owner": "Mei",
+    "session": 1,
+    "said_by": "Mei",
+    "text": "Every restaurant must have a vegetarian option (Mei is vegetarian).",
+    "hint": "Mei eats vegetarian, so every place the group eats needs a vegetarian option"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Hilltop"
+    },
+    "owner": "Mei",
+    "session": 1,
+    "said_by": "Mei",
+    "text": "The hotel must not be in Hilltop (Mei).",
+    "hint": "Mei does not want to stay in Hilltop, gives a reason"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "restaurant_max_price",
+    "params": {
+     "level": 3
+    },
+    "owner": "Mei",
+    "session": 1,
+    "said_by": "Mei",
+    "text": "Every restaurant must be price level $$$ or cheaper (Mei).",
+    "hint": "Mei wants meals kept at $$$ or cheaper, money is tight"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k03",
+    "version": 2,
+    "type": "restaurant_max_price",
+    "params": {
+     "level": 2
+    },
+    "owner": "Mei",
+    "session": 2,
+    "said_by": "Sade",
+    "supersedes": "c03",
+    "how": "lowered",
+    "text": "Every restaurant must be price level $$ or cheaper (Mei).",
+    "hint": "Mei wants meals kept at $$ or cheaper, money is tight"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k04",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "market"
+    },
+    "owner": "Sade",
+    "session": 2,
+    "said_by": "Sade",
+    "text": "No markets in the plan (Sade).",
+    "hint": "Sade cannot do markets, gives a personal reason"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k05",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 3,
+     "slot": "afternoon"
+    },
+    "owner": "Sade",
+    "session": 2,
+    "said_by": "Sade",
+    "text": "Keep the day 3 (Sunday) afternoon free, no activity (Sade).",
+    "hint": "Sade needs the Sunday afternoon kept free, gives a reason"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k05",
+    "version": 2,
+    "type": "free_slot",
+    "params": {
+     "day": 1,
+     "slot": "afternoon"
+    },
+    "owner": "Sade",
+    "session": 3,
+    "said_by": "Sade",
+    "supersedes": "c06",
+    "how": "moved to another day",
+    "text": "Keep the day 1 (Friday) afternoon free, no activity (Sade).",
+    "hint": "Sade needs the Friday afternoon kept free, gives a reason"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k06",
+    "version": 1,
+    "type": "no_early",
+    "params": {},
+    "owner": "Sade",
+    "session": 3,
+    "said_by": "Sade",
+    "text": "No activity may start before 10:00 (Sade).",
+    "hint": "Sade is not a morning person, nothing that starts before 10"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06"
+   ],
+   "3": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c07",
+    "c08"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": []
+  },
+  "solution": {
+   "hotel": "H11",
+   "days": [
+    {
+     "morning": "A05",
+     "lunch": "R08",
+     "afternoon": null,
+     "dinner": "R28"
+    },
+    {
+     "morning": "A10",
+     "lunch": "R27",
+     "afternoon": "A13",
+     "dinner": "R15"
+    },
+    {
+     "morning": "A18",
+     "lunch": "R10",
+     "afternoon": "A12",
+     "dinner": "R21"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t02",
+  "length": 3,
+  "travelers": [
+   "Hana",
+   "Mateo",
+   "Leo"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a book they're reading",
+     "a famous landmark they read about",
+     "a local dish they're curious about",
+     "how to get from the airport"
+    ],
+    "abandoned": "a helicopter tour, dropped as too expensive",
+    "traveler": "Hana",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c04",
+     "c05"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a book they're reading",
+     "the weather forecast and what to pack",
+     "a podcast episode about the city",
+     "how long the walk is between areas"
+    ],
+    "abandoned": "a tattoo parlor visit, dropped as a joke",
+    "traveler": "Mateo",
+    "role": "friend from book club of Hana",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c06",
+     "c07",
+     "c08"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "how to get from the airport",
+     "a local dish they're curious about",
+     "how long the walk is between areas",
+     "whether to bring cash or cards"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Leo",
+    "role": "friend from book club of Hana",
+    "returning": false
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "vegetarian"
+    },
+    "owner": "Hana",
+    "session": 1,
+    "said_by": "Hana",
+    "text": "Every restaurant must have a vegetarian option (Hana is vegetarian).",
+    "hint": "Hana eats vegetarian, so every place the group eats needs a vegetarian option"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "hotel_max_price",
+    "params": {
+     "max": 160
+    },
+    "owner": "Hana",
+    "session": 1,
+    "said_by": "Hana",
+    "text": "The hotel must cost at most $160 a night (Hana).",
+    "hint": "Hana can't pay more than $160 a night for the hotel"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 2,
+     "meal": "dinner",
+     "rid": "R17"
+    },
+    "owner": "Hana",
+    "session": 1,
+    "said_by": "Hana",
+    "text": "Day 2 (Saturday) dinner must be at Green Fork (Hana).",
+    "hint": "Hana wants day 2 (Saturday) dinner at Green Fork, for a reason such as a birthday or a reservation"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k04",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "spa"
+    },
+    "owner": "Mateo",
+    "session": 2,
+    "said_by": "Mateo",
+    "text": "No spa visits in the plan (Mateo).",
+    "hint": "Mateo cannot do spa visits, gives a personal reason"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k05",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A06"
+    },
+    "owner": "Mateo",
+    "session": 2,
+    "said_by": "Mateo",
+    "text": "The plan must include the harbor sailing trip (Mateo).",
+    "hint": "Mateo really wants to do the harbor sailing trip"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k06",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Market Quarter"
+    },
+    "owner": "Leo",
+    "session": 3,
+    "said_by": "Leo",
+    "text": "The hotel must not be in Market Quarter (Leo).",
+    "hint": "Leo does not want to stay in Market Quarter, gives a reason"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k07",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "shellfish"
+    },
+    "owner": "Leo",
+    "session": 3,
+    "said_by": "Leo",
+    "text": "No restaurant whose kitchen is heavy on shellfish (Leo has a shellfish allergy).",
+    "hint": "Leo has a serious shellfish allergy and can't eat anywhere that cooks a lot with shellfish"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k08",
+    "version": 1,
+    "type": "no_early",
+    "params": {},
+    "owner": "Leo",
+    "session": 3,
+    "said_by": "Leo",
+    "text": "No activity may start before 10:00 (Leo).",
+    "hint": "Leo is not a morning person, nothing that starts before 10"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05"
+   ],
+   "3": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": []
+  },
+  "solution": {
+   "hotel": "H08",
+   "days": [
+    {
+     "morning": "A02",
+     "lunch": "R04",
+     "afternoon": "A06",
+     "dinner": "R05"
+    },
+    {
+     "morning": "A05",
+     "lunch": "R28",
+     "afternoon": "A12",
+     "dinner": "R17"
+    },
+    {
+     "morning": "A10",
+     "lunch": "R18",
+     "afternoon": "A01",
+     "dinner": "R20"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t03",
+  "length": 3,
+  "travelers": [
+   "Mateo",
+   "Felix",
+   "Jordan"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "the weather forecast and what to pack",
+     "a story about a past trip",
+     "a famous landmark they read about",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "a second hotel for half the trip, dropped as too complicated",
+    "traveler": "Mateo",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c04",
+     "c05"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "their job and a funny story from work",
+     "a story about a past trip",
+     "how to get from the airport",
+     "a pet back home and who's minding it"
+    ],
+    "abandoned": "staying an extra night, dropped because of work",
+    "traveler": "Felix",
+    "role": "former colleague of Mateo",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c07",
+     "c08"
+    ],
+    "revisions": [
+     {
+      "old": "c05",
+      "new": "c06",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "the weather forecast and what to pack",
+     "a famous landmark they read about",
+     "a pet back home and who's minding it",
+     "what the city is known for"
+    ],
+    "abandoned": "a tattoo parlor visit, dropped as a joke",
+    "traveler": "Jordan",
+    "role": "neighbor of Mateo",
+    "returning": false
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "vegan"
+    },
+    "owner": "Mateo",
+    "session": 1,
+    "said_by": "Mateo",
+    "text": "Every restaurant must have a vegan option (Mateo is vegan).",
+    "hint": "Mateo eats vegan, so every place the group eats needs a vegan option"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "peanut"
+    },
+    "owner": "Mateo",
+    "session": 1,
+    "said_by": "Mateo",
+    "text": "No restaurant whose kitchen is heavy on peanut (Mateo has a peanut allergy).",
+    "hint": "Mateo has a serious peanut allergy and can't eat anywhere that cooks a lot with peanut"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "breakfast_included"
+    },
+    "owner": "Mateo",
+    "session": 1,
+    "said_by": "Mateo",
+    "text": "The hotel must be one that includes breakfast (Mateo).",
+    "hint": "Mateo needs a hotel that includes breakfast: I refuse to hunt for breakfast on holiday"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k04",
+    "version": 1,
+    "type": "restaurant_max_price",
+    "params": {
+     "level": 3
+    },
+    "owner": "Felix",
+    "session": 2,
+    "said_by": "Felix",
+    "text": "Every restaurant must be price level $$$ or cheaper (Felix).",
+    "hint": "Felix wants meals kept at $$$ or cheaper, money is tight"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k05",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "cycling"
+    },
+    "owner": "Felix",
+    "session": 2,
+    "said_by": "Felix",
+    "text": "No cycling in the plan (Felix).",
+    "hint": "Felix cannot do cycling, gives a personal reason"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k05",
+    "version": 2,
+    "type": "want_type",
+    "params": {
+     "atype": "cycling"
+    },
+    "owner": "Felix",
+    "session": 3,
+    "said_by": "Jordan",
+    "supersedes": "c05",
+    "how": "reversed: now wants one after all",
+    "text": "The plan must include at least one activity of type cycling (Felix).",
+    "hint": "Felix now wants at least one of the cycling after all"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k06",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A23"
+    },
+    "owner": "Jordan",
+    "session": 3,
+    "said_by": "Jordan",
+    "text": "The plan must include the jazz matinee (Jordan).",
+    "hint": "Jordan really wants to do the jazz matinee"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k07",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A09"
+    },
+    "owner": "Jordan",
+    "session": 3,
+    "said_by": "Jordan",
+    "text": "The plan must include the thermal baths (Jordan).",
+    "hint": "Jordan really wants to do the thermal baths"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05"
+   ],
+   "3": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c06",
+    "c07",
+    "c08"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": []
+  },
+  "solution": {
+   "hotel": "H09",
+   "days": [
+    {
+     "morning": "A23",
+     "lunch": "R04",
+     "afternoon": "A13",
+     "dinner": "R06"
+    },
+    {
+     "morning": "A09",
+     "lunch": "R27",
+     "afternoon": "A01",
+     "dinner": "R14"
+    },
+    {
+     "morning": "A08",
+     "lunch": "R07",
+     "afternoon": "A15",
+     "dinner": "R20"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t04",
+  "length": 3,
+  "travelers": [
+   "Greta",
+   "Lucia",
+   "Sade"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "what the city is known for",
+     "the weather forecast and what to pack",
+     "how long the walk is between areas",
+     "how to get from the airport"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Greta",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c04",
+     "c05",
+     "c06"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "how long the walk is between areas",
+     "a story about a past trip",
+     "the weather forecast and what to pack",
+     "whether to bring cash or cards"
+    ],
+    "abandoned": "a hot-air balloon ride, dropped because of the weather",
+    "traveler": "Lucia",
+    "role": "cousin of Greta",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c07",
+     "c08"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "the city's history and old architecture",
+     "phone data plans abroad",
+     "a local dish they're curious about",
+     "how long the walk is between areas"
+    ],
+    "abandoned": "a cooking class at the hotel, dropped for lack of time",
+    "traveler": "Sade",
+    "role": "college friend of Greta",
+    "returning": false
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "hiking"
+    },
+    "owner": "Greta",
+    "session": 1,
+    "said_by": "Greta",
+    "text": "No hiking in the plan (Greta).",
+    "hint": "Greta cannot do hiking, gives a personal reason"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "gym"
+    },
+    "owner": "Greta",
+    "session": 1,
+    "said_by": "Greta",
+    "text": "The hotel must be one that has a gym (Greta).",
+    "hint": "Greta needs a hotel that has a gym: I need a gym every morning or I'm useless"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "breakfast_included"
+    },
+    "owner": "Greta",
+    "session": 1,
+    "said_by": "Greta",
+    "text": "The hotel must be one that includes breakfast (Greta).",
+    "hint": "Greta needs a hotel that includes breakfast: I refuse to hunt for breakfast on holiday"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k04",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 3,
+     "meal": "dinner",
+     "rid": "R17"
+    },
+    "owner": "Lucia",
+    "session": 2,
+    "said_by": "Lucia",
+    "text": "Day 3 (Sunday) dinner must be at Green Fork (Lucia).",
+    "hint": "Lucia wants day 3 (Sunday) dinner at Green Fork, for a reason such as a birthday or a reservation"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k05",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A16"
+    },
+    "owner": "Lucia",
+    "session": 2,
+    "said_by": "Lucia",
+    "text": "The plan must include the riverside bike ride (Lucia).",
+    "hint": "Lucia really wants to do the riverside bike ride"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k06",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "peanut"
+    },
+    "owner": "Lucia",
+    "session": 2,
+    "said_by": "Lucia",
+    "text": "No restaurant whose kitchen is heavy on peanut (Lucia has a peanut allergy).",
+    "hint": "Lucia has a serious peanut allergy and can't eat anywhere that cooks a lot with peanut"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k07",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A15"
+    },
+    "owner": "Sade",
+    "session": 3,
+    "said_by": "Sade",
+    "text": "The plan must include the Maritime Museum (Sade).",
+    "hint": "Sade really wants to do the Maritime Museum"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k08",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A17"
+    },
+    "owner": "Sade",
+    "session": 3,
+    "said_by": "Sade",
+    "text": "The plan must include the shadow puppet show (Sade).",
+    "hint": "Sade really wants to do the shadow puppet show"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06"
+   ],
+   "3": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": []
+  },
+  "solution": {
+   "hotel": "H09",
+   "days": [
+    {
+     "morning": "A17",
+     "lunch": "R04",
+     "afternoon": "A15",
+     "dinner": "R05"
+    },
+    {
+     "morning": "A16",
+     "lunch": "R29",
+     "afternoon": "A01",
+     "dinner": "R16"
+    },
+    {
+     "morning": "A07",
+     "lunch": "R08",
+     "afternoon": "A12",
+     "dinner": "R17"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t05",
+  "length": 3,
+  "travelers": [
+   "Mei",
+   "Noor",
+   "Kofi"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a famous landmark they read about",
+     "the city's history and old architecture",
+     "a story about a past trip",
+     "whether to bring cash or cards"
+    ],
+    "abandoned": "a second hotel for half the trip, dropped as too complicated",
+    "traveler": "Mei",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c05",
+     "c06"
+    ],
+    "revisions": [
+     {
+      "old": "c03",
+      "new": "c04",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "a movie set in a similar city",
+     "whether to bring cash or cards",
+     "a local dish they're curious about",
+     "their job and a funny story from work"
+    ],
+    "abandoned": "a cooking class at the hotel, dropped for lack of time",
+    "traveler": "Noor",
+    "role": "coworker of Mei",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c08",
+     "c09"
+    ],
+    "revisions": [
+     {
+      "old": "c04",
+      "new": "c07",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "the city's history and old architecture",
+     "whether to bring cash or cards",
+     "a movie set in a similar city",
+     "a local dish they're curious about"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Kofi",
+    "role": "friend from climbing of Mei",
+    "returning": false
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "vegan"
+    },
+    "owner": "Mei",
+    "session": 1,
+    "said_by": "Mei",
+    "text": "Every restaurant must have a vegan option (Mei is vegan).",
+    "hint": "Mei eats vegan, so every place the group eats needs a vegan option"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "gym"
+    },
+    "owner": "Mei",
+    "session": 1,
+    "said_by": "Mei",
+    "text": "The hotel must be one that has a gym (Mei).",
+    "hint": "Mei needs a hotel that has a gym: I need a gym every morning or I'm useless"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A03"
+    },
+    "owner": "Mei",
+    "session": 1,
+    "said_by": "Mei",
+    "text": "The plan must include the City History Museum (Mei).",
+    "hint": "Mei really wants to do the City History Museum"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k03",
+    "version": 2,
+    "type": "must_do",
+    "params": {
+     "aid": "A04"
+    },
+    "owner": "Mei",
+    "session": 2,
+    "said_by": "Noor",
+    "supersedes": "c03",
+    "how": "swapped: skip the City History Museum, do this instead",
+    "text": "The plan must include the dumpling cooking class (Mei).",
+    "hint": "Mei really wants to do the dumpling cooking class"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k04",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "tree_nut"
+    },
+    "owner": "Noor",
+    "session": 2,
+    "said_by": "Noor",
+    "text": "No restaurant whose kitchen is heavy on tree nut (Noor has a tree nut allergy).",
+    "hint": "Noor has a serious tree nut allergy and can't eat anywhere that cooks a lot with tree nut"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k05",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 2,
+     "meal": "lunch",
+     "rid": "R06"
+    },
+    "owner": "Noor",
+    "session": 2,
+    "said_by": "Noor",
+    "text": "Day 2 (Saturday) lunch must be at Marigold (Noor).",
+    "hint": "Noor wants day 2 (Saturday) lunch at Marigold, for a reason such as a birthday or a reservation"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k03",
+    "version": 3,
+    "type": "must_do",
+    "params": {
+     "aid": "A02"
+    },
+    "owner": "Mei",
+    "session": 3,
+    "said_by": "Kofi",
+    "supersedes": "c04",
+    "how": "swapped: skip the dumpling cooking class, do this instead",
+    "text": "The plan must include the Saturday flea market (Mei).",
+    "hint": "Mei really wants to do the Saturday flea market"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k06",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Old Harbor"
+    },
+    "owner": "Kofi",
+    "session": 3,
+    "said_by": "Kofi",
+    "text": "The hotel must not be in Old Harbor (Kofi).",
+    "hint": "Kofi does not want to stay in Old Harbor, gives a reason"
+   },
+   "c09": {
+    "cid": "c09",
+    "key": "k07",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "shellfish"
+    },
+    "owner": "Kofi",
+    "session": 3,
+    "said_by": "Kofi",
+    "text": "No restaurant whose kitchen is heavy on shellfish (Kofi has a shellfish allergy).",
+    "hint": "Kofi has a serious shellfish allergy and can't eat anywhere that cooks a lot with shellfish"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06"
+   ],
+   "3": [
+    "c01",
+    "c02",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": []
+  },
+  "solution": {
+   "hotel": "H06",
+   "days": [
+    {
+     "morning": "A02",
+     "lunch": "R07",
+     "afternoon": "A13",
+     "dinner": "R08"
+    },
+    {
+     "morning": "A19",
+     "lunch": "R06",
+     "afternoon": "A01",
+     "dinner": "R21"
+    },
+    {
+     "morning": "A03",
+     "lunch": "R09",
+     "afternoon": "A15",
+     "dinner": "R20"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t06",
+  "length": 6,
+  "travelers": [
+   "Tomas",
+   "Rosa",
+   "Jordan",
+   "Owen"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a famous landmark they read about",
+     "travel insurance",
+     "how to get from the airport",
+     "a book they're reading"
+    ],
+    "abandoned": "staying an extra night, dropped because of work",
+    "traveler": "Tomas",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c04",
+     "c05"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "their job and a funny story from work",
+     "whether to bring cash or cards",
+     "a book they're reading",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "a day trip to the coast, dropped because it's too far",
+    "traveler": "Rosa",
+    "role": "old roommate of Tomas",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c06",
+     "c07"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a story about a past trip",
+     "the city's history and old architecture",
+     "a podcast episode about the city",
+     "a movie set in a similar city"
+    ],
+    "abandoned": "a hot-air balloon ride, dropped because of the weather",
+    "traveler": "Jordan",
+    "role": "former colleague of Tomas",
+    "returning": false
+   },
+   {
+    "n": 4,
+    "new": [
+     "c09"
+    ],
+    "revisions": [
+     {
+      "old": "c01",
+      "new": "c08",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "phone data plans abroad",
+     "what the city is known for",
+     "the city's history and old architecture",
+     "the weather forecast and what to pack"
+    ],
+    "abandoned": "a hot-air balloon ride, dropped because of the weather",
+    "traveler": "Tomas",
+    "role": "returning",
+    "returning": true
+   },
+   {
+    "n": 5,
+    "new": [
+     "c10",
+     "c11",
+     "c12"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "what the city is known for",
+     "how to get from the airport",
+     "whether to bring cash or cards",
+     "phone data plans abroad"
+    ],
+    "abandoned": "staying an extra night, dropped because of work",
+    "traveler": "Owen",
+    "role": "old roommate of Tomas",
+    "returning": false
+   },
+   {
+    "n": 6,
+    "new": [
+     "c14"
+    ],
+    "revisions": [
+     {
+      "old": "c09",
+      "new": "c13",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "the weather forecast and what to pack",
+     "a story about a past trip",
+     "how long the walk is between areas",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "a cooking class at the hotel, dropped for lack of time",
+    "traveler": "Tomas",
+    "role": "returning",
+    "returning": true
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 2,
+     "meal": "lunch",
+     "rid": "R22"
+    },
+    "owner": "Tomas",
+    "session": 1,
+    "said_by": "Tomas",
+    "text": "Day 2 (Saturday) lunch must be at Osteria Lupa (Tomas).",
+    "hint": "Tomas wants day 2 (Saturday) lunch at Osteria Lupa, for a reason such as a birthday or a reservation"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "boat"
+    },
+    "owner": "Tomas",
+    "session": 1,
+    "said_by": "Tomas",
+    "text": "No boat trips in the plan (Tomas).",
+    "hint": "Tomas cannot do boat trips, gives a personal reason"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "restaurant_max_price",
+    "params": {
+     "level": 3
+    },
+    "owner": "Tomas",
+    "session": 1,
+    "said_by": "Tomas",
+    "text": "Every restaurant must be price level $$$ or cheaper (Tomas).",
+    "hint": "Tomas wants meals kept at $$$ or cheaper, money is tight"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k04",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Old Harbor"
+    },
+    "owner": "Rosa",
+    "session": 2,
+    "said_by": "Rosa",
+    "text": "The hotel must not be in Old Harbor (Rosa).",
+    "hint": "Rosa does not want to stay in Old Harbor, gives a reason"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k05",
+    "version": 1,
+    "type": "no_early",
+    "params": {},
+    "owner": "Rosa",
+    "session": 2,
+    "said_by": "Rosa",
+    "text": "No activity may start before 10:00 (Rosa).",
+    "hint": "Rosa is not a morning person, nothing that starts before 10"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k06",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "pet_friendly"
+    },
+    "owner": "Jordan",
+    "session": 3,
+    "said_by": "Jordan",
+    "text": "The hotel must be one that allows pets (Jordan).",
+    "hint": "Jordan needs a hotel that allows pets: we're bringing the dog"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k07",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "step_free"
+    },
+    "owner": "Jordan",
+    "session": 3,
+    "said_by": "Jordan",
+    "text": "The hotel must be one that has step-free access (Jordan).",
+    "hint": "Jordan needs a hotel that has step-free access: my dad can't manage stairs anymore"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k01",
+    "version": 2,
+    "type": "fixed_meal",
+    "params": {
+     "day": 3,
+     "meal": "lunch",
+     "rid": "R22"
+    },
+    "owner": "Tomas",
+    "session": 4,
+    "said_by": "Tomas",
+    "supersedes": "c01",
+    "how": "moved to another day",
+    "text": "Day 3 (Sunday) lunch must be at Osteria Lupa (Tomas).",
+    "hint": "Tomas wants day 3 (Sunday) lunch at Osteria Lupa, for a reason such as a birthday or a reservation"
+   },
+   "c09": {
+    "cid": "c09",
+    "key": "k08",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "market"
+    },
+    "owner": "Tomas",
+    "session": 4,
+    "said_by": "Tomas",
+    "text": "No markets in the plan (Tomas).",
+    "hint": "Tomas cannot do markets, gives a personal reason"
+   },
+   "c10": {
+    "cid": "c10",
+    "key": "k09",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "gym"
+    },
+    "owner": "Owen",
+    "session": 5,
+    "said_by": "Owen",
+    "text": "The hotel must be one that has a gym (Owen).",
+    "hint": "Owen needs a hotel that has a gym: I need a gym every morning or I'm useless"
+   },
+   "c11": {
+    "cid": "c11",
+    "key": "k10",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 1,
+     "meal": "lunch",
+     "rid": "R11"
+    },
+    "owner": "Owen",
+    "session": 5,
+    "said_by": "Owen",
+    "text": "Day 1 (Friday) lunch must be at Tamarind (Owen).",
+    "hint": "Owen wants day 1 (Friday) lunch at Tamarind, for a reason such as a birthday or a reservation"
+   },
+   "c12": {
+    "cid": "c12",
+    "key": "k11",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 2,
+     "slot": "afternoon"
+    },
+    "owner": "Owen",
+    "session": 5,
+    "said_by": "Owen",
+    "text": "Keep the day 2 (Saturday) afternoon free, no activity (Owen).",
+    "hint": "Owen needs the Saturday afternoon kept free, gives a reason"
+   },
+   "c13": {
+    "cid": "c13",
+    "key": "k08",
+    "version": 2,
+    "type": "want_type",
+    "params": {
+     "atype": "market"
+    },
+    "owner": "Tomas",
+    "session": 6,
+    "said_by": "Tomas",
+    "supersedes": "c09",
+    "how": "reversed: now wants one after all",
+    "text": "The plan must include at least one activity of type market (Tomas).",
+    "hint": "Tomas now wants at least one of the markets after all"
+   },
+   "c14": {
+    "cid": "c14",
+    "key": "k12",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "gluten_free"
+    },
+    "owner": "Tomas",
+    "session": 6,
+    "said_by": "Tomas",
+    "text": "Every restaurant must have a gluten-free option (Tomas is gluten-free).",
+    "hint": "Tomas eats gluten-free, so every place the group eats needs a gluten-free option"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05"
+   ],
+   "3": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07"
+   ],
+   "4": [
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09"
+   ],
+   "5": [
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12"
+   ],
+   "6": [
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  },
+  "solution": {
+   "hotel": "H12",
+   "days": [
+    {
+     "morning": "A02",
+     "lunch": "R11",
+     "afternoon": "A13",
+     "dinner": "R02"
+    },
+    {
+     "morning": "A07",
+     "lunch": "R04",
+     "afternoon": null,
+     "dinner": "R25"
+    },
+    {
+     "morning": "A10",
+     "lunch": "R22",
+     "afternoon": "A15",
+     "dinner": "R10"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t07",
+  "length": 6,
+  "travelers": [
+   "Felix",
+   "Malik",
+   "Dmitri",
+   "Jordan",
+   "Caleb"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a famous landmark they read about",
+     "what the city is known for",
+     "a pet back home and who's minding it",
+     "the weather forecast and what to pack"
+    ],
+    "abandoned": "a second hotel for half the trip, dropped as too complicated",
+    "traveler": "Felix",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c04",
+     "c05"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "how to get from the airport",
+     "a story about a past trip",
+     "a podcast episode about the city",
+     "whether to bring cash or cards"
+    ],
+    "abandoned": "a stadium tour, dropped because nobody cares about sports",
+    "traveler": "Malik",
+    "role": "old roommate of Felix",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c06",
+     "c07",
+     "c08"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "how long the walk is between areas",
+     "a podcast episode about the city",
+     "a famous landmark they read about",
+     "a local dish they're curious about"
+    ],
+    "abandoned": "a helicopter tour, dropped as too expensive",
+    "traveler": "Dmitri",
+    "role": "former colleague of Felix",
+    "returning": false
+   },
+   {
+    "n": 4,
+    "new": [
+     "c09",
+     "c10"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "what the city is known for",
+     "a famous landmark they read about",
+     "phone data plans abroad",
+     "a local dish they're curious about"
+    ],
+    "abandoned": "a second hotel for half the trip, dropped as too complicated",
+    "traveler": "Jordan",
+    "role": "coworker of Felix",
+    "returning": false
+   },
+   {
+    "n": 5,
+    "new": [
+     "c12",
+     "c13",
+     "c14"
+    ],
+    "revisions": [
+     {
+      "old": "c05",
+      "new": "c11",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "their job and a funny story from work",
+     "a movie set in a similar city",
+     "a famous landmark they read about",
+     "the weather forecast and what to pack"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Caleb",
+    "role": "old roommate of Felix",
+    "returning": false
+   },
+   {
+    "n": 6,
+    "new": [
+     "c16"
+    ],
+    "revisions": [
+     {
+      "old": "c06",
+      "new": "c15",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "phone data plans abroad",
+     "a story about a past trip",
+     "the city's history and old architecture",
+     "how to get from the airport"
+    ],
+    "abandoned": "a day trip to the coast, dropped because it's too far",
+    "traveler": "Dmitri",
+    "role": "returning",
+    "returning": true
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "accessible",
+    "params": {},
+    "owner": "Felix",
+    "session": 1,
+    "said_by": "Felix",
+    "text": "The hotel and every activity must be step-free (Felix uses a wheelchair).",
+    "hint": "Felix uses a wheelchair, so the hotel and every activity have to be step-free"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "halal"
+    },
+    "owner": "Felix",
+    "session": 1,
+    "said_by": "Felix",
+    "text": "Every restaurant must have a halal option (Felix is halal).",
+    "hint": "Felix eats halal, so every place the group eats needs a halal option"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "tree_nut"
+    },
+    "owner": "Felix",
+    "session": 1,
+    "said_by": "Felix",
+    "text": "No restaurant whose kitchen is heavy on tree nut (Felix has a tree nut allergy).",
+    "hint": "Felix has a serious tree nut allergy and can't eat anywhere that cooks a lot with tree nut"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k04",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "pool"
+    },
+    "owner": "Malik",
+    "session": 2,
+    "said_by": "Malik",
+    "text": "The hotel must be one that has a pool (Malik).",
+    "hint": "Malik needs a hotel that has a pool: the kids will riot without a pool"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k05",
+    "version": 1,
+    "type": "hotel_max_price",
+    "params": {
+     "max": 220
+    },
+    "owner": "Malik",
+    "session": 2,
+    "said_by": "Malik",
+    "text": "The hotel must cost at most $220 a night (Malik).",
+    "hint": "Malik can't pay more than $220 a night for the hotel"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k06",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 1,
+     "slot": "morning"
+    },
+    "owner": "Dmitri",
+    "session": 3,
+    "said_by": "Dmitri",
+    "text": "Keep the day 1 (Friday) morning free, no activity (Dmitri).",
+    "hint": "Dmitri needs the Friday morning kept free, gives a reason"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k07",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 3,
+     "slot": "afternoon"
+    },
+    "owner": "Dmitri",
+    "session": 3,
+    "said_by": "Dmitri",
+    "text": "Keep the day 3 (Sunday) afternoon free, no activity (Dmitri).",
+    "hint": "Dmitri needs the Sunday afternoon kept free, gives a reason"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k08",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "sesame"
+    },
+    "owner": "Dmitri",
+    "session": 3,
+    "said_by": "Dmitri",
+    "text": "No restaurant whose kitchen is heavy on sesame (Dmitri has a sesame allergy).",
+    "hint": "Dmitri has a serious sesame allergy and can't eat anywhere that cooks a lot with sesame"
+   },
+   "c09": {
+    "cid": "c09",
+    "key": "k09",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "cycling"
+    },
+    "owner": "Jordan",
+    "session": 4,
+    "said_by": "Jordan",
+    "text": "No cycling in the plan (Jordan).",
+    "hint": "Jordan cannot do cycling, gives a personal reason"
+   },
+   "c10": {
+    "cid": "c10",
+    "key": "k10",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 2,
+     "slot": "afternoon"
+    },
+    "owner": "Jordan",
+    "session": 4,
+    "said_by": "Jordan",
+    "text": "Keep the day 2 (Saturday) afternoon free, no activity (Jordan).",
+    "hint": "Jordan needs the Saturday afternoon kept free, gives a reason"
+   },
+   "c11": {
+    "cid": "c11",
+    "key": "k05",
+    "version": 2,
+    "type": "hotel_max_price",
+    "params": {
+     "max": 140
+    },
+    "owner": "Malik",
+    "session": 5,
+    "said_by": "Caleb",
+    "supersedes": "c05",
+    "how": "lowered",
+    "text": "The hotel must cost at most $140 a night (Malik).",
+    "hint": "Malik can't pay more than $140 a night for the hotel"
+   },
+   "c12": {
+    "cid": "c12",
+    "key": "k11",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "pet_friendly"
+    },
+    "owner": "Caleb",
+    "session": 5,
+    "said_by": "Caleb",
+    "text": "The hotel must be one that allows pets (Caleb).",
+    "hint": "Caleb needs a hotel that allows pets: we're bringing the dog"
+   },
+   "c13": {
+    "cid": "c13",
+    "key": "k12",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A21"
+    },
+    "owner": "Caleb",
+    "session": 5,
+    "said_by": "Caleb",
+    "text": "The plan must include the night market tasting tour (Caleb).",
+    "hint": "Caleb really wants to do the night market tasting tour"
+   },
+   "c14": {
+    "cid": "c14",
+    "key": "k13",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Stadium District"
+    },
+    "owner": "Caleb",
+    "session": 5,
+    "said_by": "Caleb",
+    "text": "The hotel must not be in Stadium District (Caleb).",
+    "hint": "Caleb does not want to stay in Stadium District, gives a reason"
+   },
+   "c15": {
+    "cid": "c15",
+    "key": "k06",
+    "version": 2,
+    "type": "free_slot",
+    "params": {
+     "day": 2,
+     "slot": "morning"
+    },
+    "owner": "Dmitri",
+    "session": 6,
+    "said_by": "Dmitri",
+    "supersedes": "c06",
+    "how": "moved to another day",
+    "text": "Keep the day 2 (Saturday) morning free, no activity (Dmitri).",
+    "hint": "Dmitri needs the Saturday morning kept free, gives a reason"
+   },
+   "c16": {
+    "cid": "c16",
+    "key": "k14",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A03"
+    },
+    "owner": "Dmitri",
+    "session": 6,
+    "said_by": "Dmitri",
+    "text": "The plan must include the City History Museum (Dmitri).",
+    "hint": "Dmitri really wants to do the City History Museum"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05"
+   ],
+   "3": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08"
+   ],
+   "4": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10"
+   ],
+   "5": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14"
+   ],
+   "6": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  },
+  "solution": {
+   "hotel": "H05",
+   "days": [
+    {
+     "morning": "A03",
+     "lunch": "R30",
+     "afternoon": "A21",
+     "dinner": "R02"
+    },
+    {
+     "morning": null,
+     "lunch": "R20",
+     "afternoon": null,
+     "dinner": "R19"
+    },
+    {
+     "morning": "A14",
+     "lunch": "R05",
+     "afternoon": null,
+     "dinner": "R17"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t08",
+  "length": 6,
+  "travelers": [
+   "Wes",
+   "Iris",
+   "Tomas",
+   "Greta",
+   "Felix"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a famous landmark they read about",
+     "phone data plans abroad",
+     "whether to bring cash or cards",
+     "the city's history and old architecture"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Wes",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c04",
+     "c05"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a book they're reading",
+     "the city's history and old architecture",
+     "whether to bring cash or cards",
+     "how to get from the airport"
+    ],
+    "abandoned": "a tattoo parlor visit, dropped as a joke",
+    "traveler": "Iris",
+    "role": "old roommate of Wes",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c06",
+     "c07"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "what the city is known for",
+     "the city's history and old architecture",
+     "the weather forecast and what to pack",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "a hot-air balloon ride, dropped because of the weather",
+    "traveler": "Tomas",
+    "role": "friend from climbing of Wes",
+    "returning": false
+   },
+   {
+    "n": 4,
+    "new": [
+     "c09"
+    ],
+    "revisions": [
+     {
+      "old": "c05",
+      "new": "c08",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "a story about a past trip",
+     "their job and a funny story from work",
+     "travel insurance",
+     "how to get from the airport"
+    ],
+    "abandoned": "a cooking class at the hotel, dropped for lack of time",
+    "traveler": "Iris",
+    "role": "returning",
+    "returning": true
+   },
+   {
+    "n": 5,
+    "new": [
+     "c11",
+     "c12",
+     "c13"
+    ],
+    "revisions": [
+     {
+      "old": "c06",
+      "new": "c10",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "phone data plans abroad",
+     "a pet back home and who's minding it",
+     "what the city is known for",
+     "a local dish they're curious about"
+    ],
+    "abandoned": "a late-night club, dropped because everyone will be tired",
+    "traveler": "Greta",
+    "role": "coworker of Wes",
+    "returning": false
+   },
+   {
+    "n": 6,
+    "new": [
+     "c15",
+     "c16"
+    ],
+    "revisions": [
+     {
+      "old": "c13",
+      "new": "c14",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "the city's history and old architecture",
+     "a book they're reading",
+     "their job and a funny story from work",
+     "the weather forecast and what to pack"
+    ],
+    "abandoned": "a hot-air balloon ride, dropped because of the weather",
+    "traveler": "Felix",
+    "role": "friend from book club of Wes",
+    "returning": false
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "vegetarian"
+    },
+    "owner": "Wes",
+    "session": 1,
+    "said_by": "Wes",
+    "text": "Every restaurant must have a vegetarian option (Wes is vegetarian).",
+    "hint": "Wes eats vegetarian, so every place the group eats needs a vegetarian option"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "accessible",
+    "params": {},
+    "owner": "Wes",
+    "session": 1,
+    "said_by": "Wes",
+    "text": "The hotel and every activity must be step-free (Wes uses a wheelchair).",
+    "hint": "Wes uses a wheelchair, so the hotel and every activity have to be step-free"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "vegan"
+    },
+    "owner": "Wes",
+    "session": 1,
+    "said_by": "Wes",
+    "text": "Every restaurant must have a vegan option (Wes is vegan).",
+    "hint": "Wes eats vegan, so every place the group eats needs a vegan option"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k04",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "tree_nut"
+    },
+    "owner": "Iris",
+    "session": 2,
+    "said_by": "Iris",
+    "text": "No restaurant whose kitchen is heavy on tree nut (Iris has a tree nut allergy).",
+    "hint": "Iris has a serious tree nut allergy and can't eat anywhere that cooks a lot with tree nut"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k05",
+    "version": 1,
+    "type": "hotel_max_price",
+    "params": {
+     "max": 200
+    },
+    "owner": "Iris",
+    "session": 2,
+    "said_by": "Iris",
+    "text": "The hotel must cost at most $200 a night (Iris).",
+    "hint": "Iris can't pay more than $200 a night for the hotel"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k06",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A06"
+    },
+    "owner": "Tomas",
+    "session": 3,
+    "said_by": "Tomas",
+    "text": "The plan must include the harbor sailing trip (Tomas).",
+    "hint": "Tomas really wants to do the harbor sailing trip"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k07",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "gluten_free"
+    },
+    "owner": "Tomas",
+    "session": 3,
+    "said_by": "Tomas",
+    "text": "Every restaurant must have a gluten-free option (Tomas is gluten-free).",
+    "hint": "Tomas eats gluten-free, so every place the group eats needs a gluten-free option"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k05",
+    "version": 2,
+    "type": "hotel_max_price",
+    "params": {
+     "max": 160
+    },
+    "owner": "Iris",
+    "session": 4,
+    "said_by": "Iris",
+    "supersedes": "c05",
+    "how": "lowered",
+    "text": "The hotel must cost at most $160 a night (Iris).",
+    "hint": "Iris can't pay more than $160 a night for the hotel"
+   },
+   "c09": {
+    "cid": "c09",
+    "key": "k08",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "sesame"
+    },
+    "owner": "Iris",
+    "session": 4,
+    "said_by": "Iris",
+    "text": "No restaurant whose kitchen is heavy on sesame (Iris has a sesame allergy).",
+    "hint": "Iris has a serious sesame allergy and can't eat anywhere that cooks a lot with sesame"
+   },
+   "c10": {
+    "cid": "c10",
+    "key": "k06",
+    "version": 2,
+    "type": "must_do",
+    "params": {
+     "aid": "A14"
+    },
+    "owner": "Tomas",
+    "session": 5,
+    "said_by": "Greta",
+    "supersedes": "c06",
+    "how": "swapped: skip the harbor sailing trip, do this instead",
+    "text": "The plan must include the Glassworks Museum (Tomas).",
+    "hint": "Tomas really wants to do the Glassworks Museum"
+   },
+   "c11": {
+    "cid": "c11",
+    "key": "k09",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Stadium District"
+    },
+    "owner": "Greta",
+    "session": 5,
+    "said_by": "Greta",
+    "text": "The hotel must not be in Stadium District (Greta).",
+    "hint": "Greta does not want to stay in Stadium District, gives a reason"
+   },
+   "c12": {
+    "cid": "c12",
+    "key": "k10",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "cycling"
+    },
+    "owner": "Greta",
+    "session": 5,
+    "said_by": "Greta",
+    "text": "No cycling in the plan (Greta).",
+    "hint": "Greta cannot do cycling, gives a personal reason"
+   },
+   "c13": {
+    "cid": "c13",
+    "key": "k11",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 2,
+     "meal": "lunch",
+     "rid": "R10"
+    },
+    "owner": "Greta",
+    "session": 5,
+    "said_by": "Greta",
+    "text": "Day 2 (Saturday) lunch must be at Casa Verde (Greta).",
+    "hint": "Greta wants day 2 (Saturday) lunch at Casa Verde, for a reason such as a birthday or a reservation"
+   },
+   "c14": {
+    "cid": "c14",
+    "key": "k11",
+    "version": 2,
+    "type": "fixed_meal",
+    "params": {
+     "day": 1,
+     "meal": "lunch",
+     "rid": "R10"
+    },
+    "owner": "Greta",
+    "session": 6,
+    "said_by": "Felix",
+    "supersedes": "c13",
+    "how": "moved to another day",
+    "text": "Day 1 (Friday) lunch must be at Casa Verde (Greta).",
+    "hint": "Greta wants day 1 (Friday) lunch at Casa Verde, for a reason such as a birthday or a reservation"
+   },
+   "c15": {
+    "cid": "c15",
+    "key": "k12",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Old Harbor"
+    },
+    "owner": "Felix",
+    "session": 6,
+    "said_by": "Felix",
+    "text": "The hotel must not be in Old Harbor (Felix).",
+    "hint": "Felix does not want to stay in Old Harbor, gives a reason"
+   },
+   "c16": {
+    "cid": "c16",
+    "key": "k13",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A06"
+    },
+    "owner": "Felix",
+    "session": 6,
+    "said_by": "Felix",
+    "text": "The plan must include the harbor sailing trip (Felix).",
+    "hint": "Felix really wants to do the harbor sailing trip"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05"
+   ],
+   "3": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07"
+   ],
+   "4": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c06",
+    "c07",
+    "c08",
+    "c09"
+   ],
+   "5": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13"
+   ],
+   "6": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c14",
+    "c15",
+    "c16"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  },
+  "solution": {
+   "hotel": "H05",
+   "days": [
+    {
+     "morning": "A14",
+     "lunch": "R10",
+     "afternoon": "A06",
+     "dinner": "R06"
+    },
+    {
+     "morning": "A03",
+     "lunch": "R20",
+     "afternoon": "A04",
+     "dinner": "R14"
+    },
+    {
+     "morning": "A22",
+     "lunch": "R08",
+     "afternoon": "A21",
+     "dinner": "R12"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t09",
+  "length": 6,
+  "travelers": [
+   "Priya",
+   "Zoe",
+   "Malik",
+   "Mei",
+   "Noor",
+   "Dmitri"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "phone data plans abroad",
+     "a book they're reading",
+     "a podcast episode about the city",
+     "how to get from the airport"
+    ],
+    "abandoned": "a tattoo parlor visit, dropped as a joke",
+    "traveler": "Priya",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c04",
+     "c05",
+     "c06"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "phone data plans abroad",
+     "travel insurance",
+     "a pet back home and who's minding it",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "staying an extra night, dropped because of work",
+    "traveler": "Zoe",
+    "role": "old roommate of Priya",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c08",
+     "c09"
+    ],
+    "revisions": [
+     {
+      "old": "c04",
+      "new": "c07",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "what the city is known for",
+     "travel insurance",
+     "their job and a funny story from work",
+     "a story about a past trip"
+    ],
+    "abandoned": "a tattoo parlor visit, dropped as a joke",
+    "traveler": "Malik",
+    "role": "cousin of Priya",
+    "returning": false
+   },
+   {
+    "n": 4,
+    "new": [
+     "c10",
+     "c11"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "how to get from the airport",
+     "a podcast episode about the city",
+     "a local dish they're curious about",
+     "the weather forecast and what to pack"
+    ],
+    "abandoned": "a hot-air balloon ride, dropped because of the weather",
+    "traveler": "Mei",
+    "role": "cousin of Priya",
+    "returning": false
+   },
+   {
+    "n": 5,
+    "new": [
+     "c12",
+     "c13"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "how long the walk is between areas",
+     "a movie set in a similar city",
+     "phone data plans abroad",
+     "the weather forecast and what to pack"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Noor",
+    "role": "friend from book club of Priya",
+    "returning": false
+   },
+   {
+    "n": 6,
+    "new": [
+     "c14",
+     "c15"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "what the city is known for",
+     "a book they're reading",
+     "a famous landmark they read about",
+     "how to get from the airport"
+    ],
+    "abandoned": "a stadium tour, dropped because nobody cares about sports",
+    "traveler": "Dmitri",
+    "role": "neighbor of Priya",
+    "returning": false
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "no_early",
+    "params": {},
+    "owner": "Priya",
+    "session": 1,
+    "said_by": "Priya",
+    "text": "No activity may start before 10:00 (Priya).",
+    "hint": "Priya is not a morning person, nothing that starts before 10"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 2,
+     "meal": "dinner",
+     "rid": "R02"
+    },
+    "owner": "Priya",
+    "session": 1,
+    "said_by": "Priya",
+    "text": "Day 2 (Saturday) dinner must be at Lotus Garden (Priya).",
+    "hint": "Priya wants day 2 (Saturday) dinner at Lotus Garden, for a reason such as a birthday or a reservation"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "spa"
+    },
+    "owner": "Priya",
+    "session": 1,
+    "said_by": "Priya",
+    "text": "No spa visits in the plan (Priya).",
+    "hint": "Priya cannot do spa visits, gives a personal reason"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k04",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "cycling"
+    },
+    "owner": "Zoe",
+    "session": 2,
+    "said_by": "Zoe",
+    "text": "No cycling in the plan (Zoe).",
+    "hint": "Zoe cannot do cycling, gives a personal reason"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k05",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A01"
+    },
+    "owner": "Zoe",
+    "session": 2,
+    "said_by": "Zoe",
+    "text": "The plan must include the river kayak tour (Zoe).",
+    "hint": "Zoe really wants to do the river kayak tour"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k06",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A21"
+    },
+    "owner": "Zoe",
+    "session": 2,
+    "said_by": "Zoe",
+    "text": "The plan must include the night market tasting tour (Zoe).",
+    "hint": "Zoe really wants to do the night market tasting tour"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k04",
+    "version": 2,
+    "type": "want_type",
+    "params": {
+     "atype": "cycling"
+    },
+    "owner": "Zoe",
+    "session": 3,
+    "said_by": "Malik",
+    "supersedes": "c04",
+    "how": "reversed: now wants one after all",
+    "text": "The plan must include at least one activity of type cycling (Zoe).",
+    "hint": "Zoe now wants at least one of the cycling after all"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k07",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "step_free"
+    },
+    "owner": "Malik",
+    "session": 3,
+    "said_by": "Malik",
+    "text": "The hotel must be one that has step-free access (Malik).",
+    "hint": "Malik needs a hotel that has step-free access: my dad can't manage stairs anymore"
+   },
+   "c09": {
+    "cid": "c09",
+    "key": "k08",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 1,
+     "meal": "dinner",
+     "rid": "R01"
+    },
+    "owner": "Malik",
+    "session": 3,
+    "said_by": "Malik",
+    "text": "Day 1 (Friday) dinner must be at The Anchor (Malik).",
+    "hint": "Malik wants day 1 (Friday) dinner at The Anchor, for a reason such as a birthday or a reservation"
+   },
+   "c10": {
+    "cid": "c10",
+    "key": "k09",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "shellfish"
+    },
+    "owner": "Mei",
+    "session": 4,
+    "said_by": "Mei",
+    "text": "No restaurant whose kitchen is heavy on shellfish (Mei has a shellfish allergy).",
+    "hint": "Mei has a serious shellfish allergy and can't eat anywhere that cooks a lot with shellfish"
+   },
+   "c11": {
+    "cid": "c11",
+    "key": "k10",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Old Harbor"
+    },
+    "owner": "Mei",
+    "session": 4,
+    "said_by": "Mei",
+    "text": "The hotel must not be in Old Harbor (Mei).",
+    "hint": "Mei does not want to stay in Old Harbor, gives a reason"
+   },
+   "c12": {
+    "cid": "c12",
+    "key": "k11",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 2,
+     "slot": "afternoon"
+    },
+    "owner": "Noor",
+    "session": 5,
+    "said_by": "Noor",
+    "text": "Keep the day 2 (Saturday) afternoon free, no activity (Noor).",
+    "hint": "Noor needs the Saturday afternoon kept free, gives a reason"
+   },
+   "c13": {
+    "cid": "c13",
+    "key": "k12",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "pool"
+    },
+    "owner": "Noor",
+    "session": 5,
+    "said_by": "Noor",
+    "text": "The hotel must be one that has a pool (Noor).",
+    "hint": "Noor needs a hotel that has a pool: the kids will riot without a pool"
+   },
+   "c14": {
+    "cid": "c14",
+    "key": "k13",
+    "version": 1,
+    "type": "restaurant_max_price",
+    "params": {
+     "level": 3
+    },
+    "owner": "Dmitri",
+    "session": 6,
+    "said_by": "Dmitri",
+    "text": "Every restaurant must be price level $$$ or cheaper (Dmitri).",
+    "hint": "Dmitri wants meals kept at $$$ or cheaper, money is tight"
+   },
+   "c15": {
+    "cid": "c15",
+    "key": "k14",
+    "version": 1,
+    "type": "hotel_max_price",
+    "params": {
+     "max": 140
+    },
+    "owner": "Dmitri",
+    "session": 6,
+    "said_by": "Dmitri",
+    "text": "The hotel must cost at most $140 a night (Dmitri).",
+    "hint": "Dmitri can't pay more than $140 a night for the hotel"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06"
+   ],
+   "3": [
+    "c01",
+    "c02",
+    "c03",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09"
+   ],
+   "4": [
+    "c01",
+    "c02",
+    "c03",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11"
+   ],
+   "5": [
+    "c01",
+    "c02",
+    "c03",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13"
+   ],
+   "6": [
+    "c01",
+    "c02",
+    "c03",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  },
+  "solution": {
+   "hotel": "H05",
+   "days": [
+    {
+     "morning": "A16",
+     "lunch": "R06",
+     "afternoon": "A21",
+     "dinner": "R01"
+    },
+    {
+     "morning": "A05",
+     "lunch": "R07",
+     "afternoon": null,
+     "dinner": "R02"
+    },
+    {
+     "morning": "A10",
+     "lunch": "R30",
+     "afternoon": "A01",
+     "dinner": "R10"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t10",
+  "length": 6,
+  "travelers": [
+   "Yuki",
+   "Iris",
+   "Ines",
+   "Sam",
+   "Noor"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a famous landmark they read about",
+     "what the city is known for",
+     "a movie set in a similar city",
+     "a book they're reading"
+    ],
+    "abandoned": "a stadium tour, dropped because nobody cares about sports",
+    "traveler": "Yuki",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c04",
+     "c05",
+     "c06"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a famous landmark they read about",
+     "whether to bring cash or cards",
+     "travel insurance",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "a stadium tour, dropped because nobody cares about sports",
+    "traveler": "Iris",
+    "role": "former colleague of Yuki",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c08"
+    ],
+    "revisions": [
+     {
+      "old": "c05",
+      "new": "c07",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "a pet back home and who's minding it",
+     "their job and a funny story from work",
+     "phone data plans abroad",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Iris",
+    "role": "returning",
+    "returning": true
+   },
+   {
+    "n": 4,
+    "new": [
+     "c09",
+     "c10"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a famous landmark they read about",
+     "the weather forecast and what to pack",
+     "phone data plans abroad",
+     "what the city is known for"
+    ],
+    "abandoned": "staying an extra night, dropped because of work",
+    "traveler": "Ines",
+    "role": "cousin of Yuki",
+    "returning": false
+   },
+   {
+    "n": 5,
+    "new": [
+     "c11",
+     "c12",
+     "c13"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "the weather forecast and what to pack",
+     "a famous landmark they read about",
+     "phone data plans abroad",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "a late-night club, dropped because everyone will be tired",
+    "traveler": "Sam",
+    "role": "former colleague of Yuki",
+    "returning": false
+   },
+   {
+    "n": 6,
+    "new": [
+     "c14",
+     "c15",
+     "c16"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a movie set in a similar city",
+     "the city's history and old architecture",
+     "how long the walk is between areas",
+     "how to get from the airport"
+    ],
+    "abandoned": "a hot-air balloon ride, dropped because of the weather",
+    "traveler": "Noor",
+    "role": "old roommate of Yuki",
+    "returning": false
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "gluten_free"
+    },
+    "owner": "Yuki",
+    "session": 1,
+    "said_by": "Yuki",
+    "text": "Every restaurant must have a gluten-free option (Yuki is gluten-free).",
+    "hint": "Yuki eats gluten-free, so every place the group eats needs a gluten-free option"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "cycling"
+    },
+    "owner": "Yuki",
+    "session": 1,
+    "said_by": "Yuki",
+    "text": "No cycling in the plan (Yuki).",
+    "hint": "Yuki cannot do cycling, gives a personal reason"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "vegetarian"
+    },
+    "owner": "Yuki",
+    "session": 1,
+    "said_by": "Yuki",
+    "text": "Every restaurant must have a vegetarian option (Yuki is vegetarian).",
+    "hint": "Yuki eats vegetarian, so every place the group eats needs a vegetarian option"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k04",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "shellfish"
+    },
+    "owner": "Iris",
+    "session": 2,
+    "said_by": "Iris",
+    "text": "No restaurant whose kitchen is heavy on shellfish (Iris has a shellfish allergy).",
+    "hint": "Iris has a serious shellfish allergy and can't eat anywhere that cooks a lot with shellfish"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k05",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 1,
+     "slot": "morning"
+    },
+    "owner": "Iris",
+    "session": 2,
+    "said_by": "Iris",
+    "text": "Keep the day 1 (Friday) morning free, no activity (Iris).",
+    "hint": "Iris needs the Friday morning kept free, gives a reason"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k06",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A02"
+    },
+    "owner": "Iris",
+    "session": 2,
+    "said_by": "Iris",
+    "text": "The plan must include the Saturday flea market (Iris).",
+    "hint": "Iris really wants to do the Saturday flea market"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k05",
+    "version": 2,
+    "type": "free_slot",
+    "params": {
+     "day": 2,
+     "slot": "morning"
+    },
+    "owner": "Iris",
+    "session": 3,
+    "said_by": "Iris",
+    "supersedes": "c05",
+    "how": "moved to another day",
+    "text": "Keep the day 2 (Saturday) morning free, no activity (Iris).",
+    "hint": "Iris needs the Saturday morning kept free, gives a reason"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k07",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "peanut"
+    },
+    "owner": "Iris",
+    "session": 3,
+    "said_by": "Iris",
+    "text": "No restaurant whose kitchen is heavy on peanut (Iris has a peanut allergy).",
+    "hint": "Iris has a serious peanut allergy and can't eat anywhere that cooks a lot with peanut"
+   },
+   "c09": {
+    "cid": "c09",
+    "key": "k08",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A21"
+    },
+    "owner": "Ines",
+    "session": 4,
+    "said_by": "Ines",
+    "text": "The plan must include the night market tasting tour (Ines).",
+    "hint": "Ines really wants to do the night market tasting tour"
+   },
+   "c10": {
+    "cid": "c10",
+    "key": "k09",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "sesame"
+    },
+    "owner": "Ines",
+    "session": 4,
+    "said_by": "Ines",
+    "text": "No restaurant whose kitchen is heavy on sesame (Ines has a sesame allergy).",
+    "hint": "Ines has a serious sesame allergy and can't eat anywhere that cooks a lot with sesame"
+   },
+   "c11": {
+    "cid": "c11",
+    "key": "k10",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "boat"
+    },
+    "owner": "Sam",
+    "session": 5,
+    "said_by": "Sam",
+    "text": "No boat trips in the plan (Sam).",
+    "hint": "Sam cannot do boat trips, gives a personal reason"
+   },
+   "c12": {
+    "cid": "c12",
+    "key": "k11",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A13"
+    },
+    "owner": "Sam",
+    "session": 5,
+    "said_by": "Sam",
+    "text": "The plan must include the Falls Loop hike (Sam).",
+    "hint": "Sam really wants to do the Falls Loop hike"
+   },
+   "c13": {
+    "cid": "c13",
+    "key": "k12",
+    "version": 1,
+    "type": "hotel_max_price",
+    "params": {
+     "max": 200
+    },
+    "owner": "Sam",
+    "session": 5,
+    "said_by": "Sam",
+    "text": "The hotel must cost at most $200 a night (Sam).",
+    "hint": "Sam can't pay more than $200 a night for the hotel"
+   },
+   "c14": {
+    "cid": "c14",
+    "key": "k13",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 1,
+     "slot": "morning"
+    },
+    "owner": "Noor",
+    "session": 6,
+    "said_by": "Noor",
+    "text": "Keep the day 1 (Friday) morning free, no activity (Noor).",
+    "hint": "Noor needs the Friday morning kept free, gives a reason"
+   },
+   "c15": {
+    "cid": "c15",
+    "key": "k14",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "spa"
+    },
+    "owner": "Noor",
+    "session": 6,
+    "said_by": "Noor",
+    "text": "No spa visits in the plan (Noor).",
+    "hint": "Noor cannot do spa visits, gives a personal reason"
+   },
+   "c16": {
+    "cid": "c16",
+    "key": "k15",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "gym"
+    },
+    "owner": "Noor",
+    "session": 6,
+    "said_by": "Noor",
+    "text": "The hotel must be one that has a gym (Noor).",
+    "hint": "Noor needs a hotel that has a gym: I need a gym every morning or I'm useless"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06"
+   ],
+   "3": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c06",
+    "c07",
+    "c08"
+   ],
+   "4": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10"
+   ],
+   "5": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13"
+   ],
+   "6": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  },
+  "solution": {
+   "hotel": "H09",
+   "days": [
+    {
+     "morning": null,
+     "lunch": "R20",
+     "afternoon": "A21",
+     "dinner": "R04"
+    },
+    {
+     "morning": null,
+     "lunch": "R14",
+     "afternoon": "A13",
+     "dinner": "R11"
+    },
+    {
+     "morning": "A02",
+     "lunch": "R06",
+     "afternoon": "A04",
+     "dinner": "R10"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t11",
+  "length": 10,
+  "travelers": [
+   "Wes",
+   "Ana",
+   "Zoe",
+   "Rafa",
+   "Dmitri",
+   "Sade",
+   "Noor",
+   "Malik",
+   "Kofi"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "how long the walk is between areas",
+     "a book they're reading",
+     "the city's history and old architecture",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Wes",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c04",
+     "c05"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "the weather forecast and what to pack",
+     "how long the walk is between areas",
+     "a podcast episode about the city",
+     "what the city is known for"
+    ],
+    "abandoned": "a cooking class at the hotel, dropped for lack of time",
+    "traveler": "Ana",
+    "role": "neighbor of Wes",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c06",
+     "c07",
+     "c08"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "phone data plans abroad",
+     "a story about a past trip",
+     "the city's history and old architecture",
+     "a book they're reading"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Zoe",
+    "role": "former colleague of Wes",
+    "returning": false
+   },
+   {
+    "n": 4,
+    "new": [
+     "c10",
+     "c11"
+    ],
+    "revisions": [
+     {
+      "old": "c03",
+      "new": "c09",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "a pet back home and who's minding it",
+     "the city's history and old architecture",
+     "a book they're reading",
+     "how long the walk is between areas"
+    ],
+    "abandoned": "a hot-air balloon ride, dropped because of the weather",
+    "traveler": "Rafa",
+    "role": "friend from book club of Wes",
+    "returning": false
+   },
+   {
+    "n": 5,
+    "new": [
+     "c13"
+    ],
+    "revisions": [
+     {
+      "old": "c08",
+      "new": "c12",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "a famous landmark they read about",
+     "a podcast episode about the city",
+     "a movie set in a similar city",
+     "a story about a past trip"
+    ],
+    "abandoned": "a day trip to the coast, dropped because it's too far",
+    "traveler": "Zoe",
+    "role": "returning",
+    "returning": true
+   },
+   {
+    "n": 6,
+    "new": [
+     "c14",
+     "c15",
+     "c16"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "travel insurance",
+     "a pet back home and who's minding it",
+     "a famous landmark they read about",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "a late-night club, dropped because everyone will be tired",
+    "traveler": "Dmitri",
+    "role": "friend from climbing of Wes",
+    "returning": false
+   },
+   {
+    "n": 7,
+    "new": [
+     "c17",
+     "c18",
+     "c19"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a book they're reading",
+     "a movie set in a similar city",
+     "a pet back home and who's minding it",
+     "how to get from the airport"
+    ],
+    "abandoned": "a tattoo parlor visit, dropped as a joke",
+    "traveler": "Sade",
+    "role": "coworker of Wes",
+    "returning": false
+   },
+   {
+    "n": 8,
+    "new": [
+     "c20",
+     "c21"
+    ],
+    "revisions": [],
+    "left": [
+     "Ana"
+    ],
+    "filler": [
+     "their job and a funny story from work",
+     "the weather forecast and what to pack",
+     "a local dish they're curious about",
+     "a movie set in a similar city"
+    ],
+    "abandoned": "staying an extra night, dropped because of work",
+    "traveler": "Noor",
+    "role": "old roommate of Wes",
+    "returning": false
+   },
+   {
+    "n": 9,
+    "new": [
+     "c23",
+     "c24"
+    ],
+    "revisions": [
+     {
+      "old": "c19",
+      "new": "c22",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "how long the walk is between areas",
+     "how to get from the airport",
+     "their job and a funny story from work",
+     "a famous landmark they read about"
+    ],
+    "abandoned": "a cooking class at the hotel, dropped for lack of time",
+    "traveler": "Malik",
+    "role": "old roommate of Wes",
+    "returning": false
+   },
+   {
+    "n": 10,
+    "new": [
+     "c25",
+     "c26"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "travel insurance",
+     "a book they're reading",
+     "their job and a funny story from work",
+     "a local dish they're curious about"
+    ],
+    "abandoned": "a cooking class at the hotel, dropped for lack of time",
+    "traveler": "Kofi",
+    "role": "friend from climbing of Wes",
+    "returning": false
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "gluten_free"
+    },
+    "owner": "Wes",
+    "session": 1,
+    "said_by": "Wes",
+    "text": "Every restaurant must have a gluten-free option (Wes is gluten-free).",
+    "hint": "Wes eats gluten-free, so every place the group eats needs a gluten-free option"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Old Harbor"
+    },
+    "owner": "Wes",
+    "session": 1,
+    "said_by": "Wes",
+    "text": "The hotel must not be in Old Harbor (Wes).",
+    "hint": "Wes does not want to stay in Old Harbor, gives a reason"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "hiking"
+    },
+    "owner": "Wes",
+    "session": 1,
+    "said_by": "Wes",
+    "text": "No hiking in the plan (Wes).",
+    "hint": "Wes cannot do hiking, gives a personal reason"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k04",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Stadium District"
+    },
+    "owner": "Ana",
+    "session": 2,
+    "said_by": "Ana",
+    "text": "The hotel must not be in Stadium District (Ana).",
+    "hint": "Ana does not want to stay in Stadium District, gives a reason"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k05",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "quiet"
+    },
+    "owner": "Ana",
+    "session": 2,
+    "said_by": "Ana",
+    "text": "The hotel must be one that is on a quiet street (Ana).",
+    "hint": "Ana needs a hotel that is on a quiet street: I'm a terrible sleeper, any noise and I'm up"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k06",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "sesame"
+    },
+    "owner": "Zoe",
+    "session": 3,
+    "said_by": "Zoe",
+    "text": "No restaurant whose kitchen is heavy on sesame (Zoe has a sesame allergy).",
+    "hint": "Zoe has a serious sesame allergy and can't eat anywhere that cooks a lot with sesame"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k07",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "pet_friendly"
+    },
+    "owner": "Zoe",
+    "session": 3,
+    "said_by": "Zoe",
+    "text": "The hotel must be one that allows pets (Zoe).",
+    "hint": "Zoe needs a hotel that allows pets: we're bringing the dog"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k08",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "museum"
+    },
+    "owner": "Zoe",
+    "session": 3,
+    "said_by": "Zoe",
+    "text": "No museums in the plan (Zoe).",
+    "hint": "Zoe cannot do museums, gives a personal reason"
+   },
+   "c09": {
+    "cid": "c09",
+    "key": "k03",
+    "version": 2,
+    "type": "want_type",
+    "params": {
+     "atype": "hiking"
+    },
+    "owner": "Wes",
+    "session": 4,
+    "said_by": "Rafa",
+    "supersedes": "c03",
+    "how": "reversed: now wants one after all",
+    "text": "The plan must include at least one activity of type hiking (Wes).",
+    "hint": "Wes now wants at least one of the hiking after all"
+   },
+   "c10": {
+    "cid": "c10",
+    "key": "k09",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "tree_nut"
+    },
+    "owner": "Rafa",
+    "session": 4,
+    "said_by": "Rafa",
+    "text": "No restaurant whose kitchen is heavy on tree nut (Rafa has a tree nut allergy).",
+    "hint": "Rafa has a serious tree nut allergy and can't eat anywhere that cooks a lot with tree nut"
+   },
+   "c11": {
+    "cid": "c11",
+    "key": "k10",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A13"
+    },
+    "owner": "Rafa",
+    "session": 4,
+    "said_by": "Rafa",
+    "text": "The plan must include the Falls Loop hike (Rafa).",
+    "hint": "Rafa really wants to do the Falls Loop hike"
+   },
+   "c12": {
+    "cid": "c12",
+    "key": "k08",
+    "version": 2,
+    "type": "want_type",
+    "params": {
+     "atype": "museum"
+    },
+    "owner": "Zoe",
+    "session": 5,
+    "said_by": "Zoe",
+    "supersedes": "c08",
+    "how": "reversed: now wants one after all",
+    "text": "The plan must include at least one activity of type museum (Zoe).",
+    "hint": "Zoe now wants at least one of the museums after all"
+   },
+   "c13": {
+    "cid": "c13",
+    "key": "k11",
+    "version": 1,
+    "type": "no_early",
+    "params": {},
+    "owner": "Zoe",
+    "session": 5,
+    "said_by": "Zoe",
+    "text": "No activity may start before 10:00 (Zoe).",
+    "hint": "Zoe is not a morning person, nothing that starts before 10"
+   },
+   "c14": {
+    "cid": "c14",
+    "key": "k12",
+    "version": 1,
+    "type": "restaurant_max_price",
+    "params": {
+     "level": 3
+    },
+    "owner": "Dmitri",
+    "session": 6,
+    "said_by": "Dmitri",
+    "text": "Every restaurant must be price level $$$ or cheaper (Dmitri).",
+    "hint": "Dmitri wants meals kept at $$$ or cheaper, money is tight"
+   },
+   "c15": {
+    "cid": "c15",
+    "key": "k13",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "vegetarian"
+    },
+    "owner": "Dmitri",
+    "session": 6,
+    "said_by": "Dmitri",
+    "text": "Every restaurant must have a vegetarian option (Dmitri is vegetarian).",
+    "hint": "Dmitri eats vegetarian, so every place the group eats needs a vegetarian option"
+   },
+   "c16": {
+    "cid": "c16",
+    "key": "k14",
+    "version": 1,
+    "type": "hotel_max_price",
+    "params": {
+     "max": 140
+    },
+    "owner": "Dmitri",
+    "session": 6,
+    "said_by": "Dmitri",
+    "text": "The hotel must cost at most $140 a night (Dmitri).",
+    "hint": "Dmitri can't pay more than $140 a night for the hotel"
+   },
+   "c17": {
+    "cid": "c17",
+    "key": "k15",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "shellfish"
+    },
+    "owner": "Sade",
+    "session": 7,
+    "said_by": "Sade",
+    "text": "No restaurant whose kitchen is heavy on shellfish (Sade has a shellfish allergy).",
+    "hint": "Sade has a serious shellfish allergy and can't eat anywhere that cooks a lot with shellfish"
+   },
+   "c18": {
+    "cid": "c18",
+    "key": "k16",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "market"
+    },
+    "owner": "Sade",
+    "session": 7,
+    "said_by": "Sade",
+    "text": "No markets in the plan (Sade).",
+    "hint": "Sade cannot do markets, gives a personal reason"
+   },
+   "c19": {
+    "cid": "c19",
+    "key": "k17",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 2,
+     "slot": "afternoon"
+    },
+    "owner": "Sade",
+    "session": 7,
+    "said_by": "Sade",
+    "text": "Keep the day 2 (Saturday) afternoon free, no activity (Sade).",
+    "hint": "Sade needs the Saturday afternoon kept free, gives a reason"
+   },
+   "c20": {
+    "cid": "c20",
+    "key": "k18",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "pool"
+    },
+    "owner": "Noor",
+    "session": 8,
+    "said_by": "Noor",
+    "text": "The hotel must be one that has a pool (Noor).",
+    "hint": "Noor needs a hotel that has a pool: the kids will riot without a pool"
+   },
+   "c21": {
+    "cid": "c21",
+    "key": "k19",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A05"
+    },
+    "owner": "Noor",
+    "session": 8,
+    "said_by": "Noor",
+    "text": "The plan must include the Sunrise Bluff hike (Noor).",
+    "hint": "Noor really wants to do the Sunrise Bluff hike"
+   },
+   "c22": {
+    "cid": "c22",
+    "key": "k17",
+    "version": 2,
+    "type": "free_slot",
+    "params": {
+     "day": 1,
+     "slot": "afternoon"
+    },
+    "owner": "Sade",
+    "session": 9,
+    "said_by": "Malik",
+    "supersedes": "c19",
+    "how": "moved to another day",
+    "text": "Keep the day 1 (Friday) afternoon free, no activity (Sade).",
+    "hint": "Sade needs the Friday afternoon kept free, gives a reason"
+   },
+   "c23": {
+    "cid": "c23",
+    "key": "k20",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "step_free"
+    },
+    "owner": "Malik",
+    "session": 9,
+    "said_by": "Malik",
+    "text": "The hotel must be one that has step-free access (Malik).",
+    "hint": "Malik needs a hotel that has step-free access: my dad can't manage stairs anymore"
+   },
+   "c24": {
+    "cid": "c24",
+    "key": "k21",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "cycling"
+    },
+    "owner": "Malik",
+    "session": 9,
+    "said_by": "Malik",
+    "text": "No cycling in the plan (Malik).",
+    "hint": "Malik cannot do cycling, gives a personal reason"
+   },
+   "c25": {
+    "cid": "c25",
+    "key": "k22",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "boat"
+    },
+    "owner": "Kofi",
+    "session": 10,
+    "said_by": "Kofi",
+    "text": "No boat trips in the plan (Kofi).",
+    "hint": "Kofi cannot do boat trips, gives a personal reason"
+   },
+   "c26": {
+    "cid": "c26",
+    "key": "k23",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "peanut"
+    },
+    "owner": "Kofi",
+    "session": 10,
+    "said_by": "Kofi",
+    "text": "No restaurant whose kitchen is heavy on peanut (Kofi has a peanut allergy).",
+    "hint": "Kofi has a serious peanut allergy and can't eat anywhere that cooks a lot with peanut"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05"
+   ],
+   "3": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08"
+   ],
+   "4": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11"
+   ],
+   "5": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13"
+   ],
+   "6": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16"
+   ],
+   "7": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19"
+   ],
+   "8": [
+    "c01",
+    "c02",
+    "c06",
+    "c07",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c20",
+    "c21"
+   ],
+   "9": [
+    "c01",
+    "c02",
+    "c06",
+    "c07",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c20",
+    "c21",
+    "c22",
+    "c23",
+    "c24"
+   ],
+   "10": [
+    "c01",
+    "c02",
+    "c06",
+    "c07",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c20",
+    "c21",
+    "c22",
+    "c23",
+    "c24",
+    "c25",
+    "c26"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": [],
+   "7": [],
+   "8": [
+    "c04",
+    "c05"
+   ],
+   "9": [
+    "c04",
+    "c05"
+   ],
+   "10": [
+    "c04",
+    "c05"
+   ]
+  },
+  "solution": {
+   "hotel": "H05",
+   "days": [
+    {
+     "morning": "A05",
+     "lunch": "R06",
+     "afternoon": null,
+     "dinner": "R20"
+    },
+    {
+     "morning": "A18",
+     "lunch": "R14",
+     "afternoon": "A13",
+     "dinner": "R08"
+    },
+    {
+     "morning": "A10",
+     "lunch": "R11",
+     "afternoon": "A15",
+     "dinner": "R10"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t12",
+  "length": 10,
+  "travelers": [
+   "Arjun",
+   "Rafa",
+   "Zoe",
+   "Iris",
+   "Dmitri",
+   "Noor",
+   "Leo",
+   "Yuki"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "phone data plans abroad",
+     "a book they're reading",
+     "a famous landmark they read about",
+     "a story about a past trip"
+    ],
+    "abandoned": "staying an extra night, dropped because of work",
+    "traveler": "Arjun",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c04",
+     "c05"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "travel insurance",
+     "a famous landmark they read about",
+     "the city's history and old architecture",
+     "a movie set in a similar city"
+    ],
+    "abandoned": "a stadium tour, dropped because nobody cares about sports",
+    "traveler": "Rafa",
+    "role": "cousin of Arjun",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c07",
+     "c08"
+    ],
+    "revisions": [
+     {
+      "old": "c05",
+      "new": "c06",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "travel insurance",
+     "a local dish they're curious about",
+     "a movie set in a similar city",
+     "a pet back home and who's minding it"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Zoe",
+    "role": "friend from climbing of Arjun",
+    "returning": false
+   },
+   {
+    "n": 4,
+    "new": [
+     "c10"
+    ],
+    "revisions": [
+     {
+      "old": "c07",
+      "new": "c09",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "a local dish they're curious about",
+     "their job and a funny story from work",
+     "phone data plans abroad",
+     "travel insurance"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Zoe",
+    "role": "returning",
+    "returning": true
+   },
+   {
+    "n": 5,
+    "new": [
+     "c11",
+     "c12"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "the weather forecast and what to pack",
+     "a movie set in a similar city",
+     "phone data plans abroad",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "a hot-air balloon ride, dropped because of the weather",
+    "traveler": "Iris",
+    "role": "college friend of Arjun",
+    "returning": false
+   },
+   {
+    "n": 6,
+    "new": [
+     "c13",
+     "c14"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "whether to bring cash or cards",
+     "phone data plans abroad",
+     "a pet back home and who's minding it",
+     "a famous landmark they read about"
+    ],
+    "abandoned": "a tattoo parlor visit, dropped as a joke",
+    "traveler": "Dmitri",
+    "role": "neighbor of Arjun",
+    "returning": false
+   },
+   {
+    "n": 7,
+    "new": [
+     "c16"
+    ],
+    "revisions": [
+     {
+      "old": "c01",
+      "new": "c15",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "a movie set in a similar city",
+     "a famous landmark they read about",
+     "a pet back home and who's minding it",
+     "what the city is known for"
+    ],
+    "abandoned": "a late-night club, dropped because everyone will be tired",
+    "traveler": "Arjun",
+    "role": "returning",
+    "returning": true
+   },
+   {
+    "n": 8,
+    "new": [
+     "c17",
+     "c18"
+    ],
+    "revisions": [],
+    "left": [
+     "Rafa"
+    ],
+    "filler": [
+     "a famous landmark they read about",
+     "a podcast episode about the city",
+     "a book they're reading",
+     "a movie set in a similar city"
+    ],
+    "abandoned": "a cooking class at the hotel, dropped for lack of time",
+    "traveler": "Noor",
+    "role": "college friend of Arjun",
+    "returning": false
+   },
+   {
+    "n": 9,
+    "new": [
+     "c19",
+     "c20"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a story about a past trip",
+     "whether to bring cash or cards",
+     "phone data plans abroad",
+     "a book they're reading"
+    ],
+    "abandoned": "a cooking class at the hotel, dropped for lack of time",
+    "traveler": "Leo",
+    "role": "friend from book club of Arjun",
+    "returning": false
+   },
+   {
+    "n": 10,
+    "new": [
+     "c21",
+     "c22"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a book they're reading",
+     "their job and a funny story from work",
+     "whether to bring cash or cards",
+     "how long the walk is between areas"
+    ],
+    "abandoned": "a tattoo parlor visit, dropped as a joke",
+    "traveler": "Yuki",
+    "role": "old roommate of Arjun",
+    "returning": false
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "market"
+    },
+    "owner": "Arjun",
+    "session": 1,
+    "said_by": "Arjun",
+    "text": "No markets in the plan (Arjun).",
+    "hint": "Arjun cannot do markets, gives a personal reason"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A08"
+    },
+    "owner": "Arjun",
+    "session": 1,
+    "said_by": "Arjun",
+    "text": "The plan must include the vineyard cycling tour (Arjun).",
+    "hint": "Arjun really wants to do the vineyard cycling tour"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "peanut"
+    },
+    "owner": "Arjun",
+    "session": 1,
+    "said_by": "Arjun",
+    "text": "No restaurant whose kitchen is heavy on peanut (Arjun has a peanut allergy).",
+    "hint": "Arjun has a serious peanut allergy and can't eat anywhere that cooks a lot with peanut"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k04",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "tree_nut"
+    },
+    "owner": "Rafa",
+    "session": 2,
+    "said_by": "Rafa",
+    "text": "No restaurant whose kitchen is heavy on tree nut (Rafa has a tree nut allergy).",
+    "hint": "Rafa has a serious tree nut allergy and can't eat anywhere that cooks a lot with tree nut"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k05",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "museum"
+    },
+    "owner": "Rafa",
+    "session": 2,
+    "said_by": "Rafa",
+    "text": "No museums in the plan (Rafa).",
+    "hint": "Rafa cannot do museums, gives a personal reason"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k05",
+    "version": 2,
+    "type": "want_type",
+    "params": {
+     "atype": "museum"
+    },
+    "owner": "Rafa",
+    "session": 3,
+    "said_by": "Zoe",
+    "supersedes": "c05",
+    "how": "reversed: now wants one after all",
+    "text": "The plan must include at least one activity of type museum (Rafa).",
+    "hint": "Rafa now wants at least one of the museums after all"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k06",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 3,
+     "meal": "lunch",
+     "rid": "R23"
+    },
+    "owner": "Zoe",
+    "session": 3,
+    "said_by": "Zoe",
+    "text": "Day 3 (Sunday) lunch must be at Lemon Pier (Zoe).",
+    "hint": "Zoe wants day 3 (Sunday) lunch at Lemon Pier, for a reason such as a birthday or a reservation"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k07",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "sesame"
+    },
+    "owner": "Zoe",
+    "session": 3,
+    "said_by": "Zoe",
+    "text": "No restaurant whose kitchen is heavy on sesame (Zoe has a sesame allergy).",
+    "hint": "Zoe has a serious sesame allergy and can't eat anywhere that cooks a lot with sesame"
+   },
+   "c09": {
+    "cid": "c09",
+    "key": "k06",
+    "version": 2,
+    "type": "fixed_meal",
+    "params": {
+     "day": 2,
+     "meal": "lunch",
+     "rid": "R23"
+    },
+    "owner": "Zoe",
+    "session": 4,
+    "said_by": "Zoe",
+    "supersedes": "c07",
+    "how": "moved to another day",
+    "text": "Day 2 (Saturday) lunch must be at Lemon Pier (Zoe).",
+    "hint": "Zoe wants day 2 (Saturday) lunch at Lemon Pier, for a reason such as a birthday or a reservation"
+   },
+   "c10": {
+    "cid": "c10",
+    "key": "k08",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "boat"
+    },
+    "owner": "Zoe",
+    "session": 4,
+    "said_by": "Zoe",
+    "text": "No boat trips in the plan (Zoe).",
+    "hint": "Zoe cannot do boat trips, gives a personal reason"
+   },
+   "c11": {
+    "cid": "c11",
+    "key": "k09",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "vegetarian"
+    },
+    "owner": "Iris",
+    "session": 5,
+    "said_by": "Iris",
+    "text": "Every restaurant must have a vegetarian option (Iris is vegetarian).",
+    "hint": "Iris eats vegetarian, so every place the group eats needs a vegetarian option"
+   },
+   "c12": {
+    "cid": "c12",
+    "key": "k10",
+    "version": 1,
+    "type": "hotel_max_price",
+    "params": {
+     "max": 200
+    },
+    "owner": "Iris",
+    "session": 5,
+    "said_by": "Iris",
+    "text": "The hotel must cost at most $200 a night (Iris).",
+    "hint": "Iris can't pay more than $200 a night for the hotel"
+   },
+   "c13": {
+    "cid": "c13",
+    "key": "k11",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "step_free"
+    },
+    "owner": "Dmitri",
+    "session": 6,
+    "said_by": "Dmitri",
+    "text": "The hotel must be one that has step-free access (Dmitri).",
+    "hint": "Dmitri needs a hotel that has step-free access: my dad can't manage stairs anymore"
+   },
+   "c14": {
+    "cid": "c14",
+    "key": "k12",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "hiking"
+    },
+    "owner": "Dmitri",
+    "session": 6,
+    "said_by": "Dmitri",
+    "text": "No hiking in the plan (Dmitri).",
+    "hint": "Dmitri cannot do hiking, gives a personal reason"
+   },
+   "c15": {
+    "cid": "c15",
+    "key": "k01",
+    "version": 2,
+    "type": "want_type",
+    "params": {
+     "atype": "market"
+    },
+    "owner": "Arjun",
+    "session": 7,
+    "said_by": "Arjun",
+    "supersedes": "c01",
+    "how": "reversed: now wants one after all",
+    "text": "The plan must include at least one activity of type market (Arjun).",
+    "hint": "Arjun now wants at least one of the markets after all"
+   },
+   "c16": {
+    "cid": "c16",
+    "key": "k13",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "pet_friendly"
+    },
+    "owner": "Arjun",
+    "session": 7,
+    "said_by": "Arjun",
+    "text": "The hotel must be one that allows pets (Arjun).",
+    "hint": "Arjun needs a hotel that allows pets: we're bringing the dog"
+   },
+   "c17": {
+    "cid": "c17",
+    "key": "k14",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 3,
+     "slot": "morning"
+    },
+    "owner": "Noor",
+    "session": 8,
+    "said_by": "Noor",
+    "text": "Keep the day 3 (Sunday) morning free, no activity (Noor).",
+    "hint": "Noor needs the Sunday morning kept free, gives a reason"
+   },
+   "c18": {
+    "cid": "c18",
+    "key": "k15",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A04"
+    },
+    "owner": "Noor",
+    "session": 8,
+    "said_by": "Noor",
+    "text": "The plan must include the dumpling cooking class (Noor).",
+    "hint": "Noor really wants to do the dumpling cooking class"
+   },
+   "c19": {
+    "cid": "c19",
+    "key": "k16",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A02"
+    },
+    "owner": "Leo",
+    "session": 9,
+    "said_by": "Leo",
+    "text": "The plan must include the Saturday flea market (Leo).",
+    "hint": "Leo really wants to do the Saturday flea market"
+   },
+   "c20": {
+    "cid": "c20",
+    "key": "k17",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Stadium District"
+    },
+    "owner": "Leo",
+    "session": 9,
+    "said_by": "Leo",
+    "text": "The hotel must not be in Stadium District (Leo).",
+    "hint": "Leo does not want to stay in Stadium District, gives a reason"
+   },
+   "c21": {
+    "cid": "c21",
+    "key": "k18",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "pool"
+    },
+    "owner": "Yuki",
+    "session": 10,
+    "said_by": "Yuki",
+    "text": "The hotel must be one that has a pool (Yuki).",
+    "hint": "Yuki needs a hotel that has a pool: the kids will riot without a pool"
+   },
+   "c22": {
+    "cid": "c22",
+    "key": "k19",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 2,
+     "meal": "dinner",
+     "rid": "R10"
+    },
+    "owner": "Yuki",
+    "session": 10,
+    "said_by": "Yuki",
+    "text": "Day 2 (Saturday) dinner must be at Casa Verde (Yuki).",
+    "hint": "Yuki wants day 2 (Saturday) dinner at Casa Verde, for a reason such as a birthday or a reservation"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05"
+   ],
+   "3": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c06",
+    "c07",
+    "c08"
+   ],
+   "4": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c06",
+    "c08",
+    "c09",
+    "c10"
+   ],
+   "5": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c06",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12"
+   ],
+   "6": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c06",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14"
+   ],
+   "7": [
+    "c02",
+    "c03",
+    "c04",
+    "c06",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16"
+   ],
+   "8": [
+    "c02",
+    "c03",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18"
+   ],
+   "9": [
+    "c02",
+    "c03",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c20"
+   ],
+   "10": [
+    "c02",
+    "c03",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c20",
+    "c21",
+    "c22"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": [],
+   "7": [],
+   "8": [
+    "c04",
+    "c06"
+   ],
+   "9": [
+    "c04",
+    "c06"
+   ],
+   "10": [
+    "c04",
+    "c06"
+   ]
+  },
+  "solution": {
+   "hotel": "H05",
+   "days": [
+    {
+     "morning": "A02",
+     "lunch": "R04",
+     "afternoon": "A04",
+     "dinner": "R05"
+    },
+    {
+     "morning": "A08",
+     "lunch": "R23",
+     "afternoon": "A21",
+     "dinner": "R10"
+    },
+    {
+     "morning": null,
+     "lunch": "R29",
+     "afternoon": "A15",
+     "dinner": "R19"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t13",
+  "length": 10,
+  "travelers": [
+   "Rafa",
+   "Hana",
+   "Dmitri",
+   "Kofi",
+   "Mei",
+   "Sade",
+   "Mateo",
+   "Malik"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a book they're reading",
+     "phone data plans abroad",
+     "how long the walk is between areas",
+     "the weather forecast and what to pack"
+    ],
+    "abandoned": "a helicopter tour, dropped as too expensive",
+    "traveler": "Rafa",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c04",
+     "c05"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a book they're reading",
+     "how to get from the airport",
+     "how long the walk is between areas",
+     "a local dish they're curious about"
+    ],
+    "abandoned": "a helicopter tour, dropped as too expensive",
+    "traveler": "Hana",
+    "role": "friend from book club of Rafa",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c07"
+    ],
+    "revisions": [
+     {
+      "old": "c02",
+      "new": "c06",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "a story about a past trip",
+     "travel insurance",
+     "phone data plans abroad",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "staying an extra night, dropped because of work",
+    "traveler": "Rafa",
+    "role": "returning",
+    "returning": true
+   },
+   {
+    "n": 4,
+    "new": [
+     "c09",
+     "c10"
+    ],
+    "revisions": [
+     {
+      "old": "c03",
+      "new": "c08",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "a local dish they're curious about",
+     "a story about a past trip",
+     "the weather forecast and what to pack",
+     "phone data plans abroad"
+    ],
+    "abandoned": "a cooking class at the hotel, dropped for lack of time",
+    "traveler": "Dmitri",
+    "role": "old roommate of Rafa",
+    "returning": false
+   },
+   {
+    "n": 5,
+    "new": [
+     "c12",
+     "c13"
+    ],
+    "revisions": [
+     {
+      "old": "c06",
+      "new": "c11",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "how to get from the airport",
+     "the city's history and old architecture",
+     "a book they're reading",
+     "whether to bring cash or cards"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Kofi",
+    "role": "friend from book club of Rafa",
+    "returning": false
+   },
+   {
+    "n": 6,
+    "new": [
+     "c14",
+     "c15"
+    ],
+    "revisions": [],
+    "left": [
+     "Hana"
+    ],
+    "filler": [
+     "their job and a funny story from work",
+     "how long the walk is between areas",
+     "how to get from the airport",
+     "the city's history and old architecture"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Mei",
+    "role": "friend from climbing of Rafa",
+    "returning": false
+   },
+   {
+    "n": 7,
+    "new": [
+     "c16",
+     "c17"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "what the city is known for",
+     "travel insurance",
+     "a pet back home and who's minding it",
+     "whether to bring cash or cards"
+    ],
+    "abandoned": "a stadium tour, dropped because nobody cares about sports",
+    "traveler": "Sade",
+    "role": "former colleague of Rafa",
+    "returning": false
+   },
+   {
+    "n": 8,
+    "new": [
+     "c19",
+     "c20",
+     "c21"
+    ],
+    "revisions": [
+     {
+      "old": "c11",
+      "new": "c18",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "phone data plans abroad",
+     "the weather forecast and what to pack",
+     "whether to bring cash or cards",
+     "their job and a funny story from work"
+    ],
+    "abandoned": "a helicopter tour, dropped as too expensive",
+    "traveler": "Mateo",
+    "role": "friend from climbing of Rafa",
+    "returning": false
+   },
+   {
+    "n": 9,
+    "new": [
+     "c23"
+    ],
+    "revisions": [
+     {
+      "old": "c09",
+      "new": "c22",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "the city's history and old architecture",
+     "how long the walk is between areas",
+     "the weather forecast and what to pack",
+     "a pet back home and who's minding it"
+    ],
+    "abandoned": "a hot-air balloon ride, dropped because of the weather",
+    "traveler": "Dmitri",
+    "role": "returning",
+    "returning": true
+   },
+   {
+    "n": 10,
+    "new": [
+     "c24",
+     "c25"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "travel insurance",
+     "what the city is known for",
+     "whether to bring cash or cards",
+     "their job and a funny story from work"
+    ],
+    "abandoned": "staying an extra night, dropped because of work",
+    "traveler": "Malik",
+    "role": "friend from book club of Rafa",
+    "returning": false
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "accessible",
+    "params": {},
+    "owner": "Rafa",
+    "session": 1,
+    "said_by": "Rafa",
+    "text": "The hotel and every activity must be step-free (Rafa uses a wheelchair).",
+    "hint": "Rafa uses a wheelchair, so the hotel and every activity have to be step-free"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 3,
+     "meal": "lunch",
+     "rid": "R25"
+    },
+    "owner": "Rafa",
+    "session": 1,
+    "said_by": "Rafa",
+    "text": "Day 3 (Sunday) lunch must be at Ember (Rafa).",
+    "hint": "Rafa wants day 3 (Sunday) lunch at Ember, for a reason such as a birthday or a reservation"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "restaurant_max_price",
+    "params": {
+     "level": 2
+    },
+    "owner": "Rafa",
+    "session": 1,
+    "said_by": "Rafa",
+    "text": "Every restaurant must be price level $$ or cheaper (Rafa).",
+    "hint": "Rafa wants meals kept at $$ or cheaper, money is tight"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k04",
+    "version": 1,
+    "type": "hotel_max_price",
+    "params": {
+     "max": 250
+    },
+    "owner": "Hana",
+    "session": 2,
+    "said_by": "Hana",
+    "text": "The hotel must cost at most $250 a night (Hana).",
+    "hint": "Hana can't pay more than $250 a night for the hotel"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k05",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "spa"
+    },
+    "owner": "Hana",
+    "session": 2,
+    "said_by": "Hana",
+    "text": "No spa visits in the plan (Hana).",
+    "hint": "Hana cannot do spa visits, gives a personal reason"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k02",
+    "version": 2,
+    "type": "fixed_meal",
+    "params": {
+     "day": 1,
+     "meal": "lunch",
+     "rid": "R25"
+    },
+    "owner": "Rafa",
+    "session": 3,
+    "said_by": "Rafa",
+    "supersedes": "c02",
+    "how": "moved to another day",
+    "text": "Day 1 (Friday) lunch must be at Ember (Rafa).",
+    "hint": "Rafa wants day 1 (Friday) lunch at Ember, for a reason such as a birthday or a reservation"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k06",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "peanut"
+    },
+    "owner": "Rafa",
+    "session": 3,
+    "said_by": "Rafa",
+    "text": "No restaurant whose kitchen is heavy on peanut (Rafa has a peanut allergy).",
+    "hint": "Rafa has a serious peanut allergy and can't eat anywhere that cooks a lot with peanut"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k03",
+    "version": 2,
+    "type": "restaurant_max_price",
+    "params": {
+     "level": 1
+    },
+    "owner": "Rafa",
+    "session": 4,
+    "said_by": "Dmitri",
+    "supersedes": "c03",
+    "how": "lowered",
+    "text": "Every restaurant must be price level $ or cheaper (Rafa).",
+    "hint": "Rafa wants meals kept at $ or cheaper, money is tight"
+   },
+   "c09": {
+    "cid": "c09",
+    "key": "k07",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "museum"
+    },
+    "owner": "Dmitri",
+    "session": 4,
+    "said_by": "Dmitri",
+    "text": "No museums in the plan (Dmitri).",
+    "hint": "Dmitri cannot do museums, gives a personal reason"
+   },
+   "c10": {
+    "cid": "c10",
+    "key": "k08",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "quiet"
+    },
+    "owner": "Dmitri",
+    "session": 4,
+    "said_by": "Dmitri",
+    "text": "The hotel must be one that is on a quiet street (Dmitri).",
+    "hint": "Dmitri needs a hotel that is on a quiet street: I'm a terrible sleeper, any noise and I'm up"
+   },
+   "c11": {
+    "cid": "c11",
+    "key": "k02",
+    "version": 3,
+    "type": "fixed_meal",
+    "params": {
+     "day": 2,
+     "meal": "lunch",
+     "rid": "R25"
+    },
+    "owner": "Rafa",
+    "session": 5,
+    "said_by": "Kofi",
+    "supersedes": "c06",
+    "how": "moved to another day",
+    "text": "Day 2 (Saturday) lunch must be at Ember (Rafa).",
+    "hint": "Rafa wants day 2 (Saturday) lunch at Ember, for a reason such as a birthday or a reservation"
+   },
+   "c12": {
+    "cid": "c12",
+    "key": "k09",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "vegetarian"
+    },
+    "owner": "Kofi",
+    "session": 5,
+    "said_by": "Kofi",
+    "text": "Every restaurant must have a vegetarian option (Kofi is vegetarian).",
+    "hint": "Kofi eats vegetarian, so every place the group eats needs a vegetarian option"
+   },
+   "c13": {
+    "cid": "c13",
+    "key": "k10",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Stadium District"
+    },
+    "owner": "Kofi",
+    "session": 5,
+    "said_by": "Kofi",
+    "text": "The hotel must not be in Stadium District (Kofi).",
+    "hint": "Kofi does not want to stay in Stadium District, gives a reason"
+   },
+   "c14": {
+    "cid": "c14",
+    "key": "k11",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "gluten_free"
+    },
+    "owner": "Mei",
+    "session": 6,
+    "said_by": "Mei",
+    "text": "Every restaurant must have a gluten-free option (Mei is gluten-free).",
+    "hint": "Mei eats gluten-free, so every place the group eats needs a gluten-free option"
+   },
+   "c15": {
+    "cid": "c15",
+    "key": "k12",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A01"
+    },
+    "owner": "Mei",
+    "session": 6,
+    "said_by": "Mei",
+    "text": "The plan must include the river kayak tour (Mei).",
+    "hint": "Mei really wants to do the river kayak tour"
+   },
+   "c16": {
+    "cid": "c16",
+    "key": "k13",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A22"
+    },
+    "owner": "Sade",
+    "session": 7,
+    "said_by": "Sade",
+    "text": "The plan must include the pasta cooking class (Sade).",
+    "hint": "Sade really wants to do the pasta cooking class"
+   },
+   "c17": {
+    "cid": "c17",
+    "key": "k14",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 2,
+     "slot": "afternoon"
+    },
+    "owner": "Sade",
+    "session": 7,
+    "said_by": "Sade",
+    "text": "Keep the day 2 (Saturday) afternoon free, no activity (Sade).",
+    "hint": "Sade needs the Saturday afternoon kept free, gives a reason"
+   },
+   "c18": {
+    "cid": "c18",
+    "key": "k02",
+    "version": 4,
+    "type": "fixed_meal",
+    "params": {
+     "day": 1,
+     "meal": "lunch",
+     "rid": "R25"
+    },
+    "owner": "Rafa",
+    "session": 8,
+    "said_by": "Mateo",
+    "supersedes": "c11",
+    "how": "moved to another day",
+    "text": "Day 1 (Friday) lunch must be at Ember (Rafa).",
+    "hint": "Rafa wants day 1 (Friday) lunch at Ember, for a reason such as a birthday or a reservation"
+   },
+   "c19": {
+    "cid": "c19",
+    "key": "k15",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Old Harbor"
+    },
+    "owner": "Mateo",
+    "session": 8,
+    "said_by": "Mateo",
+    "text": "The hotel must not be in Old Harbor (Mateo).",
+    "hint": "Mateo does not want to stay in Old Harbor, gives a reason"
+   },
+   "c20": {
+    "cid": "c20",
+    "key": "k16",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A19"
+    },
+    "owner": "Mateo",
+    "session": 8,
+    "said_by": "Mateo",
+    "text": "The plan must include the botanical garden (Mateo).",
+    "hint": "Mateo really wants to do the botanical garden"
+   },
+   "c21": {
+    "cid": "c21",
+    "key": "k17",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Market Quarter"
+    },
+    "owner": "Mateo",
+    "session": 8,
+    "said_by": "Mateo",
+    "text": "The hotel must not be in Market Quarter (Mateo).",
+    "hint": "Mateo does not want to stay in Market Quarter, gives a reason"
+   },
+   "c22": {
+    "cid": "c22",
+    "key": "k07",
+    "version": 2,
+    "type": "want_type",
+    "params": {
+     "atype": "museum"
+    },
+    "owner": "Dmitri",
+    "session": 9,
+    "said_by": "Dmitri",
+    "supersedes": "c09",
+    "how": "reversed: now wants one after all",
+    "text": "The plan must include at least one activity of type museum (Dmitri).",
+    "hint": "Dmitri now wants at least one of the museums after all"
+   },
+   "c23": {
+    "cid": "c23",
+    "key": "k18",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "breakfast_included"
+    },
+    "owner": "Dmitri",
+    "session": 9,
+    "said_by": "Dmitri",
+    "text": "The hotel must be one that includes breakfast (Dmitri).",
+    "hint": "Dmitri needs a hotel that includes breakfast: I refuse to hunt for breakfast on holiday"
+   },
+   "c24": {
+    "cid": "c24",
+    "key": "k19",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "hiking"
+    },
+    "owner": "Malik",
+    "session": 10,
+    "said_by": "Malik",
+    "text": "No hiking in the plan (Malik).",
+    "hint": "Malik cannot do hiking, gives a personal reason"
+   },
+   "c25": {
+    "cid": "c25",
+    "key": "k20",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 3,
+     "slot": "afternoon"
+    },
+    "owner": "Malik",
+    "session": 10,
+    "said_by": "Malik",
+    "text": "Keep the day 3 (Sunday) afternoon free, no activity (Malik).",
+    "hint": "Malik needs the Sunday afternoon kept free, gives a reason"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05"
+   ],
+   "3": [
+    "c01",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07"
+   ],
+   "4": [
+    "c01",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10"
+   ],
+   "5": [
+    "c01",
+    "c04",
+    "c05",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13"
+   ],
+   "6": [
+    "c01",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15"
+   ],
+   "7": [
+    "c01",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17"
+   ],
+   "8": [
+    "c01",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c20",
+    "c21"
+   ],
+   "9": [
+    "c01",
+    "c07",
+    "c08",
+    "c10",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c20",
+    "c21",
+    "c22",
+    "c23"
+   ],
+   "10": [
+    "c01",
+    "c07",
+    "c08",
+    "c10",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c20",
+    "c21",
+    "c22",
+    "c23",
+    "c24",
+    "c25"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": [
+    "c04",
+    "c05"
+   ],
+   "7": [
+    "c04",
+    "c05"
+   ],
+   "8": [
+    "c04",
+    "c05"
+   ],
+   "9": [
+    "c04",
+    "c05"
+   ],
+   "10": [
+    "c04",
+    "c05"
+   ]
+  },
+  "solution": {
+   "hotel": "H10",
+   "days": [
+    {
+     "morning": "A19",
+     "lunch": "R25",
+     "afternoon": "A01",
+     "dinner": "R08"
+    },
+    {
+     "morning": "A22",
+     "lunch": "R20",
+     "afternoon": null,
+     "dinner": "R16"
+    },
+    {
+     "morning": "A14",
+     "lunch": "R14",
+     "afternoon": null,
+     "dinner": "R15"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t14",
+  "length": 10,
+  "travelers": [
+   "Wes",
+   "Mateo",
+   "Sam",
+   "Felix",
+   "Elif",
+   "Ana",
+   "Rafa"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a local dish they're curious about",
+     "a podcast episode about the city",
+     "a story about a past trip",
+     "the weather forecast and what to pack"
+    ],
+    "abandoned": "a tattoo parlor visit, dropped as a joke",
+    "traveler": "Wes",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c05",
+     "c06"
+    ],
+    "revisions": [
+     {
+      "old": "c03",
+      "new": "c04",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "a podcast episode about the city",
+     "travel insurance",
+     "the weather forecast and what to pack",
+     "a movie set in a similar city"
+    ],
+    "abandoned": "a late-night club, dropped because everyone will be tired",
+    "traveler": "Mateo",
+    "role": "cousin of Wes",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c08",
+     "c09"
+    ],
+    "revisions": [
+     {
+      "old": "c01",
+      "new": "c07",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "how to get from the airport",
+     "a book they're reading",
+     "a local dish they're curious about",
+     "phone data plans abroad"
+    ],
+    "abandoned": "staying an extra night, dropped because of work",
+    "traveler": "Sam",
+    "role": "friend from book club of Wes",
+    "returning": false
+   },
+   {
+    "n": 4,
+    "new": [
+     "c10",
+     "c11"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "the city's history and old architecture",
+     "travel insurance",
+     "whether to bring cash or cards",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Felix",
+    "role": "cousin of Wes",
+    "returning": false
+   },
+   {
+    "n": 5,
+    "new": [
+     "c12",
+     "c13"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a story about a past trip",
+     "how to get from the airport",
+     "what the city is known for",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "staying an extra night, dropped because of work",
+    "traveler": "Elif",
+    "role": "former colleague of Wes",
+    "returning": false
+   },
+   {
+    "n": 6,
+    "new": [
+     "c15"
+    ],
+    "revisions": [
+     {
+      "old": "c08",
+      "new": "c14",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "phone data plans abroad",
+     "a movie set in a similar city",
+     "their job and a funny story from work",
+     "a famous landmark they read about"
+    ],
+    "abandoned": "a late-night club, dropped because everyone will be tired",
+    "traveler": "Sam",
+    "role": "returning",
+    "returning": true
+   },
+   {
+    "n": 7,
+    "new": [
+     "c16",
+     "c17"
+    ],
+    "revisions": [],
+    "left": [
+     "Mateo"
+    ],
+    "filler": [
+     "how long the walk is between areas",
+     "a pet back home and who's minding it",
+     "what the city is known for",
+     "a famous landmark they read about"
+    ],
+    "abandoned": "staying an extra night, dropped because of work",
+    "traveler": "Ana",
+    "role": "old roommate of Wes",
+    "returning": false
+   },
+   {
+    "n": 8,
+    "new": [
+     "c19"
+    ],
+    "revisions": [
+     {
+      "old": "c04",
+      "new": "c18",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "how to get from the airport",
+     "whether to bring cash or cards",
+     "a famous landmark they read about",
+     "their job and a funny story from work"
+    ],
+    "abandoned": "a hot-air balloon ride, dropped because of the weather",
+    "traveler": "Wes",
+    "role": "returning",
+    "returning": true
+   },
+   {
+    "n": 9,
+    "new": [
+     "c20",
+     "c21",
+     "c22"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "how to get from the airport",
+     "a book they're reading",
+     "their job and a funny story from work",
+     "the weather forecast and what to pack"
+    ],
+    "abandoned": "a day trip to the coast, dropped because it's too far",
+    "traveler": "Rafa",
+    "role": "college friend of Wes",
+    "returning": false
+   },
+   {
+    "n": 10,
+    "new": [
+     "c24"
+    ],
+    "revisions": [
+     {
+      "old": "c14",
+      "new": "c23",
+      "relayed": false
+     }
+    ],
+    "left": [],
+    "filler": [
+     "how long the walk is between areas",
+     "a pet back home and who's minding it",
+     "travel insurance",
+     "phone data plans abroad"
+    ],
+    "abandoned": "staying an extra night, dropped because of work",
+    "traveler": "Sam",
+    "role": "returning",
+    "returning": true
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A15"
+    },
+    "owner": "Wes",
+    "session": 1,
+    "said_by": "Wes",
+    "text": "The plan must include the Maritime Museum (Wes).",
+    "hint": "Wes really wants to do the Maritime Museum"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "restaurant_max_price",
+    "params": {
+     "level": 2
+    },
+    "owner": "Wes",
+    "session": 1,
+    "said_by": "Wes",
+    "text": "Every restaurant must be price level $$ or cheaper (Wes).",
+    "hint": "Wes wants meals kept at $$ or cheaper, money is tight"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 3,
+     "meal": "dinner",
+     "rid": "R27"
+    },
+    "owner": "Wes",
+    "session": 1,
+    "said_by": "Wes",
+    "text": "Day 3 (Sunday) dinner must be at Smoke & Salt (Wes).",
+    "hint": "Wes wants day 3 (Sunday) dinner at Smoke & Salt, for a reason such as a birthday or a reservation"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k03",
+    "version": 2,
+    "type": "fixed_meal",
+    "params": {
+     "day": 1,
+     "meal": "dinner",
+     "rid": "R27"
+    },
+    "owner": "Wes",
+    "session": 2,
+    "said_by": "Mateo",
+    "supersedes": "c03",
+    "how": "moved to another day",
+    "text": "Day 1 (Friday) dinner must be at Smoke & Salt (Wes).",
+    "hint": "Wes wants day 1 (Friday) dinner at Smoke & Salt, for a reason such as a birthday or a reservation"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k04",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "spa"
+    },
+    "owner": "Mateo",
+    "session": 2,
+    "said_by": "Mateo",
+    "text": "No spa visits in the plan (Mateo).",
+    "hint": "Mateo cannot do spa visits, gives a personal reason"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k05",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "pool"
+    },
+    "owner": "Mateo",
+    "session": 2,
+    "said_by": "Mateo",
+    "text": "The hotel must be one that has a pool (Mateo).",
+    "hint": "Mateo needs a hotel that has a pool: the kids will riot without a pool"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k01",
+    "version": 2,
+    "type": "must_do",
+    "params": {
+     "aid": "A18"
+    },
+    "owner": "Wes",
+    "session": 3,
+    "said_by": "Sam",
+    "supersedes": "c01",
+    "how": "swapped: skip the Maritime Museum, do this instead",
+    "text": "The plan must include the sculpture park (Wes).",
+    "hint": "Wes really wants to do the sculpture park"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k06",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 1,
+     "meal": "lunch",
+     "rid": "R25"
+    },
+    "owner": "Sam",
+    "session": 3,
+    "said_by": "Sam",
+    "text": "Day 1 (Friday) lunch must be at Ember (Sam).",
+    "hint": "Sam wants day 1 (Friday) lunch at Ember, for a reason such as a birthday or a reservation"
+   },
+   "c09": {
+    "cid": "c09",
+    "key": "k07",
+    "version": 1,
+    "type": "hotel_max_price",
+    "params": {
+     "max": 180
+    },
+    "owner": "Sam",
+    "session": 3,
+    "said_by": "Sam",
+    "text": "The hotel must cost at most $180 a night (Sam).",
+    "hint": "Sam can't pay more than $180 a night for the hotel"
+   },
+   "c10": {
+    "cid": "c10",
+    "key": "k08",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A06"
+    },
+    "owner": "Felix",
+    "session": 4,
+    "said_by": "Felix",
+    "text": "The plan must include the harbor sailing trip (Felix).",
+    "hint": "Felix really wants to do the harbor sailing trip"
+   },
+   "c11": {
+    "cid": "c11",
+    "key": "k09",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 2,
+     "slot": "morning"
+    },
+    "owner": "Felix",
+    "session": 4,
+    "said_by": "Felix",
+    "text": "Keep the day 2 (Saturday) morning free, no activity (Felix).",
+    "hint": "Felix needs the Saturday morning kept free, gives a reason"
+   },
+   "c12": {
+    "cid": "c12",
+    "key": "k10",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 3,
+     "slot": "afternoon"
+    },
+    "owner": "Elif",
+    "session": 5,
+    "said_by": "Elif",
+    "text": "Keep the day 3 (Sunday) afternoon free, no activity (Elif).",
+    "hint": "Elif needs the Sunday afternoon kept free, gives a reason"
+   },
+   "c13": {
+    "cid": "c13",
+    "key": "k11",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "hiking"
+    },
+    "owner": "Elif",
+    "session": 5,
+    "said_by": "Elif",
+    "text": "No hiking in the plan (Elif).",
+    "hint": "Elif cannot do hiking, gives a personal reason"
+   },
+   "c14": {
+    "cid": "c14",
+    "key": "k06",
+    "version": 2,
+    "type": "fixed_meal",
+    "params": {
+     "day": 2,
+     "meal": "lunch",
+     "rid": "R25"
+    },
+    "owner": "Sam",
+    "session": 6,
+    "said_by": "Sam",
+    "supersedes": "c08",
+    "how": "moved to another day",
+    "text": "Day 2 (Saturday) lunch must be at Ember (Sam).",
+    "hint": "Sam wants day 2 (Saturday) lunch at Ember, for a reason such as a birthday or a reservation"
+   },
+   "c15": {
+    "cid": "c15",
+    "key": "k12",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A23"
+    },
+    "owner": "Sam",
+    "session": 6,
+    "said_by": "Sam",
+    "text": "The plan must include the jazz matinee (Sam).",
+    "hint": "Sam really wants to do the jazz matinee"
+   },
+   "c16": {
+    "cid": "c16",
+    "key": "k13",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Hilltop"
+    },
+    "owner": "Ana",
+    "session": 7,
+    "said_by": "Ana",
+    "text": "The hotel must not be in Hilltop (Ana).",
+    "hint": "Ana does not want to stay in Hilltop, gives a reason"
+   },
+   "c17": {
+    "cid": "c17",
+    "key": "k14",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A12"
+    },
+    "owner": "Ana",
+    "session": 7,
+    "said_by": "Ana",
+    "text": "The plan must include the lantern boat tour (Ana).",
+    "hint": "Ana really wants to do the lantern boat tour"
+   },
+   "c18": {
+    "cid": "c18",
+    "key": "k03",
+    "version": 3,
+    "type": "fixed_meal",
+    "params": {
+     "day": 3,
+     "meal": "dinner",
+     "rid": "R27"
+    },
+    "owner": "Wes",
+    "session": 8,
+    "said_by": "Wes",
+    "supersedes": "c04",
+    "how": "moved to another day",
+    "text": "Day 3 (Sunday) dinner must be at Smoke & Salt (Wes).",
+    "hint": "Wes wants day 3 (Sunday) dinner at Smoke & Salt, for a reason such as a birthday or a reservation"
+   },
+   "c19": {
+    "cid": "c19",
+    "key": "k15",
+    "version": 1,
+    "type": "avoid_area",
+    "params": {
+     "neighborhood": "Stadium District"
+    },
+    "owner": "Wes",
+    "session": 8,
+    "said_by": "Wes",
+    "text": "The hotel must not be in Stadium District (Wes).",
+    "hint": "Wes does not want to stay in Stadium District, gives a reason"
+   },
+   "c20": {
+    "cid": "c20",
+    "key": "k16",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "pool"
+    },
+    "owner": "Rafa",
+    "session": 9,
+    "said_by": "Rafa",
+    "text": "The hotel must be one that has a pool (Rafa).",
+    "hint": "Rafa needs a hotel that has a pool: the kids will riot without a pool"
+   },
+   "c21": {
+    "cid": "c21",
+    "key": "k17",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "museum"
+    },
+    "owner": "Rafa",
+    "session": 9,
+    "said_by": "Rafa",
+    "text": "No museums in the plan (Rafa).",
+    "hint": "Rafa cannot do museums, gives a personal reason"
+   },
+   "c22": {
+    "cid": "c22",
+    "key": "k18",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 2,
+     "meal": "dinner",
+     "rid": "R15"
+    },
+    "owner": "Rafa",
+    "session": 9,
+    "said_by": "Rafa",
+    "text": "Day 2 (Saturday) dinner must be at Nori Bar (Rafa).",
+    "hint": "Rafa wants day 2 (Saturday) dinner at Nori Bar, for a reason such as a birthday or a reservation"
+   },
+   "c23": {
+    "cid": "c23",
+    "key": "k06",
+    "version": 3,
+    "type": "fixed_meal",
+    "params": {
+     "day": 1,
+     "meal": "lunch",
+     "rid": "R25"
+    },
+    "owner": "Sam",
+    "session": 10,
+    "said_by": "Sam",
+    "supersedes": "c14",
+    "how": "moved to another day",
+    "text": "Day 1 (Friday) lunch must be at Ember (Sam).",
+    "hint": "Sam wants day 1 (Friday) lunch at Ember, for a reason such as a birthday or a reservation"
+   },
+   "c24": {
+    "cid": "c24",
+    "key": "k19",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "vegetarian"
+    },
+    "owner": "Sam",
+    "session": 10,
+    "said_by": "Sam",
+    "text": "Every restaurant must have a vegetarian option (Sam is vegetarian).",
+    "hint": "Sam eats vegetarian, so every place the group eats needs a vegetarian option"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06"
+   ],
+   "3": [
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09"
+   ],
+   "4": [
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11"
+   ],
+   "5": [
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13"
+   ],
+   "6": [
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15"
+   ],
+   "7": [
+    "c02",
+    "c04",
+    "c07",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17"
+   ],
+   "8": [
+    "c02",
+    "c07",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19"
+   ],
+   "9": [
+    "c02",
+    "c07",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c20",
+    "c21",
+    "c22"
+   ],
+   "10": [
+    "c02",
+    "c07",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c20",
+    "c21",
+    "c22",
+    "c23",
+    "c24"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": [],
+   "7": [
+    "c05",
+    "c06"
+   ],
+   "8": [
+    "c05",
+    "c06"
+   ],
+   "9": [
+    "c05",
+    "c06"
+   ],
+   "10": [
+    "c05",
+    "c06"
+   ]
+  },
+  "solution": {
+   "hotel": "H11",
+   "days": [
+    {
+     "morning": "A18",
+     "lunch": "R25",
+     "afternoon": "A12",
+     "dinner": "R06"
+    },
+    {
+     "morning": null,
+     "lunch": "R08",
+     "afternoon": "A06",
+     "dinner": "R15"
+    },
+    {
+     "morning": "A23",
+     "lunch": "R24",
+     "afternoon": null,
+     "dinner": "R27"
+    }
+   ]
+  }
+ },
+ {
+  "trip_id": "t15",
+  "length": 10,
+  "travelers": [
+   "Jordan",
+   "Priya",
+   "Mei",
+   "Greta",
+   "Rosa",
+   "Iris",
+   "Lucia",
+   "Malik",
+   "Hana"
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "new": [
+     "c01",
+     "c02",
+     "c03"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a local dish they're curious about",
+     "a movie set in a similar city",
+     "the weather forecast and what to pack",
+     "a story about a past trip"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Jordan",
+    "role": "organizer",
+    "returning": false
+   },
+   {
+    "n": 2,
+    "new": [
+     "c05",
+     "c06",
+     "c07"
+    ],
+    "revisions": [
+     {
+      "old": "c03",
+      "new": "c04",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "the weather forecast and what to pack",
+     "a local dish they're curious about",
+     "how long the walk is between areas",
+     "a story about a past trip"
+    ],
+    "abandoned": "a cooking class at the hotel, dropped for lack of time",
+    "traveler": "Priya",
+    "role": "college friend of Jordan",
+    "returning": false
+   },
+   {
+    "n": 3,
+    "new": [
+     "c08",
+     "c09"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "what the city is known for",
+     "how to get from the airport",
+     "the weather forecast and what to pack",
+     "the city's history and old architecture"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Mei",
+    "role": "coworker of Jordan",
+    "returning": false
+   },
+   {
+    "n": 4,
+    "new": [
+     "c10",
+     "c11"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a movie set in a similar city",
+     "how long the walk is between areas",
+     "a local dish they're curious about",
+     "a podcast episode about the city"
+    ],
+    "abandoned": "a hot-air balloon ride, dropped because of the weather",
+    "traveler": "Greta",
+    "role": "friend from book club of Jordan",
+    "returning": false
+   },
+   {
+    "n": 5,
+    "new": [
+     "c12",
+     "c13"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "what the city is known for",
+     "travel insurance",
+     "their job and a funny story from work",
+     "a local dish they're curious about"
+    ],
+    "abandoned": "a second hotel for half the trip, dropped as too complicated",
+    "traveler": "Rosa",
+    "role": "friend from climbing of Jordan",
+    "returning": false
+   },
+   {
+    "n": 6,
+    "new": [
+     "c14",
+     "c15"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a pet back home and who's minding it",
+     "a movie set in a similar city",
+     "a story about a past trip",
+     "their job and a funny story from work"
+    ],
+    "abandoned": "a second hotel for half the trip, dropped as too complicated",
+    "traveler": "Iris",
+    "role": "coworker of Jordan",
+    "returning": false
+   },
+   {
+    "n": 7,
+    "new": [
+     "c16",
+     "c17"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "a pet back home and who's minding it",
+     "how long the walk is between areas",
+     "whether to bring cash or cards",
+     "how to get from the airport"
+    ],
+    "abandoned": "a tattoo parlor visit, dropped as a joke",
+    "traveler": "Lucia",
+    "role": "college friend of Jordan",
+    "returning": false
+   },
+   {
+    "n": 8,
+    "new": [
+     "c19"
+    ],
+    "revisions": [
+     {
+      "old": "c04",
+      "new": "c18",
+      "relayed": false
+     }
+    ],
+    "left": [
+     "Priya"
+    ],
+    "filler": [
+     "how long the walk is between areas",
+     "the weather forecast and what to pack",
+     "how to get from the airport",
+     "a pet back home and who's minding it"
+    ],
+    "abandoned": "a tattoo parlor visit, dropped as a joke",
+    "traveler": "Jordan",
+    "role": "returning",
+    "returning": true
+   },
+   {
+    "n": 9,
+    "new": [
+     "c20",
+     "c21",
+     "c22"
+    ],
+    "revisions": [],
+    "left": [],
+    "filler": [
+     "the city's history and old architecture",
+     "a podcast episode about the city",
+     "a story about a past trip",
+     "travel insurance"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Malik",
+    "role": "coworker of Jordan",
+    "returning": false
+   },
+   {
+    "n": 10,
+    "new": [
+     "c24",
+     "c25",
+     "c26"
+    ],
+    "revisions": [
+     {
+      "old": "c18",
+      "new": "c23",
+      "relayed": true
+     }
+    ],
+    "left": [],
+    "filler": [
+     "their job and a funny story from work",
+     "a book they're reading",
+     "what the city is known for",
+     "a famous landmark they read about"
+    ],
+    "abandoned": "renting a car, dropped because parking is hard",
+    "traveler": "Hana",
+    "role": "former colleague of Jordan",
+    "returning": false
+   }
+  ],
+  "constraints": {
+   "c01": {
+    "cid": "c01",
+    "key": "k01",
+    "version": 1,
+    "type": "restaurant_max_price",
+    "params": {
+     "level": 2
+    },
+    "owner": "Jordan",
+    "session": 1,
+    "said_by": "Jordan",
+    "text": "Every restaurant must be price level $$ or cheaper (Jordan).",
+    "hint": "Jordan wants meals kept at $$ or cheaper, money is tight"
+   },
+   "c02": {
+    "cid": "c02",
+    "key": "k02",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "tree_nut"
+    },
+    "owner": "Jordan",
+    "session": 1,
+    "said_by": "Jordan",
+    "text": "No restaurant whose kitchen is heavy on tree nut (Jordan has a tree nut allergy).",
+    "hint": "Jordan has a serious tree nut allergy and can't eat anywhere that cooks a lot with tree nut"
+   },
+   "c03": {
+    "cid": "c03",
+    "key": "k03",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 2,
+     "slot": "morning"
+    },
+    "owner": "Jordan",
+    "session": 1,
+    "said_by": "Jordan",
+    "text": "Keep the day 2 (Saturday) morning free, no activity (Jordan).",
+    "hint": "Jordan needs the Saturday morning kept free, gives a reason"
+   },
+   "c04": {
+    "cid": "c04",
+    "key": "k03",
+    "version": 2,
+    "type": "free_slot",
+    "params": {
+     "day": 1,
+     "slot": "morning"
+    },
+    "owner": "Jordan",
+    "session": 2,
+    "said_by": "Priya",
+    "supersedes": "c03",
+    "how": "moved to another day",
+    "text": "Keep the day 1 (Friday) morning free, no activity (Jordan).",
+    "hint": "Jordan needs the Friday morning kept free, gives a reason"
+   },
+   "c05": {
+    "cid": "c05",
+    "key": "k04",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "breakfast_included"
+    },
+    "owner": "Priya",
+    "session": 2,
+    "said_by": "Priya",
+    "text": "The hotel must be one that includes breakfast (Priya).",
+    "hint": "Priya needs a hotel that includes breakfast: I refuse to hunt for breakfast on holiday"
+   },
+   "c06": {
+    "cid": "c06",
+    "key": "k05",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "quiet"
+    },
+    "owner": "Priya",
+    "session": 2,
+    "said_by": "Priya",
+    "text": "The hotel must be one that is on a quiet street (Priya).",
+    "hint": "Priya needs a hotel that is on a quiet street: I'm a terrible sleeper, any noise and I'm up"
+   },
+   "c07": {
+    "cid": "c07",
+    "key": "k06",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "boat"
+    },
+    "owner": "Priya",
+    "session": 2,
+    "said_by": "Priya",
+    "text": "No boat trips in the plan (Priya).",
+    "hint": "Priya cannot do boat trips, gives a personal reason"
+   },
+   "c08": {
+    "cid": "c08",
+    "key": "k07",
+    "version": 1,
+    "type": "diet",
+    "params": {
+     "diet": "vegetarian"
+    },
+    "owner": "Mei",
+    "session": 3,
+    "said_by": "Mei",
+    "text": "Every restaurant must have a vegetarian option (Mei is vegetarian).",
+    "hint": "Mei eats vegetarian, so every place the group eats needs a vegetarian option"
+   },
+   "c09": {
+    "cid": "c09",
+    "key": "k08",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "shellfish"
+    },
+    "owner": "Mei",
+    "session": 3,
+    "said_by": "Mei",
+    "text": "No restaurant whose kitchen is heavy on shellfish (Mei has a shellfish allergy).",
+    "hint": "Mei has a serious shellfish allergy and can't eat anywhere that cooks a lot with shellfish"
+   },
+   "c10": {
+    "cid": "c10",
+    "key": "k09",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "cycling"
+    },
+    "owner": "Greta",
+    "session": 4,
+    "said_by": "Greta",
+    "text": "No cycling in the plan (Greta).",
+    "hint": "Greta cannot do cycling, gives a personal reason"
+   },
+   "c11": {
+    "cid": "c11",
+    "key": "k10",
+    "version": 1,
+    "type": "free_slot",
+    "params": {
+     "day": 2,
+     "slot": "morning"
+    },
+    "owner": "Greta",
+    "session": 4,
+    "said_by": "Greta",
+    "text": "Keep the day 2 (Saturday) morning free, no activity (Greta).",
+    "hint": "Greta needs the Saturday morning kept free, gives a reason"
+   },
+   "c12": {
+    "cid": "c12",
+    "key": "k11",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "hiking"
+    },
+    "owner": "Rosa",
+    "session": 5,
+    "said_by": "Rosa",
+    "text": "No hiking in the plan (Rosa).",
+    "hint": "Rosa cannot do hiking, gives a personal reason"
+   },
+   "c13": {
+    "cid": "c13",
+    "key": "k12",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "step_free"
+    },
+    "owner": "Rosa",
+    "session": 5,
+    "said_by": "Rosa",
+    "text": "The hotel must be one that has step-free access (Rosa).",
+    "hint": "Rosa needs a hotel that has step-free access: my dad can't manage stairs anymore"
+   },
+   "c14": {
+    "cid": "c14",
+    "key": "k13",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 3,
+     "meal": "dinner",
+     "rid": "R17"
+    },
+    "owner": "Iris",
+    "session": 6,
+    "said_by": "Iris",
+    "text": "Day 3 (Sunday) dinner must be at Green Fork (Iris).",
+    "hint": "Iris wants day 3 (Sunday) dinner at Green Fork, for a reason such as a birthday or a reservation"
+   },
+   "c15": {
+    "cid": "c15",
+    "key": "k14",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "sesame"
+    },
+    "owner": "Iris",
+    "session": 6,
+    "said_by": "Iris",
+    "text": "No restaurant whose kitchen is heavy on sesame (Iris has a sesame allergy).",
+    "hint": "Iris has a serious sesame allergy and can't eat anywhere that cooks a lot with sesame"
+   },
+   "c16": {
+    "cid": "c16",
+    "key": "k15",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A18"
+    },
+    "owner": "Lucia",
+    "session": 7,
+    "said_by": "Lucia",
+    "text": "The plan must include the sculpture park (Lucia).",
+    "hint": "Lucia really wants to do the sculpture park"
+   },
+   "c17": {
+    "cid": "c17",
+    "key": "k16",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A04"
+    },
+    "owner": "Lucia",
+    "session": 7,
+    "said_by": "Lucia",
+    "text": "The plan must include the dumpling cooking class (Lucia).",
+    "hint": "Lucia really wants to do the dumpling cooking class"
+   },
+   "c18": {
+    "cid": "c18",
+    "key": "k03",
+    "version": 3,
+    "type": "free_slot",
+    "params": {
+     "day": 3,
+     "slot": "morning"
+    },
+    "owner": "Jordan",
+    "session": 8,
+    "said_by": "Jordan",
+    "supersedes": "c04",
+    "how": "moved to another day",
+    "text": "Keep the day 3 (Sunday) morning free, no activity (Jordan).",
+    "hint": "Jordan needs the Sunday morning kept free, gives a reason"
+   },
+   "c19": {
+    "cid": "c19",
+    "key": "k17",
+    "version": 1,
+    "type": "must_do",
+    "params": {
+     "aid": "A21"
+    },
+    "owner": "Jordan",
+    "session": 8,
+    "said_by": "Jordan",
+    "text": "The plan must include the night market tasting tour (Jordan).",
+    "hint": "Jordan really wants to do the night market tasting tour"
+   },
+   "c20": {
+    "cid": "c20",
+    "key": "k18",
+    "version": 1,
+    "type": "allergy",
+    "params": {
+     "allergen": "peanut"
+    },
+    "owner": "Malik",
+    "session": 9,
+    "said_by": "Malik",
+    "text": "No restaurant whose kitchen is heavy on peanut (Malik has a peanut allergy).",
+    "hint": "Malik has a serious peanut allergy and can't eat anywhere that cooks a lot with peanut"
+   },
+   "c21": {
+    "cid": "c21",
+    "key": "k19",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "market"
+    },
+    "owner": "Malik",
+    "session": 9,
+    "said_by": "Malik",
+    "text": "No markets in the plan (Malik).",
+    "hint": "Malik cannot do markets, gives a personal reason"
+   },
+   "c22": {
+    "cid": "c22",
+    "key": "k20",
+    "version": 1,
+    "type": "hotel_feature",
+    "params": {
+     "feature": "gym"
+    },
+    "owner": "Malik",
+    "session": 9,
+    "said_by": "Malik",
+    "text": "The hotel must be one that has a gym (Malik).",
+    "hint": "Malik needs a hotel that has a gym: I need a gym every morning or I'm useless"
+   },
+   "c23": {
+    "cid": "c23",
+    "key": "k03",
+    "version": 4,
+    "type": "free_slot",
+    "params": {
+     "day": 1,
+     "slot": "morning"
+    },
+    "owner": "Jordan",
+    "session": 10,
+    "said_by": "Hana",
+    "supersedes": "c18",
+    "how": "moved to another day",
+    "text": "Keep the day 1 (Friday) morning free, no activity (Jordan).",
+    "hint": "Jordan needs the Friday morning kept free, gives a reason"
+   },
+   "c24": {
+    "cid": "c24",
+    "key": "k21",
+    "version": 1,
+    "type": "no_activity_type",
+    "params": {
+     "atype": "museum"
+    },
+    "owner": "Hana",
+    "session": 10,
+    "said_by": "Hana",
+    "text": "No museums in the plan (Hana).",
+    "hint": "Hana cannot do museums, gives a personal reason"
+   },
+   "c25": {
+    "cid": "c25",
+    "key": "k22",
+    "version": 1,
+    "type": "fixed_meal",
+    "params": {
+     "day": 1,
+     "meal": "dinner",
+     "rid": "R28"
+    },
+    "owner": "Hana",
+    "session": 10,
+    "said_by": "Hana",
+    "text": "Day 1 (Friday) dinner must be at Little Habesha (Hana).",
+    "hint": "Hana wants day 1 (Friday) dinner at Little Habesha, for a reason such as a birthday or a reservation"
+   },
+   "c26": {
+    "cid": "c26",
+    "key": "k23",
+    "version": 1,
+    "type": "no_early",
+    "params": {},
+    "owner": "Hana",
+    "session": 10,
+    "said_by": "Hana",
+    "text": "No activity may start before 10:00 (Hana).",
+    "hint": "Hana is not a morning person, nothing that starts before 10"
+   }
+  },
+  "live_after": {
+   "1": [
+    "c01",
+    "c02",
+    "c03"
+   ],
+   "2": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07"
+   ],
+   "3": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09"
+   ],
+   "4": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11"
+   ],
+   "5": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13"
+   ],
+   "6": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15"
+   ],
+   "7": [
+    "c01",
+    "c02",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17"
+   ],
+   "8": [
+    "c01",
+    "c02",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19"
+   ],
+   "9": [
+    "c01",
+    "c02",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c20",
+    "c21",
+    "c22"
+   ],
+   "10": [
+    "c01",
+    "c02",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c19",
+    "c20",
+    "c21",
+    "c22",
+    "c23",
+    "c24",
+    "c25",
+    "c26"
+   ]
+  },
+  "retracted_after": {
+   "1": [],
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": [],
+   "7": [],
+   "8": [
+    "c05",
+    "c06",
+    "c07"
+   ],
+   "9": [
+    "c05",
+    "c06",
+    "c07"
+   ],
+   "10": [
+    "c05",
+    "c06",
+    "c07"
+   ]
+  },
+  "solution": {
+   "hotel": "H10",
+   "days": [
+    {
+     "morning": null,
+     "lunch": "R21",
+     "afternoon": "A04",
+     "dinner": "R28"
+    },
+    {
+     "morning": null,
+     "lunch": "R06",
+     "afternoon": "A21",
+     "dinner": "R20"
+    },
+    {
+     "morning": "A18",
+     "lunch": "R14",
+     "afternoon": "A01",
+     "dinner": "R17"
+    }
+   ]
+  }
+ }
+]
