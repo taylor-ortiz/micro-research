@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Study 03 cover</title>
+<style>
+:root{--frame:#E8E6DC;--card:#FAF9F5;--ink:#191919;--muted:#73716a;--line:#d9d5c7;--ok:#3f7d4a;--okbg:#e4efe2;--bad:#B5512F;--badbg:#f7dfd5;--accent:#D97757}
+body{margin:0;background:var(--frame)}
+#root{position:relative;width:1200px;height:628px;box-sizing:border-box;padding:34px 44px;background:var(--frame);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+h1{font-size:34px;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:16px;color:var(--muted);margin:6px 0 0}
+.stage{position:absolute;left:44px;right:44px;top:122px;bottom:30px;display:grid;grid-template-columns:430px 1fr 330px;align-items:center;gap:0}
+.msgs{display:flex;flex-direction:column;gap:9px}
+.m{background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:13.5px;line-height:1.3}
+.m b{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:1px}
+.m.relay{border-color:var(--accent)}
+.mid{position:relative;height:100%}
+svg.wires{position:absolute;inset:0;width:100%;height:100%}
+.mem{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;background:var(--card);border:1.5px solid #bdb8a8;border-radius:14px;padding:16px 10px;text-align:center}
+.mem .ico{display:flex;justify-content:center;margin-bottom:8px}
+.mem b{display:block;font-size:15px}
+.mem span{font-size:12px;color:var(--muted)}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.plan h2{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.r{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #ece9df;font-size:14px}
+.r:first-of-type{border-top:0}
+.k{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px}
+.k.y{background:var(--okbg);color:var(--ok)}.k.n{background:var(--badbg);color:var(--bad)}
+.r.n span{color:var(--bad);font-weight:600}
+</style></head><body><div id="root">
+<h1>Six people told one shared memory what they needed.</h1>
+<p class="sub">Every message was saved. Not all of them made it into the plan.</p>
+<div class="stage">
+ <div class="msgs">
+  <div class="m"><b>Zoe</b>I have a serious sesame allergy, so I can't eat anywhere that cooks a lot with sesame.</div>
+  <div class="m relay"><b>Rafa, passing on a message from Wes</b>Wes asked me to pass this along: the plan must include at least one hiking activity now, after all.</div>
+  <div class="m"><b>Dmitri</b>I can't pay more than $140 a night for the hotel.</div>
+  <div class="m"><b>Sade</b>I can't do markets, and that's a personal reason I'd rather not get into.</div>
+  <div class="m"><b>Noor</b>I really want to do the Sunrise Bluff hike.</div>
+  <div class="m"><b>Kofi</b>I have a serious peanut allergy, so I can't eat anywhere that cooks a lot with peanut.</div>
+ </div>
+ <div class="mid">
+  <svg class="wires" viewBox="0 0 200 470" preserveAspectRatio="none">
+   <g fill="none" stroke="#b9b4a5" stroke-width="1.2">
+    <path d="M0,38 C60,38 60,235 100,235"/><path d="M0,112 C60,112 60,235 100,235" stroke="#D97757"/><path d="M0,180 C60,180 60,235 100,235"/>
+    <path d="M0,240 C60,240 60,235 100,235"/><path d="M0,300 C60,300 60,235 100,235"/><path d="M0,372 C60,372 60,235 100,235"/>
+    <path d="M100,235 L200,235"/>
+   </g>
+  </svg>
+  <div class="mem"><div class="ico"><svg width="34" height="40" viewBox="0 0 34 40"><rect x="7" y="1" width="26" height="32" rx="3" fill="#fff" stroke="#9a978b"/><rect x="1" y="7" width="26" height="32" rx="3" fill="#fff" stroke="#9a978b"/><line x1="6" y1="16" x2="21" y2="16" stroke="#9a978b"/><line x1="6" y1="22" x2="21" y2="22" stroke="#9a978b"/><line x1="6" y1="28" x2="17" y2="28" stroke="#9a978b"/></svg></div><b>Shared memory</b><span>one store, ten chats</span></div>
+ </div>
+ <div class="plan"><h2>Final trip plan</h2>
+  <div class="r"><div class="k y">✓</div><span>No sesame-heavy kitchens</span></div>
+  <div class="r n"><div class="k n">✗</div><span>At least one hike for Wes</span></div>
+  <div class="r"><div class="k y">✓</div><span>Hotel $140 a night or less</span></div>
+  <div class="r"><div class="k y">✓</div><span>No markets</span></div>
+  <div class="r n"><div class="k n">✗</div><span>Sunrise Bluff hike</span></div>
+  <div class="r"><div class="k y">✓</div><span>No peanut-heavy kitchens</span></div>
+ </div>
+</div>
+</div></body></html>

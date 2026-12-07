@@ -104,4 +104,4 @@ Anyone building memory shared by several people should care most. A single-user 
 - **The recall grader is imperfect.** It was about 80% accurate on failures when I checked it, so recall for the note-keeping designs is probably 2–3 points higher than shown.
 - **The assistant never used its memory mid-chat.** It never asked Wes to confirm a change, for example. A live version where memory shapes each reply is the obvious next study.
 
-The full research brief, code and data are here: [GitHub](https://github.com/taylor-ortiz/micro-research/tree/study-03-memory-autopsy/03-memory-autopsy)
+The full research brief, code and data are here: [GitHub](https://github.com/taylor-ortiz/micro-research/tree/main/03-memory-autopsy)
