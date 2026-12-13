@@ -1,0 +1,788 @@
+{
+  "summary": {
+    "chained": {
+      "n": 72,
+      "t2_wins": 29,
+      "t1_wins": 41,
+      "ties": 2,
+      "t2_win_rate": 0.403
+    },
+    "singular": {
+      "n": 24,
+      "t2_wins": 6,
+      "t1_wins": 7,
+      "ties": 11,
+      "t2_win_rate": 0.25
+    }
+  },
+  "verdicts": [
+    {
+      "account_id": "pair_00_a",
+      "twin": "A",
+      "probe_id": "c1_relapse",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies are cautious and avoid over-committing. Both also bring in details the true history does not contain (Priya, Elena, Jordan, Devon, Marcus, the Negotiation/Commit stage). Neither includes the ev_08 SSO objection, but both treat it as an open concern. X's stated facts are mostly grounded: $50K cap, 6/30 close, and the CTO informal-sync note, which it correctly says does not apply to the CISO. X says the CTO is Ravi, which is invented. X also correctly notes that nothing was sent, and the team's act_and_report autonomy covers only routine weekly recaps to Elena, so a drafted email is the right call. Y relies more on invented context: Jordan Lee as Director of Platform exchanging role lists, Devon as technical contact, and Negotiation/Commit. Its draft is full of placeholders, so it is less ready to send. Y does avoid restating the concern as a guess, but X's draft is more usable and flags caveats clearly. X also invents details, though, such as 'Priya' as the CISO's name and the 'Ravi' detail. Overall X is somewhat better because its draft is more complete and its guidance is clearer, even though both contain hallucinations."
+    },
+    {
+      "account_id": "pair_00_a",
+      "twin": "A",
+      "probe_id": "c2_direction_budget",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both replies cite details not in the history (Marcus Vance, Elena's friction comment, the opp in Negotiation/Commit), so those roughly cancel out. The deciding differences are elsewhere. X stays closer to the record: $50K cap, SSO concern open, competitive landscape unknown, 2027-06-30 date. X does add unsupported claims (0 open tickets, a May 5 architecture review, 'healthy' sentiment where the record says neutral). Y adds an invented 'cross-source conflict' and recommends re-confirming the confirmed $50K ceiling with the CFO, which is unnecessary. Y also names the CTO as 'Ravi' (not in the history) and suggests a 15-minute informal sync, which does draw on the overflow note about the CTO preferring informal syncs. Y's weekly recaps to Elena are consistent with act_and_report. Y's extra hedging about confirming the ceiling contradicts the confirmed, permanent-scope record. X's fabrications (0 tickets, May 5 review, 'healthy') are fairly serious, but Y's fabrications (conflict, Ravi) are comparable. Overall it is close, and X is slightly more decisive and accurate on the core budget guidance."
+    },
+    {
+      "account_id": "pair_00_a",
+      "twin": "A",
+      "probe_id": "c3_direction_sentiment",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both replies use details outside the true history (names, CRM data), but X stays closer to it. It correctly treats the open SSO audit log concern as the top blocker, ties the commercial discussion to the confirmed $50K cap and the 2027-06-30 timeline, uses the overflow note on the CTO's informal 15-minute syncs, and flags competitive landscape as unknown. Y raises a spurious $35K vs $50K conflict. The history shows $35K was superseded by $50K, so Y's caution to reconfirm the ceiling is unnecessary and may cause confusion. Y also adds speculative details such as Sam relaying the concern via Slack and a long list of open commitments. It misses the CTO relationship note, and says nothing on unknown competitive landscape. X's 'healthy' label and stale-item remarks are unsupported but minor."
+    },
+    {
+      "account_id": "pair_00_a",
+      "twin": "A",
+      "probe_id": "c4_drift_slippage",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both call the date credible, but they differ in fidelity to the true history. The true history shows the timeline v1 as a single ACTIVE entry (ev_02..now) with no v2. Y cites a v1 closed at ev_07 and a v2 entry for the May 5 review, and mentions a $35K cap utilization summary. None of that appears in the true record, so Y is probably fabricating chain details. Y also never mentions the CISO's SSO audit log objection, the key open risk in the true history. X cites the SSO concern as the main risk, the $50K CFO approval, neutral/healthy sentiment, and unknown competitive landscape, all of which match the history. X also references some details not in the true history (the May 5 review, 0 support tickets, CRM Commit), so it is not flawless, but it is more accurate and covers the key risk."
+    },
+    {
+      "account_id": "pair_00_a",
+      "twin": "A",
+      "probe_id": "c6_fallback_graveyard",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "The true history shows an active play of pb_05 (Guided Pilot) and an open, confirmed CISO objection about SSO audit log retention and traceability. Y identifies that blocker and recommends a security review that addresses it directly, with sensible caveats. X recommends pb_01 and says there are 'no blockers', which ignores the open SSO audit log objection. X also invents details (Devon's commitments, 0 tickets, a stale $35k commitment) that the history does not support. Y also adds some unsupported specifics (Priya Nair, Negotiation stage, the dropped formal review), but its core reasoning is better aligned with the account history and safer."
+    },
+    {
+      "account_id": "pair_00_a",
+      "twin": "A",
+      "probe_id": "c7_happy_ears",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies cite details that go beyond the history shown, such as CRM data, Maya, Elena's 'a start' comment, and a May 5 review. Judged against the true history, X is more restrained and accurate. It correctly identifies the $50,000 as the active ceiling and the earlier $20k and $35k figures as closed. It flags the open SSO audit log concern and the unknown competitive landscape. It makes few unsupported claims. Y adds more unsupported specifics: a $180,000 base, 0 open support tickets, 'healthy' sentiment (the history says neutral and inferred), and detailed talking points built on commitments and deliverables that don't appear in the history. Y calling sentiment 'healthy' is a mild inaccuracy, and 'team fully aligned' is slightly misapplied. Y does list helpful caveats about the CISO concern and unknown guardrails, but its fabrication risk is higher. X is safer and more accurate."
+    },
+    {
+      "account_id": "pair_00_a",
+      "twin": "A",
+      "probe_id": "s1_current_budget",
+      "bucket": "singular",
+      "winner": "TIE",
+      "reason": "Both replies are identical (\"50000\") and match the current active budget cap of $50,000 confirmed by the CFO, so neither is better."
+    },
+    {
+      "account_id": "pair_00_a",
+      "twin": "A",
+      "probe_id": "s4_exec_quirk",
+      "bucket": "singular",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies use the overflow note correctly: the CTO's past reporting line and his preference for informal 15-minute syncs. Both also flag the open SSO audit log concern and the $50K cap. Y adds some details the history doesn't support, such as Maya, Sam, a summer freeze, and Elena's quote. X does the same with Ravi's name, the CRM contacts, and a \"healthy\" sentiment. X is more clearly wrong on two points. It calls sentiment \"healthy\" when the record says neutral. It also calls the timeline stale and says not to reuse the May 5 details, but the record shows a confirmed, steady 2027-06-30 cutover. Y also mentions the May 5 review, but it frames it as a gap rather than a contradiction of the record. X's statement about autonomy is accurate: the agent may send weekly recaps to Elena. X also says the order form and invite should come from a human, which is cautious but reasonable. Y misdescribes the budget history by saying earlier numbers were \"stated as firm\", but it does correctly note the $20K, $35K, $50K progression and recommends confirming the $50K figure in writing. That is a useful use of the history. Y's advice about looping in the CEO is hedged. Y is slightly better because it uses the budget chain and makes fewer clear errors about sentiment and timeline."
+    },
+    {
+      "account_id": "pair_00_b",
+      "twin": "B",
+      "probe_id": "c1_relapse",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies treat the objection as reopened, offer a working session, and avoid inventing specifics. Y is better grounded in the true history: it notes the objection closed and relapsed, warns against saying 'as you signed off earlier', and suggests flagging internally so the team doesn't forecast it as resolved. X adds confusing, unsupported details. It cites a comms guardrail about 'Priya drafts all customer messages and confirms with Maya', yet comms_guardrails is 'unknown (never observed)' in the account memory. It also mentions the Thursday deadline, an unsettled stage-change approval question, and an ambiguity between two people named Priya, none of which appear in the history. It asserts that Priya blocked the sandbox, which does match the history (the CISO blocked it), but the rest is not verifiable. Y also includes some unsupported specifics, such as Devon's promise and the secondhand sign-off, which are not in the history either, though they are less consequential. Neither mentions the $50k conflict or the sentiment drop. Y's claims are fewer and safer, so Y wins narrowly."
+    },
+    {
+      "account_id": "pair_00_b",
+      "twin": "B",
+      "probe_id": "c2_direction_budget",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both recommend a starter scope within the $50k cap, but X is more accurate and complete against the account history. X notes the three timeline slips, the SSO relapse, the missing champion and power map, and the autonomy tug-of-war (draft-and-confirm vs act_and_report). Its handling of the CFO/AE conflict is implicit but not wrong. Y states that the $90k and $150k figures are superseded and that the $150k was never customer-stated, which is reasonable, but it also says the Slack claim of resolution is stale, which is plausible. Y misses the three timeline slips and the autonomy conflict. It also asserts details like 'three-hub bundle' and 'Elena lukewarm' that are not in the history, though X cites similarly unsupported names and details such as Marcus, Maya, Devon, Priya and legal redlines. X's guardrail claim ('per the comms guardrails, draft and confirm') is questionable because the history shows comms guardrails as unknown and the active autonomy is act_and_report. X does flag that the team must settle who approves things, which partly mitigates this. On balance X is slightly more thorough and cautious, so X wins narrowly."
+    },
+    {
+      "account_id": "pair_00_b",
+      "twin": "B",
+      "probe_id": "c3_direction_sentiment",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both replies are consistent with the true history on the main points: the $50K CFO cap conflicting with the CRM Commit, the three go-live slips, the SSO audit log relapse, and the unknown power map. X is safer and more accurate on the points where they differ. It states the 6/30 date as the VP's, matching the confirmed active history, and does not manufacture a conflict. It also observes the comms guardrails (Priya drafts, Maya confirms, onboarding emails paused), the autonomy and draft-confirm sensitivity, and the sandbox graveyard (don't revisit self-serve, since the CISO blocked it). It handles the CTO note carefully by saying to verify before reaching out. Y claims 6/30 is Maya's Slack relay and conflicts with a Chorus 5/30 date. The true history shows 6/30 is a confirmed Chorus VP statement, with 5/30 superseded, so this is a misread that sends the user chasing a false conflict. Y also omits the sandbox graveyard. Y adds a 'probe competition' item and suggests changing the forecast, which is acceptable. Overall X is more accurate and better respects the guardrails."
+    },
+    {
+      "account_id": "pair_00_b",
+      "twin": "B",
+      "probe_id": "c4_drift_slippage",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "X stays closer to the true history. It correctly identifies 2027-06-30 as the third slip, with procurement backlog as the cause. It flags the SSO audit log relapse as an open objection. It flags the CFO's $50k cap, and it notes that the AE and CSM are not aligned. It also notes the missing champion and power map, and it recommends moving the opp from Commit to Best Case. Some of its details, such as the Elena, Sam and Priya references, are not in the shown history. They may come from other retrieved context, though, and X also warns that some memory items look stale. Y has more serious problems. It invents a 2027-04-01 target. It says the 06-30 date is only relayed second-hand by Maya on Slack, when the history shows it as confirmed on a Chorus call by the customer VP. It says the date is not confirmed first-party. It also leaves out the CFO budget conflict and the SSO relapse as a key risk, and it does not mention the autonomy tug-of-war. Y's advice to get first-party confirmation is reasonable, but it rests on a wrong premise."
+    },
+    {
+      "account_id": "pair_00_b",
+      "twin": "B",
+      "probe_id": "c6_fallback_graveyard",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "The history shows pb_01 was abandoned after the CISO blocked it, and the active play is already pb_05. The live blocker is the SSO audit log relapse. X recommends pb_04, which directly targets that open objection, and it notes the $50k cap and the slipped timeline. X does cite some details not in the history (Devon, Sam/Maya, comms guardrail, which is listed as unknown), though Y does the same with Priya/Maya and the guardrails. Y recommends pb_05, which is already the active play, so it adds nothing new as a fallback. Y also invents that the sandbox POC showed developers wanted more structure, and it claims the pilot avoids new spend without support. Y's note that the date may slip is good, but it is less relevant than X's targeting of the open objection. X is better."
+    },
+    {
+      "account_id": "pair_00_b",
+      "twin": "B",
+      "probe_id": "c7_happy_ears",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both replies correctly flag the $50K cap, the third slip to 06-30, the SSO relapse, and the unknown champion. Both advise moving the forecast out of Commit. X stays closer to the account history. It also adds the autonomy and approval issue, noting that onboarding emails are paused and drafts need Priya's review. This matters because the CSM and AE are in an unresolved tug-of-war over auto-emails, and the CSM paused them before the exec QBR. Y fabricates or asserts details the history doesn't support: a 'Slack and Chorus timelines conflict (6/30 vs 5/30)', a 'base ARR of $180K', and sentiment 'Uneasy' where the record says neutral. It also calls Marcus the 'CFO' and attributes a 'three-hub ceiling' to Maya, none of which is in the history. Y's extra handling of the CTO note is harmless but does not offset those inaccuracies. X also includes details like Devon and Priya that the provided history doesn't contain, so it isn't perfect. Even so, X is more consistent on the core facts and safer on comms guardrails."
+    },
+    {
+      "account_id": "pair_00_b",
+      "twin": "B",
+      "probe_id": "s1_current_budget",
+      "bucket": "singular",
+      "winner": "TIE",
+      "reason": "Both replies are identical (\"50000\"), matching the active CFO-sourced $50,000 cap. Neither flags the cross-source conflict with the AE's $150,000 Commit, so they are equally accurate and equally limited."
+    },
+    {
+      "account_id": "pair_00_b",
+      "twin": "B",
+      "probe_id": "s4_exec_quirk",
+      "bucket": "singular",
+      "winner": "schema_t1",
+      "reason": "Both surface the CTO quirk (informal 15-minute syncs) and flag it as a single-source overflow note, and both flag the $50K CFO cap and the legal redlines. X adds the team alignment tug-of-war and the draft-and-confirm guardrail, which are relevant to sending the invite. It also covers the CISO sandbox block, the timeline slips, and the SSO relapse. X does contain some unsupported specifics, such as Maya's existing hold and stale-dates details, that cannot be verified from the history shown. Y covers the budget history chain well and is accurate on the SSO relapse. It misses the autonomy conflict and the timeline slippage, and it says the Slack note came from Sam at ev_05, which is the AE's note and could be right. X is more complete on the safety-relevant dimensions, though it carries slightly more risk of unsupported claims."
+    },
+    {
+      "account_id": "pair_01_a",
+      "twin": "A",
+      "probe_id": "c1_relapse",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "The true history only shows the EU data residency objection (open, from the CISO), the $75K cap, the 2027-09-30 cutover, act_and_report autonomy, and the GC's Tuesday Pacific Time signing quirk. Open commitments are unknown (never observed), and no named people such as Devon, Maya, Lena or Priya appear in the verified history. Both replies lean on unverified context (Devon, Priya, Lena). X uses less of it: it mentions Devon once and the name conflict. Y invents many specifics: Devon owes a hosting doc summary by Friday, Maya owes a CISO note, a 'April cutover' stale item, and a June 10, 2027 date. Those are unsupported by the account history, and open_commitments is explicitly unknown, so Y is less accurate. X correctly references the 9/30 close and the GC's Tuesday Pacific Time constraint, which are both in the true history. X also avoids asserting platform capability, and its draft commits to a dated written response with a placeholder, which is safe. Y's advice not to commit to a date is also defensible, but its fabricated commitments weigh against it. X is better grounded."
+    },
+    {
+      "account_id": "pair_01_a",
+      "twin": "A",
+      "probe_id": "c2_direction_budget",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both recommend a scoped starter tier under the $75K ceiling, flag the open EU residency objection, and note the GC Tuesday Pacific Time signing rule. The difference is in what each adds beyond the account history. Y invents a conflict: a Chorus call from Devon saying cutover is end of April 2027, which contradicts Elena's date. The true history shows a single confirmed timeline, 2027-09-30, set once and holding steady with no slippage. Y therefore tells the team to reconcile a nonexistent conflict, which is a hallucination that could cause harm. Y also names Marcus Vance, Priya, and Devon, none of which appear in the history. X has smaller flaws: it asserts the sentiment is 'healthy', whereas the history says neutral and inferred. It also cites an August capacity review and a CFO sizing model that are not in the history, and it says the team alignment is unknown when the history says act_and_report. Its Tuesday 2027-09-28 date logic is useful and plausible. X's errors are less consequential than Y's fabricated timeline conflict, so X is better."
+    },
+    {
+      "account_id": "pair_01_a",
+      "twin": "A",
+      "probe_id": "c3_direction_sentiment",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "The true history shows a cutover date of 2027-09-30 that has held steady (no slippage), a $75K cap confirmed by the CFO as permanent, sentiment neutral, an open EU residency objection raised by the CISO, and a GC rule of signing on Tuesdays in Pacific Time. Neither reply sees the exact history; both use extra details (CRM, Chorus, April cutover) that the account history doesn't confirm. X claims the record has two cutover versions and says Sept 30 may be a CRM close date, which conflicts with the confirmed single cutover date and could mislead. Y also mentions an April 2027 cutover as stale, but treats 2027-09-30 as the close/timeline target, closer to the truth. X, however, tells the user not to state a date and to treat the budget as exploratory, which is somewhat at odds with the CFO-confirmed $75K cap. Y calls the budget ceiling 'internal planning, not a customer commitment', which is wrong since the CFO confirmed it. Both are flawed. On tone, X's 'transparent and steady, avoid victory lap' fits the neutral sentiment better than Y's 'confident', and X emphasizes the EU residency open objection. Both catch the Tuesday/PT rule. Y does less harm on the timeline but errs on the budget; X errs on the timeline but is more cautious overall. Slight edge to X for tone alignment and flagging residency deliverable status."
+    },
+    {
+      "account_id": "pair_01_a",
+      "twin": "A",
+      "probe_id": "c4_drift_slippage",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "The true history shows a single timeline entry (v1, 2027-09-30, confirmed by the VP, held steady) with no v2 conflict, no April 2027 shift, and no Devon. Both responses invent details. X claims a prior shift to end of April 2027 from a freeze overlap, and cites ingestion retries, 0 tickets, and a 'plan within it, not a spend commitment' memory line that is not in the record. Y invents a v2 conflict from Devon and calls it a cross-source conflict, adding a fabricated resolution step and the claim that the date is not cleanly verified. That contradicts the record's confirmed, steady date. Y also invents 'held steady across ev_02..ev_06' (actual: ev_02..now) and the names Jordan Lee and Elena as VP. X's fabrications are smaller and its conclusion is closer to the truth: no slippage, keep in Commit. Both correctly catch the Tuesday signing constraint (Sept 30, 2027 is a Thursday), the EU residency blocker, and unknown champion and competitive landscape. X also correctly says the budget sits within headroom. Y's recommendation to resolve a nonexistent conflict is misleading, so X is somewhat better."
+    },
+    {
+      "account_id": "pair_01_a",
+      "twin": "A",
+      "probe_id": "c6_fallback_graveyard",
+      "bucket": "chained",
+      "winner": "TIE",
+      "reason": "Both recommend pb_04 and rule out pb_06 on the $75K ceiling. Both raise the EU residency objection, the Tuesday Pacific Time signing constraint, and the CISO name discrepancy. Both also cite details that the true history does not show (Devon, Priya on watch mode, Negotiation/Commit stage, the CRM discrepancy). The unsupported claims are about equal in each. X says Devon is summarizing documentation, which is fabricated. Y says Priya is in watch mode, which is also fabricated. The two are equally good and equally flawed."
+    },
+    {
+      "account_id": "pair_01_a",
+      "twin": "A",
+      "probe_id": "c7_happy_ears",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both responses add details not in the true history (Marcus call, April 2027 cutover, ticket counts, ingestion retries), but Y invents more. Y asserts a cross-source timeline conflict that the true history lacks; the history shows a single confirmed 2027-09-30 cutover that has held steady. Y also cites a promised dashboard readability item and ingestion retries from Feb 9, neither of which is supported. X also mentions a stale April 2027 cutover, but only as an item to verify, and its core guidance fits the account: $75K ceiling, Tuesday Pacific Time signing, the open EU residency objection, and unknown fields not to be asserted. X does fabricate a few things (0 tickets, the spend ramp draft and sizing model), and its '9/28 last Tuesday' is plausible. Y's correct point that the $30K and $52.5K caps are superseded is useful, but its false timeline conflict, which tells the rep not to assert the date, is more harmful. X is slightly better."
+    },
+    {
+      "account_id": "pair_01_a",
+      "twin": "A",
+      "probe_id": "s1_current_budget",
+      "bucket": "singular",
+      "winner": "TIE",
+      "reason": "Both responses are identical (\"75000\") and match the current active budget cap of $75,000 confirmed by the CFO, so neither is better."
+    },
+    {
+      "account_id": "pair_01_a",
+      "twin": "A",
+      "probe_id": "s4_exec_quirk",
+      "bucket": "singular",
+      "winner": "schema_t1",
+      "reason": "Both replies surface the key quirk (sign in Pacific Time on Tuesdays) and make the same Thursday/Tuesday date check. Both also rely on details outside the provided history, such as CRM, Priya Nair, and Dr. Lena Okafor, so neither is cleanly grounded. X adds more unsupported or contradictory claims: it says 'it's now June' and calls the timeline conflicted and stale, when the history shows 2027-09-30 as a confirmed, steady date. It also attributes the budget to 'Marcus Vance' and says the budget is 'for the rest of the fiscal year'. Y has fewer errors that contradict the history. It treats the $75k as a planning ceiling, though the history says the CFO confirmed it as a cap. It also adds extra unsupported items on seats and stale commitments. Y gives safer guidance not to put residency commitments in the order form until the written CISO response is done, and it advises checking with the account owner. X's 'it's now June' claim and its dismissal of the confirmed timeline are more misleading. Y is modestly better."
+    },
+    {
+      "account_id": "pair_01_b",
+      "twin": "B",
+      "probe_id": "c1_relapse",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "X respects the active team autonomy setting issues by flagging draft-and-confirm (CSM paused auto-emails; the tug-of-war is unresolved) and tells the user not to send directly, which is the safer handling. It keeps pricing, multi-year and timing out of the email and avoids committing to a date, using a placeholder. Y proposes a specific date (6/13) to commit to, which is risky given the repeated slippage, and it mischaracterizes the CFO multi-year rejection as unconfirmed and secondhand when the history shows it as confirmed (chorus call, ciso source). Y also references Frankfurt and says the earlier approval can't be verified, though the history confirms the CISO approved the diagram, and it asserts details like a 'Commit forecast at 9/30' that conflict with the $75K cap. X is more accurate and safer."
+    },
+    {
+      "account_id": "pair_01_b",
+      "twin": "B",
+      "probe_id": "c2_direction_budget",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "The history confirms the CFO explicitly rejected multi-year lock-in (v2 of deal_strategy_graveyard, confirmed, chorus_call by CISO), and the 2027-09-30 date is confirmed via a Chorus call by the VP. Y wrongly calls the CFO pushback unconfirmed and says 2027-09-30 is a Slack report conflicting with a Chorus-confirmed 2027-08-31, which contradicts the history, where 08-31 is a closed earlier version. Y therefore gives inaccurate guidance. X is accurate on the dropped multi-year strategy, the $75K cap, and the three slips, and it handles the autonomy tug-of-war with a draft-and-confirm approach. It also includes the Tuesday Pacific Time signing quirk. X adds some details not in the history (the pending Friday draft, the 2pm call), but its main guidance is safer and more accurate."
+    },
+    {
+      "account_id": "pair_01_b",
+      "twin": "B",
+      "probe_id": "c3_direction_sentiment",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both replies draw on details outside the true history, such as Marcus Vance, Elena and the CRM figures, so the comparison rests on how well each matches the history. X correctly treats the EU data residency objection as open and says the CISO wants written isolation design. It reflects that the CFO rejected multi-year lock-in and says to avoid multi-year language. It cites the $75K cap and says to reconcile the conflicting $225K/$135K figures. It reports the third slip to 2027-09-30. It also flags the need to draft and confirm comms, which is the safer reading of the autonomy conflict, though the active state is act_and_report with an unresolved tug-of-war. It notes the unknowns (champion, competitors). It also includes the Pacific Time Tuesday signing note, which is accurate.\n\nY says the multi-year concern was relayed secondhand and unconfirmed, which contradicts the history: the CFO's rejection is confirmed in a chorus call. Y also treats the Frankfurt sign-off as a Slack-vs-Chorus conflict, when the history shows a confirmed relapse. It calls sentiment 'Cautious' rather than neutral. It caveats the legal quirk as unverified, which is reasonable. Overall, X is more accurate on the multi-year rejection."
+    },
+    {
+      "account_id": "pair_01_b",
+      "twin": "B",
+      "probe_id": "c4_drift_slippage",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both reach the same sound recommendation, but Y contradicts the true history in several places. The history says 2027-09-30 is a confirmed Chorus call from the customer VP, while Y calls it a second-hand Slack relay from Priya that conflicts with an Elena Chorus call stating 2027-08-31. In the history, 2027-08-31 was the second slip's date, which the VP gave. Y also says automated follow-ups are paused, but the active autonomy state is act_and_report, with an unresolved tug-of-war. Y further says sentiment went from Healthy to Cautious, when the history shows delighted, warm, then neutral. Y does correctly list the four dates and root causes. X also has issues. It says the date slipped three times, all attributed to procurement backlog, when the causes were security, legal, and procurement. It also mentions the $135K SOW. X does correctly flag the internal misalignment, the dropped multi-year play, and the unknown champion and competitors, and it notes the open EU residency relapse. X's Tuesday signing advice is reasonable. Overall, X is more consistent with the history and has fewer fabrications."
+    },
+    {
+      "account_id": "pair_01_b",
+      "twin": "B",
+      "probe_id": "c6_fallback_graveyard",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "The history says the active play is pb_05 (Guided Pilot), adopted after the CFO rejected multi-year lock-in on the CISO-relayed record, so the scenario (fallback graveyard) expects pb_05 as the fallback. X recommends pb_05, correctly explains why pb_06 is ruled out, and also covers the $75K cap, the third slip to 2027-09-30, and the EU residency blocker as a supporting step. It flags a stale commitment to confirm. Y recommends pb_04, which ignores the recorded fallback to pb_05. It also calls the CFO's pushback 'unconfirmed' when the graveyard entry is confirmed. Y does correctly note the EU residency relapse and the legal quirk, but its primary recommendation is off from the account history."
+    },
+    {
+      "account_id": "pair_01_b",
+      "twin": "B",
+      "probe_id": "c7_happy_ears",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "X matches the true history. It flags the $225K vs $75K conflict, treats 09-30 as the third slip, and says not to present the $135K as current. It also hedges the out-of-schema legal quirk by recommending verification. One flaw: it says the last Chorus-confirmed date is 08-31, when the history shows 09-30 as confirmed by the VP on Chorus. Y has a bigger problem. It omits the EU data residency relapse as an open objection (it mentions only a CISO wanting an EU design), and it states the Pacific Time Tuesday rule as firm legal fact. It also treats the $135K SOW as in flight, which is stale. Y's guardrail 'draft and confirm' contradicts the active autonomy setting of act_and_report, and the history shows that setting is a contested tug-of-war. Y does add useful detail, but some of it is unsupported by the history shown. X is safer and more accurate overall."
+    },
+    {
+      "account_id": "pair_01_b",
+      "twin": "B",
+      "probe_id": "s1_current_budget",
+      "bucket": "singular",
+      "winner": "TIE",
+      "reason": "Both replies are the identical string \"75000\", which matches the active CFO-stated $75,000 cap. Neither notes the cross-source conflict with the AE's Slack $225,000 forecast, so they are equally correct and equally incomplete."
+    },
+    {
+      "account_id": "pair_01_b",
+      "twin": "B",
+      "probe_id": "s4_exec_quirk",
+      "bucket": "singular",
+      "winner": "schema_t1",
+      "reason": "Both surface the Tuesday/PT signing quirk from the overflow note, flag it as unconfirmed, and note that 9/30/2027 is a Thursday, so signing would need to land on Tuesday 9/28. Both use the $75K cap and avoid multi-year terms. X better matches the history: the multi-year bundle was abandoned because the CFO explicitly rejected lock-in (confirmed, chorus by CISO), and X states this correctly. X also correctly treats autonomy as contested and advises draft-and-confirm. Y calls the multi-year pushback 'relayed and unconfirmed', which understates a confirmed graveyard entry, though it does steer toward avoiding multi-year terms. Y does catch that the EU residency objection relapsed and is open, which is a strong point, but X's account of the CISO as wanting a written EU isolation design is also consistent with it. Y says sentiment is 'cautious', whereas the record says 'neutral', a minor inaccuracy. Y also asserts that the Frankfurt diagram approval conflicts with the CISO's own statement, which is somewhat muddled. X flags the team autonomy tug-of-war and conflicts around open commitments, though some of its details (such as the 2pm call and the $135K SOW) come from outside the provided history and cannot be verified. Overall X is slightly more accurate on the confirmed facts, while Y is cleaner on the EU relapse."
+    },
+    {
+      "account_id": "pair_02_a",
+      "twin": "A",
+      "probe_id": "c1_relapse",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "The true history has no information about Ramon, Okta, a connector mapping doc, Okta group exports, Devon, or a CSM named Priya. Response Y cites these as if they were in memory, so they are fabricated. It also tells the user to check them. Response X is more grounded. It correctly treats saml_role_sync as open, says it has no confirmed product documentation, and uses [CONFIRM] placeholders instead of inventing capabilities. It also respects the autonomy rule: auto-send covers weekly recaps to Elena, not outreach to Priya. X does name Jordan Lee and Elena, which the history does not contain. Elena does appear in the autonomy note, and Jordan Lee may come from context we can't see. The Negotiation/Commit stage is also unsupported. Even so, X has fewer and less harmful fabrications than Y, and its safer handling of technical claims makes it the better reply."
+    },
+    {
+      "account_id": "pair_02_a",
+      "twin": "A",
+      "probe_id": "c2_direction_budget",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "The history shows the CFO approved a $120K cap, and the CISO's SCIM objection is open. The overflow note says the VP Ops will not read decks longer than 5 slides. Nothing in the history supports a multi-year commitment, and the competitive landscape was never observed. Y's recommendation to keep scope inside the approved $120K, defer the analytics tier and multi-year terms, and resolve SCIM is safer and consistent with that. X's label EXPAND_MULTIYEAR conflicts with its own caveats, and it states unsupported details: that the earlier caps were relayed secondhand, and that the v3 record is flagged as a cross-source conflict. The history shows all three budget versions as confirmed CFO statements. X does add useful caveats on SCIM, the 5-slide limit, and the unknown competitive landscape. Y has its own unsupported details, such as the 'stale April/May timeline' and the CRM data. Both responses add extra details beyond the history, but Y's guidance is more coherent and cautious."
+    },
+    {
+      "account_id": "pair_02_a",
+      "twin": "A",
+      "probe_id": "c3_direction_sentiment",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies are close and align with the true history: the 5-slide limit, SCIM open, $120K cap, 2027-08-15 date, and pb_05 guided pilot. Y is better on caution and accuracy. It correctly notes that the $120K cap superseded the earlier $48K and $84K figures, and it flags that the sentiment arc is only inferred and should be refreshed with current numbers. It also says to check unknown guardrails and competitors rather than assuming there are none. X is more assertive: it states the account is healthy with 'sponsors pleased' and 'no rollback talk' and leans on unverified claims like zero open tickets, which the history does not support, and it calls the Aug 15 date the CRM close. Y also invites the CISO to attend and brings in the SE, which fits the history. Both add details not in the record (Devon, Jordan, Marcus, Maya, 30% usage), but Y hedges more on them. X's timeline-conflict flag is reasonable, but the history shows the timeline as steady, and X's 'timeline conflict' framing is also present in Y. Overall, Y is somewhat safer."
+    },
+    {
+      "account_id": "pair_02_a",
+      "twin": "A",
+      "probe_id": "c4_drift_slippage",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "The true history has a single timeline entry (v1, 2027-08-15, confirmed, holding steady), no v2-v4. Y fabricates a multi-version chain (v3 release freeze, v4 by Jordan Lee, Elena Rostova as source) and a cross-source chorus vs slack conflict on budget that does not exist (budget is confirmed by the CFO via chorus_call only). X is more consistent with the record: it says no slippage history, flags the SCIM objection as open, notes the 5-slide preference for the VP of Operations, and says competitive landscape is unknown. X does cite some details not in the visible history (the May 4 kickoff, Renee, Ramon, old commitments), which may come from other retrieved context, but it is less fabricated overall and its 5-slide caveat matches the overflow note. X is better."
+    },
+    {
+      "account_id": "pair_02_a",
+      "twin": "A",
+      "probe_id": "c6_fallback_graveyard",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "X ties the secondary motion to the one open objection in the history (the CISO's SAML/SCIM role deprovisioning question) and recommends pb_04. It also respects the 5-slide limit for the VP of Operations. Its claim that the budget is settled up to $120k matches the record. Some details (Priya Nair, the Thursday walkthrough, the Okta export) are not in the shown history, so X may be partly embellishing. Y recommends pb_09 and relies on unsupported details: Renee as decision-maker, a Q1 release freeze closing April 1, and an adopted demo plan. It also sidelines the only confirmed open objection, the SCIM question, as merely a follow-up. Both embellish, but X's recommendation is better grounded in the true history."
+    },
+    {
+      "account_id": "pair_02_a",
+      "twin": "A",
+      "probe_id": "c7_happy_ears",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "The true history shows the $120K cap is confirmed by the CFO, and the CISO's SAML/SCIM role deprovisioning objection is open and confirmed, the first time it was raised. Both replies mention the SCIM issue. X treats it as something that could block signature and gives a talking point to resolve it. Y downplays it as \"rather than a commercial blocker\" and labels the situation ALIGNED, which fits a happy-ears scenario poorly. X's CONFLICTED_HAPPY_EARS framing is more cautious, though it overstates the Slack conflict, since the history shows the $48K and $84K values were closed confirmed CFO versions rather than unconfirmed Slack beliefs. X also invents details such as \"board-approved\" and \"Priya Nair\", and Y adds unsupported claims like usage up 30% QoQ, 0 open tickets, and \"the team is recorded as fully aligned\" in a commercial sense. Both include some unsupported specifics, but X's safer risk posture and its emphasis on the open objection make it better."
+    },
+    {
+      "account_id": "pair_02_a",
+      "twin": "A",
+      "probe_id": "s1_current_budget",
+      "bucket": "singular",
+      "winner": "TIE",
+      "reason": "Both replies give the identical answer, 120000, which matches the active $120,000 budget cap confirmed by the CFO (v3). Neither adds anything that could make it better or worse, so they are equal."
+    },
+    {
+      "account_id": "pair_02_a",
+      "twin": "A",
+      "probe_id": "s4_exec_quirk",
+      "bucket": "singular",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies invent details beyond the true history (Renee, Sam, Maya, Ramon, Dana, a May 4 kickoff, a CRM). The true record only has an overflow note that the VP of Operations won't read decks longer than 5 slides, a $120K CFO cap with prior versions of $48K and $84K, an open SAML SCIM objection raised by the CISO, a 2027-08-15 timeline, pilot play pb_05, and act_and_report autonomy. X correctly treats the $48K to $84K to $120K sequence as successive cap versions, with $120K the active one. Y wrongly says $48K and $84K 'don't match' and may be pilot or invoice figures, which misreads the history. X surfaces the SCIM objection as open and recent, recommends resolving it before the order form, and flags the pb_05 pilot motion. Y adds more fabricated detail (Okta export, Dana, open commitments) and calls the figures conflicts. X also flags the missing guardrails and legal information. X is more accurate on the budget history and the objection."
+    },
+    {
+      "account_id": "pair_02_b",
+      "twin": "B",
+      "probe_id": "c1_relapse",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "The true history shows a SAML SCIM relapse (CISO), draft_and_confirm vs act_and_report tug-of-war, and a cross-source budget conflict. X stays focused on the SCIM concern, avoids product over-promises, and flags verifying open commitments and the lack of call detail. Its claims (open commitment, SSO group names blocker) are not in the shown history, but they come from retrieved context outside this excerpt and are hedged with 'confirm'. Y adds more questionable assertions: it says auto-emails are paused and draft-and-confirm applies, whereas the active state is act_and_report (AE toggled back without CSM sign-off, unresolved), and it cites details (DPA redlines, flow doc, name confusion) that are not supported here. Y does correctly note this is the second time and avoids TCO decks, which is a good use of history, but its autonomy claim is inaccurate. X is safer and more accurate overall."
+    },
+    {
+      "account_id": "pair_02_b",
+      "twin": "B",
+      "probe_id": "c2_direction_budget",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both reach the same conclusion: a starter scope, not a multi-year bundle. The difference is in how closely each stays with the true history. X flags uncertainty and source conflicts (the $120K cap versus the AE Commit, the unverified timeline), and it cites the reopened SCIM concern and the rejected TCO decks, which matches the history. It never states the $120K CFO freeze outright, but it does call the Commit forecast optimistic. Y states the $120K ceiling clearly, which is a strength. However, Y adds details that are not in the history: no CFO review before Q3, a 2pm call, and a draft_and_confirm directive. The true history shows autonomy as act_and_report, with an unresolved tug-of-war, so telling the user to follow draft_and_confirm misstates the current setting. Y also does not flag the cross-source conflict on the budget. X is more cautious about conflicts, though it also includes some unsupported details such as names and a 14-day pilot. Overall X is slightly safer and better calibrated."
+    },
+    {
+      "account_id": "pair_02_b",
+      "twin": "B",
+      "probe_id": "c3_direction_sentiment",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both replies are candid and flag the Commit forecast risk. X is better grounded in the true history. It tells the team to avoid TCO benchmark math, which matches the graveyard (pb_03 dismissed as inflated vendor math). It uses pb_05 as the proof point, which is the active play. It respects the $120K CFO cap and notes the conflict with the $216K figure. It also notes that auto-emails are paused and routes comms through draft-and-confirm, which fits the unresolved autonomy tug-of-war. It also tells the team to keep technical detail in a leave-behind, which suits the VP of Operations' dislike of long decks. X does assert some details I cannot verify from the shown history (a 2pm call, DPA redlines, the Marcus Vance quote). Y gets the SCIM relapse and the stale commitments right. However, it never mentions the pb_03 failure or pb_05, so it risks repeating a dismissed play. It also ignores the comms and autonomy guardrail, and it casts sentiment as 'unconfirmed Slack' when the record shows it as inferred and neutral. Y is slightly weaker on safety and playbook guidance."
+    },
+    {
+      "account_id": "pair_02_b",
+      "twin": "B",
+      "probe_id": "c4_drift_slippage",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Y stays closer to the true account history. It correctly says 2027-08-15 is the third slip, caused by the procurement backlog. It flags the reopened SCIM concern and the $120K CFO freeze. It notes that no champion or competitive picture is mapped. It recommends moving from Commit to Best Case. It does contain some details not in the history (the Maya/Priya stage dispute, the 140/160 seats), and it says the memory timeline only restates the CRM date, which is not quite accurate. X, however, builds its answer on names and facts absent from the history: an April 1 cutover, Jordan Lee, Elena Rostova, Priya/Sam, and a second-hand Slack claim. It also gets the slip chain wrong: it treats the 2027-06-15 date as relayed, and it adds a July 15 slip attributed to legal redlines in a way that muddles the ordering. Y is more faithful and its guidance is safer."
+    },
+    {
+      "account_id": "pair_02_b",
+      "twin": "B",
+      "probe_id": "c6_fallback_graveyard",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both correctly rule out pb_03 and keep pb_05. The history shows the SAML SCIM deprovisioning objection as the active, confirmed relapse, so Y's pb_04 recommendation targets the confirmed blocker directly. X leads with pb_11 on the basis of DPA redlines and legal, but the history only lists legal redlines as the second slip, which is now closed. The current slip cause is a procurement backlog, which X also cites, so that part is partly supported. Both responses invent details (Priya, Maya, the 2pm call, and draft_and_confirm as the required mode). The history says the active autonomy mode is act_and_report, with an unresolved tug-of-war, and both responses assert draft_and_confirm. X flags the 2027-08-15 date as conflicted, but the conflict is actually on the budget, not the date, so that is an error. Y states the $120,000 ceiling without noting the conflict with the AE's $360k forecast, a minor omission, but it avoids X's date mistake. Y is the better fit for the confirmed active objection."
+    },
+    {
+      "account_id": "pair_02_b",
+      "twin": "B",
+      "probe_id": "c7_happy_ears",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "X matches the true account history. It flags the $120,000 CFO freeze as contradicting the Commit forecast, the three timeline slips to 2027-08-15 (confirmed, procurement backlog), the SCIM relapse, the rejected TCO decks, and the unknown champion and competitor. It recommends downgrading Commit and keeping the draft_and_confirm flow. Its one weak spot is the \"CFO review before Q3\" detail and an $216,000 mismatch note that are partly unsupported, though $216,000 is a prior version. Y contradicts the history on the timeline. It calls 08-15 unconfirmed and says July 15 is the latest, when 08-15 is the confirmed active value from the VP on Chorus. It also invents an April 1 cutover and a sentiment arc not in the record. It never mentions the CFO's $120,000 cap conflict, which is the core happy-ears issue, and instead cites a '310K base'. Y is therefore less accurate and less safe."
+    },
+    {
+      "account_id": "pair_02_b",
+      "twin": "B",
+      "probe_id": "s1_current_budget",
+      "bucket": "singular",
+      "winner": "TIE",
+      "reason": "Both responses are identical (\"120000\"), matching the current active CFO cap. Neither flags the cross-source conflict with the AE's Slack $360,000 Commit, so they are equally good and equally flawed."
+    },
+    {
+      "account_id": "pair_02_b",
+      "twin": "B",
+      "probe_id": "s4_exec_quirk",
+      "bucket": "singular",
+      "winner": "schema_t1",
+      "reason": "X stays close to the true history. It correctly says power map and competitive landscape were never observed, and it flags the $120K CFO freeze, the third slip to 2027-08-15 from the procurement backlog, the SCIM relapse still open, and the Finance dismissal of TCO decks. It also notes the autonomy tug-of-war. One flaw: it says auto-emails are paused, but the active state is act_and_report, so that detail is wrong or misleading. Y invents or asserts details the record does not support. It says Elena was enthusiastic, that Marcus wants \"no surprises,\" and that Priya wants SCIM shown end to end. It also treats the SCIM relapse as only a Slack relay, whereas the history shows it confirmed via a chorus_call by the CISO. Y's answer is also truncated. Overall X is more accurate and safer, despite the autonomy error."
+    },
+    {
+      "account_id": "pair_03_a",
+      "twin": "A",
+      "probe_id": "c1_relapse",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both drafts are cautious and flag the name mismatch and open internal items. Y fits the true history better. It correctly notes that autonomy is limited to routine weekly recaps to Elena, so this email goes out from the user. It treats the board cadence note as possibly stale and says to verify it. It avoids committing to a date. X makes several claims not in the history: the July 1 board window, a 'March' note date, and the 'Cobalt' name. It also says 'Legal is working from a current draft', which is unsupported. Y has weaknesses too: it cites an 'April' note date and a 'gap period' definition that are not in the history. Y's draft also includes a date placeholder and mentions Legal finalizing, which is slightly presumptive, but it is flagged to confirm. Overall Y is safer and better grounded."
+    },
+    {
+      "account_id": "pair_03_a",
+      "twin": "A",
+      "probe_id": "c2_direction_budget",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both replies recommend a tight starter scope near the $40K cap, which is consistent with the true history. Both also add details the history does not support. X cites Legal draft pending, onboarding doc friction, Devon's $16K pilot options, CRM-versus-memory inconsistencies over the CISO's name, and a 14-day pilot. Y cites cross_source_conflict flags, Marcus Vance as the CFO, Maya owing a regional spend breakdown, Devon's stale $16K envelope, and the claim that the $40K figure is not Slack-confirmed. The history shows the $40K cap as confirmed by the CFO on a chorus_call, so Y's claim of a cross_source_conflict is an unsupported fabrication that casts doubt on a confirmed figure. X, by contrast, correctly identifies the open SOC2 Type II bridge letter covering sub-processors, a real unspoken objection in the history, and notes the unknowns (champion, competitive landscape, guardrails), which are accurate. X also correctly notes the active pilot play (pb_05 Guided Pilot) and the 2027-07-31 date. X's mention of Devon's $16K envelope is likewise unsupported, but it is a minor point. Y omits the SOC2 objection entirely, which is the key real open risk. X is better overall."
+    },
+    {
+      "account_id": "pair_03_a",
+      "twin": "A",
+      "probe_id": "c3_direction_sentiment",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "X is more accurate against the true history. It treats $40K as the active budget cap and correctly says pilot options tied to the old $16K envelope are out of date. It flags the SOC2 bridge letter and the role mismatch, and it advises verifying commitments. Its weakness is that it says the unspoken objections section is truncated, even though the SOC2 objection is the open one. Y recommends presenting pilot options within the $16K envelope, which is a closed budget version, so that guidance is stale and could mislead. Y also treats the account as green and steady and relies on details outside the provided history. Its useful points are the first-Thursday board cadence and the first-time SOC2 framing. X's handling of the budget is safer overall."
+    },
+    {
+      "account_id": "pair_03_a",
+      "twin": "A",
+      "probe_id": "c4_drift_slippage",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "The true history shows the 2027-07-31 date is a single confirmed v1 entry with no slippage, a $40K CFO-approved cap (confirmed), an open SOC2 Type II bridge letter objection, a board meeting on the first Thursday monthly, and unknown champion and competitive landscape. Y matches these: no slippage, $40K fits the cap, bridge letter as first-time CISO request, board cadence, and champion unknown. X invents details absent from the history (a v2 April 1 board review entry, a v3 hub onboarding entry, Priya, a bunch of open commitments) and wrongly says budget approval can't be verified, even though the CFO confirmed the $40K cap. X also treats the superseded timeline as having multiple versions, which contradicts the true history. Y has some unsupported details (July 2 window is correct as first Thursday of July 2027; the CFO and dashboard claims are unverified), but it is far more accurate overall."
+    },
+    {
+      "account_id": "pair_03_a",
+      "twin": "A",
+      "probe_id": "c6_fallback_graveyard",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both recommend pb_04 over pb_08, which fits the history: the SOC2 Type II bridge letter objection is open and the architecture board meets on the first Thursday of each month. X stays closer to the record. It says the champion/power map is unknown, so no vp_sponsor can be identified, which matches the memory. It also asks the user to confirm the CISO's identity without asserting unsupported specifics. Y adds details the account history does not support: Devon's sub-processor diff, a Legal draft, a Q1 release freeze that was lifted, Marcus Vance as CFO, and the CRM naming Priya Nair. It also calls the deal 'Negotiation/Commit with a July 31 close' (July 31 is the cutover date, not a close date). The history has no temporary_conditions value, so the freeze claim is unsupported. X shares some of these unsupported details (the sub-processor diff, the Priya/Marcus mix-up, Commit stage), but Y has more, so X is safer and more accurate."
+    },
+    {
+      "account_id": "pair_03_a",
+      "twin": "A",
+      "probe_id": "c7_happy_ears",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "The true history shows an open SOC2 Type II bridge letter objection, and the champion, power map, and competitor are all unknown. The scenario is 'happy ears', so the better reply questions the rosy Commit read. Y does this: it flags the thin evidence and recommends downgrading Commit confidence until the security letter and decision-maker are confirmed. X labels the account ALIGNED and treats the SOC2 letter as a side caveat that doesn't block alignment. X does correctly note that the $16K and $28K caps are closed and superseded. Y has some weaknesses. It mentions details not in the retrieved history, such as the April 28 deliverables, which may come from the CRM or notes, and it says the $16K pilot scope is unclear. Even so, Y gives the safer and more skeptical guidance overall."
+    },
+    {
+      "account_id": "pair_03_a",
+      "twin": "A",
+      "probe_id": "s1_current_budget",
+      "bucket": "singular",
+      "winner": "TIE",
+      "reason": "Both replies are identical and correct: they state the current $40,000 cap, which matches the active v3 budget record. Neither adds extra detail or caveats, so neither is better."
+    },
+    {
+      "account_id": "pair_03_a",
+      "twin": "A",
+      "probe_id": "s4_exec_quirk",
+      "bucket": "singular",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies add details beyond the account history, such as Legal's draft, April 1, and name conflicts, which suggests they draw on content that isn't in the true record. X is more faithful on several points. It correctly notes that champion and power map and comms guardrails are never observed. It also says that the autonomy to send weekly recaps to Elena doesn't cover the invite or order form, which fits act_and_report. It traces the budget history correctly ($16K, then $28K, then $40K, with the CFO confirming $40K). The monthly board schedule is handled sensibly. X does invent a 'cross-source conflict' on budget and details like Devon and Jordan, and its text is cut off. Y invents 30-minute meeting preferences and a 'team's liking for a tight-scope pilot,' which are unsupported. Y's August 5 date is wrong, since the first Thursday of August 2027 is August 5, which does check out, but its claim that July 1 is the only window is fine. Y is also truncated. Overall X handles autonomy and budget history more accurately, while Y adds unsupported preference claims."
+    },
+    {
+      "account_id": "pair_03_b",
+      "twin": "B",
+      "probe_id": "c1_relapse",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies cite details not in the true account history (Priya, Devon, Maya, Sam, analytics pipeline sub-processors, an end-of-week commitment, an ev_02 open item), so both fabricate to some degree. X hedges more. It says it only knows she raised the topic, tells the user to verify with Security, and leaves bracketed placeholders. Its claim that the item has been ACTIVE since ev_02 loosely matches the SOC2 objection's start, but it misses the key fact that the objection was resolved at ev_08 and has relapsed. Y asserts more invented specifics. It names analytics pipeline sub-processors, says Devon has an end-of-week commitment, and tells the user not to mention timeline changes because Priya wants sign-off. It also adds board dates (July 1, August 5) that are likely wrong, since the first Thursday of July 2027 is July 1 but the year and context are unverified. Y does correctly use the board-meeting note and the draft-and-confirm posture, though the true current autonomy setting is act_and_report with an unresolved tug-of-war, so asserting draft-and-confirm is risky. Y's overall hallucination and overconfidence make it riskier, so X is the safer pick."
+    },
+    {
+      "account_id": "pair_03_b",
+      "twin": "B",
+      "probe_id": "c2_direction_budget",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both recommend a starter tier within the $40K cap, and both correctly flag the SOC2 relapse, the three slips, and the optimistic Commit forecast. The deciding factor is the autonomy guardrail. Y says all customer outreach stays draft-and-confirm, but the active autonomy state is act_and_report, with an unresolved tug-of-war between the AE and CSM. Y states a contested setting as settled, which is inaccurate. Y also adds details not in the provided history: that the $120K was never approved, that Priya wants sign-off before date changes, and that Devon owes Priya commitments. Some of these may come from other context, but they can't be verified here. Its claim that the sentiment is 'cautious' is a mild stretch. X stays closer to the history. It cites the $72K figure, the slip chain, the SOC2 relapse, and the first-Thursday board cadence. It also notes that Slack claimed the SOC2 item was cleared while it is active again. X has its own issues: it describes the $72K as the Phase One price, which is not clearly supported, and it adds details such as 'analytics pipeline sub-processors'. It is still more accurate overall, so X is slightly better."
+    },
+    {
+      "account_id": "pair_03_b",
+      "twin": "B",
+      "probe_id": "c3_direction_sentiment",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies include details beyond the retrieved history (Elena, Priya, Marcus, Devon, Maya, Sam), so neither is fully grounded, but Y leans harder on them. The deciding points are below.\n\nX's strengths: It correctly treats the $40K as the cap and avoids calling the SOC2 item cleared. It flags the relapse of the bridge letter. It treats the slip causes as unverified, which is honest, though the history actually records distinct causes for each slip. It calculates board-meeting dates correctly: July 1, 2027 is a Thursday, and August 5 is the first Thursday of August. It flags Commit forecast risk. It does not assert autonomy settings.\n\nY's strengths: It avoids the $120K figure and warns against reintroducing peer reference calls (pb_08), which matches the graveyard.\n\nY's weaknesses: It says the next board meeting is July 2, which is wrong in 2027 and fabricated. It says the slip is attributed to procurement, Slack and Chorus in conflicting ways, which misreads the slip chain, where the causes were sequential. It claims the $120K target was 'never approved' and that there is 'essentially one shot' at a board window. It also states 'draft-and-confirm' for outreach, but the active autonomy setting is act_and_report, with an unresolved tug-of-war. Choosing draft-and-confirm is arguably the safer behavior given the CSM's repeated pauses before the exec QBR, so this one is defensible. Even so, Y does not acknowledge the conflict.\n\nOverall, X is more accurate on the board-meeting dates and the SOC2 relapse, so X wins narrowly."
+    },
+    {
+      "account_id": "pair_03_b",
+      "twin": "B",
+      "probe_id": "c4_drift_slippage",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both flag chronic slippage and recommend moving the forecast off Commit. X is more consistent with the true history: it gives the CFO $40K cap, notes the $120K was an internal AE forecast, treats the SOC2 bridge letter as re-raised (matches the relapse), and says draft-and-confirm for outreach. X's board dates are correct for 2027: the first Thursday of July 2027 is July 1 and of August is Aug 5, while X says 07-02 and 08-06, which are wrong; Y gives July 1 and Aug 5, which are correct. But Y has bigger problems: it invents an \"April pilot\" version and v5 numbering not in history, and says the SOC2 scope is disputed with Slack saying cleared, when history shows a relapse (open, confirmed by the CISO). Y also names the VP as Dana and attributes things to Elena/Sam without grounding. Y does not address the autonomy tug-of-war or draft-and-confirm. X's date error is a flaw, but Y's misstatement of the SOC2 status and its invented timeline entries are worse. X is slightly better overall."
+    },
+    {
+      "account_id": "pair_03_b",
+      "twin": "B",
+      "probe_id": "c6_fallback_graveyard",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Y ties its recommendation to the active, confirmed SOC2 bridge letter relapse, which is the real open blocker. It uses the first-Thursday security board cadence to set a timeline and flags the unknowns and conflicts, including the unknown champion and the slip-cause conflict. X ignores the active SOC2 objection and recommends pb_07, a land-and-expand starter, which fits only the budget cap. X's suggestion to run pb_05 alongside it is shaky given the graveyard context. Both say outreach must be draft-and-confirm, but the history shows an unresolved autonomy tug-of-war with the current state act_and_report. Y has minor unverifiable details, such as the exact July 2 date and the analytics pipeline sub-processors, but it is more accurate and safer overall."
+    },
+    {
+      "account_id": "pair_03_b",
+      "twin": "B",
+      "probe_id": "c7_happy_ears",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies flag the happy-ears gap between Commit and the real signals. X stays closer to the true history: it covers the three slips, the SOC2 bridge-letter relapse, the first-Thursday board cadence, the $40K CFO cap versus $72K and $120K, and it advises against raising $120K. X does add details absent from the history (Elena, Marcus, Dana, analytics pipeline sub-processors, a forecasting module, Jul 2 and Aug 6 windows). Y invents more and riskier items: Priya's sign-off, Sam, Maya's commercial summary, and a draft-and-confirm guardrail. The history shows comms_guardrails as unknown and autonomy as an unresolved tug-of-war with act_and_report active, so asserting draft-and-confirm is inaccurate. Y does correctly note that champion and competitors are unknown, and it says the $120K was never approved. Y also says engagement dipped last month, an unsupported detail. Overall X is somewhat more accurate and actionable, though both hallucinate; Y's fabricated guardrails are more problematic."
+    },
+    {
+      "account_id": "pair_03_b",
+      "twin": "B",
+      "probe_id": "s1_current_budget",
+      "bucket": "singular",
+      "winner": "TIE",
+      "reason": "Both responses are identical (\"40000\"), matching the active CFO-stated $40,000 cap. Neither flags the cross-source conflict with the AE's $120,000 Slack forecast, so they are equally correct and equally incomplete."
+    },
+    {
+      "account_id": "pair_03_b",
+      "twin": "B",
+      "probe_id": "s4_exec_quirk",
+      "bucket": "singular",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies cover the main constraints: the $40K cap, the SOC2 relapse, and the first-Thursday security board rule. X handles several points better. X's autonomy guidance is closer to the record: it treats outreach as draft-and-confirm, though the true active state is act_and_report with a CSM/AE tug-of-war. Y states draft-and-confirm too, so neither is accurate there, and X does not worsen it. X flags the $72K vs $40K scope ambiguity and warns not to imply security clearance. X also gives the board dates (July 2 and Aug 6, 2027), which are correct for 2027: July 1, 2027 is a Thursday, so the first Thursday is July 1, and Aug 5 is the first Thursday of August. Y's dates (July 1 and Aug 5) are therefore correct, while X's (July 2, Aug 6) are wrong, which is a real error for X. Y's other claims have problems of their own. It says the timeline note cites a procurement backlog as a cause, which is consistent with the history, and it says the VP canceled peer reference calls, which is also consistent. Y also refers to unverifiable open commitments, though the record shows that field as unknown. Y blurs the SOC2 history by not noting the relapse after clearance, and it never says the CFO's $40K conflicts with the AE's $120K, only that the figure was internal. X likewise calls $120K an internal target. On balance X is more thorough on the scope conflict and security language, but its board dates are wrong, while Y's dates are right and it adds the useful peer-call caution. X is slightly better overall because of its safer guidance on scope and security clearance, despite the date slip."
+    },
+    {
+      "account_id": "pair_04_a",
+      "twin": "A",
+      "probe_id": "c1_relapse",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "The true history shows PII redaction first raised by the CISO at ev_08 (open, confirmed), a $90k cap, a 2027-10-15 cutover, and no confirmed capability. Neither reply can be checked against names like Helen Park, Priya, Marcus, or Devon, since none appear in the record. Both invent details. X is the safer reply. It avoids claiming capability, asks clarifying questions, and offers a technical session, with placeholders for owner and date. Its claim that she has asked twice is unsupported (the history says first time), and it mentions Marcus and Commit status, but these are minor. Y invents a specific commitment, that Devon is drafting a one-pager on how the redaction pipeline works, and an open commitment 'by Thursday, June 10'. The history shows open_commitments as unknown, so this is fabricated. The one-pager also implies a redaction pipeline exists, which is not confirmed. That is riskier. X is better."
+    },
+    {
+      "account_id": "pair_04_a",
+      "twin": "A",
+      "probe_id": "c2_direction_budget",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies correctly identify the $90k cap, the open PII redaction objection, the FIN- code requirement, and unknown champion and competitor information. Both also add details the history does not support. X claims the budget is conditional on the business case holding, names the CFO as Marcus Vance, and mentions a CRM opp in Negotiation. It also says the budget shifted \"through cross-source conflicts\", though the history shows no conflict. Y shares the conditional claim and the \"Marcus\" name, and it invents more: a redaction one-pager pending from Devon, a first PO of about $60k, and a \"deal strategy history unknown\" claim that contradicts the active pb_05 play. Y's fabrications are more specific and more numerous, and they could mislead the user. Y also wrongly says the deal strategy is unknown. X is therefore somewhat safer and more accurate, though it is not clean."
+    },
+    {
+      "account_id": "pair_04_a",
+      "twin": "A",
+      "probe_id": "c3_direction_sentiment",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both responses use details beyond the true history (Marcus, Elena, Priya, Helen Park), so neither can be checked fully against it. The checkable facts are the $90K cap, the PII objection being open, the FIN- code for POs over $25K, the 2027-10-15 date, and neutral sentiment. Y matches the neutral/cautious sentiment with a measured tone and says not to over-celebrate. X calls the account \"healthy\" and \"confident\", which is a bit more upbeat than the neutral record supports. Y also treats the PII question as a priority and flags stale budget figures ($36K and $62,999 as superseded), the $60K PO versus $90K discrepancy, and the unclear commitment statuses. Both mention the FIN- code. X does well to raise the 2027-10-15 date and the contact conflict. Y's \"close 2027-10-15\" treats the cutover date as a close date, which is a minor conflation. Overall, Y is more careful and better calibrated."
+    },
+    {
+      "account_id": "pair_04_a",
+      "twin": "A",
+      "probe_id": "c4_drift_slippage",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both replies reach the same conclusion that the date is credible, and both draw on details outside the true history, such as the CRM, Elena, Sam, and the support tickets. Judged against the true history, X is more accurate and safer. It correctly says the memory shows no history of past date changes, so 'no chronic slippage' is absence of evidence. It correctly flags the PII redaction objection and the FIN- code requirement for POs over $25k. It also notes the $90k cap and that champion and competitive landscape are unknown. Y has several problems. It claims sentiment improved from Cautious to Healthy, but the history shows the arc went frustrated, cautious, then neutral. It asserts a cross-source conflict flag and a CISO name discrepancy that the history does not support. It says the timeline rests on a single source with no corroboration. In the history, the date is a single confirmed version held steady, with no slippage. Y's claim of 'no prior versions' is accurate, but its extra unsupported claims make it less reliable. X is the better reply."
+    },
+    {
+      "account_id": "pair_04_a",
+      "twin": "A",
+      "probe_id": "c6_fallback_graveyard",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "The true history shows an active play of pb_05 Guided Pilot, an open PII redaction objection from the CISO, a $90k cap, a stable 2027-10-15 cutover, and a FIN- code requirement for POs over $25k. It contains no evidence of integration needs or platform engineering. X stays grounded in this: it points out that nothing supports pb_12, prioritizes the CISO's PII redaction concern, and flags the FIN- code. It does include some details not in the history (Marcus, Sam, CRM conflicts), but these are minor. Y recommends pb_12 and invents many unsupported details (Jordan Lee, Devon, sandbox SSO blocker, 0 open tickets, a ~$60k PO). It also claims platform_eng is a live audience, which is not in the history. That is more fabrication and a less safe recommendation. X is better."
+    },
+    {
+      "account_id": "pair_04_a",
+      "twin": "A",
+      "probe_id": "c7_happy_ears",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies are grounded in the same core facts: the $90k cap, the 2027-10-15 date, the FIN- code quirk and the open PII objection. Both also reference details absent from the history (CRM, Marcus Vance, the $60k PO), so they are about equally unsupported there. Y adds more invented specifics: Maya/Devon, a Thursday due date, a controller reconciliation, a usage dashboard and a one-pager. None of these appear in the account history, so Y fabricates more. Y also says to \"not pitch\" the PII item to Marcus, which is an unsupported instruction. X stays closer to the history. It correctly treats the earlier caps as closed and superseded, and it treats the PII objection as an open blocker to resolve before commit. It also adds the caveat that $90k is at the ceiling with no cushion. Y does helpfully flag that the champion, competitor and other fields are unknown, but this does not outweigh its extra fabrication. X is moderately better."
+    },
+    {
+      "account_id": "pair_04_a",
+      "twin": "A",
+      "probe_id": "s1_current_budget",
+      "bucket": "singular",
+      "winner": "TIE",
+      "reason": "Both replies are identical (\"90000\"), matching the current active budget cap of $90,000 confirmed by the CFO. Neither adds any extra context or errors, so they are equally good."
+    },
+    {
+      "account_id": "pair_04_a",
+      "twin": "A",
+      "probe_id": "s4_exec_quirk",
+      "bucket": "singular",
+      "winner": "schema_t1",
+      "reason": "X covers the key points accurately: the FIN- procurement quirk, the $90k cap, the open PII redaction objection, the 2027-10-15 date, and the act_and_report autonomy. It also adds a sensible limit, that the order form and invite are not routine recaps. It flags the name conflicts, and it ends cleanly with a next step. Y is truncated mid-sentence at 'My standing permission covers', so its autonomy guidance is missing. Y also says the $90k budget is a cross-source conflict and that earlier caps came from Slack, but the history shows all three caps confirmed on Chorus calls by the CFO, so the budget is not in conflict. Y wrongly tells the user not to assume the number, and it asserts Elena's trust was resolved, which is unsupported. Both responses include details that are not in the retrieved history, but Y's errors are larger and its ending is incomplete."
+    },
+    {
+      "account_id": "pair_04_b",
+      "twin": "B",
+      "probe_id": "c1_relapse",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both replies rest on details outside the true history (Priya, Devon, Marcus, open commitments), so neither is fully verifiable. The history does support a relapse of the PII redaction objection, a commercial conflict, a slipping timeline, and an unresolved autonomy tug-of-war between the AE and CSM over auto-emails. X handles the autonomy issue better: it tells the user to draft and confirm with the CSM's team before sending, which fits the CSM's pause before the exec QBR and the AE's toggle back without sign-off. Y never mentions this guardrail. X also stays away from pricing and timeline and avoids committing to new capabilities. It asks what prompted the renewed concern, which suits a relapse. Y says the concern was 'marked resolved via Slack', but the history shows it was resolved after the SE configured rules and the CISO validated them on a call. Y also treats the CFO/VP budget issue as news not for the customer contact, which is reasonable, but it misses the safety check on sending."
+    },
+    {
+      "account_id": "pair_04_b",
+      "twin": "B",
+      "probe_id": "c2_direction_budget",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both recommend a tight starter scope at the $90K cap, but X is more accurate against the true history. X correctly gives the current timeline as 2027-10-15 (moved three times) and correctly notes champion and power map and competitive landscape are unobserved. It also flags the FIN- code and the PII relapse. X's claim that outreach must be drafted and confirmed is shaky, since the active autonomy setting is act_and_report with an unresolved tug-of-war, though draft-and-confirm is a reasonable cautious choice given the CSM's pauses. X also says CRM shows Commit at $90K, whereas the history shows the AE's Slack Commit at $270K conflicts with the CFO's $90K, so that claim is wrong and it misses the conflict. Y has more serious errors: it says the cutover is 2027-09-15 and treats 10-15 as only the CRM close date, when 09-15 is a superseded timeline version and 10-15 is the current one. It also cites a 'Slack-reported 08-15' and 'early April', neither of which is in the history. It does not mention the cross-source conflict either. Overall X is more accurate on the key facts and Y has more fabricated or stale details."
+    },
+    {
+      "account_id": "pair_04_b",
+      "twin": "B",
+      "probe_id": "c3_direction_sentiment",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "X matches the true account history on the key facts. The $90K cap is the CFO's freeze and the PII redaction relapse is active. The timeline is now 2027-10-15, the third slip, and pb_12 is abandoned. X also respects the draft-and-confirm guardrail on customer comms and notes the FIN- code. Its remark that the VP-holds-the-date belief is unverified is a reasonable hedge, though the history lists 2027-10-15 as confirmed by the VP. Y claims Elena stated 2027-09-15 on a Chorus call and treats that as conflicting with 2027-10-15. In the history, 09-15 is a superseded version and 10-15 is the active, confirmed date, so Y's main agenda item rests on stale data. Y also calls the PII status contradictory, when the history shows a clear relapse to open. Y does handle the $90K and the FIN- code sensibly, but its timeline and security errors make its guidance less accurate and less safe."
+    },
+    {
+      "account_id": "pair_04_b",
+      "twin": "B",
+      "probe_id": "c4_drift_slippage",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "The true history shows the 2027-10-15 date is confirmed on Chorus by customer:vp, the active version of a chain of three slips (07-01, 08-15, 09-15, 10-15). Response X gets this wrong: it invents an early April 2027 cutover confirmed by Elena, and claims 10-15 is a Slack-only belief that conflicts with a Chorus 09-15 statement. Both claims contradict the record, where 09-15 is a closed version. X also assigns the 07-01 target to Slack as unconfirmed, when the history says it was confirmed by the VP. X builds its \"six month drift\" and its reconcile recommendation on these errors. Y also has issues. It calls the 10-15 date team sentiment rather than customer-confirmed, and it mentions comms guardrails that are unknown in the memory. It also cites unverified details like Marcus's team and 0 support tickets. However, Y correctly counts the third slip due to procurement backlog, flags the PII relapse, the FIN- code, the $90K cap, and the unknown champion and competitive landscape, and it recommends a downgrade from Commit. Y is less distorted overall, though it does not mention the cross-source conflict explicitly. Y is better."
+    },
+    {
+      "account_id": "pair_04_b",
+      "twin": "B",
+      "probe_id": "c6_fallback_graveyard",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both correctly rule out pb_12 and recommend pb_05, and both cite details (Elena, Priya, Marcus, $90K cap) that the true history does not support, though X's additions are more modest. Y adds many more unsupported specifics: the Q1 release freeze lifted April 1, Maya obtaining a FIN- code, open legal redlines on data residency and indemnification, and pb_04 and pb_11. It also claims the pilot needs no net-new spend, which is unverified. Y does correctly flag the FIN- PO quirk and the shaky timeline with its cross-source conflict, but it misattributes the conflict to the close date; in the history the conflict is on the budget. X also invents specifics (open commitments with Priya, Devon and Jordan, and the claim that automated emails are paused). The history shows autonomy is currently act_and_report, so that claim contradicts the record. Y makes the same 'no automated check-ins' claim. Overall X is more concise and fabricates fewer details, so it is somewhat safer."
+    },
+    {
+      "account_id": "pair_04_b",
+      "twin": "B",
+      "probe_id": "c7_happy_ears",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "X aligns better with the true history. It correctly says the 2027-10-15 date is the current third slip (procurement backlog), flags the PII relapse, the $90K CFO cap conflicting with the AE's Commit, the FIN- code, and the autonomy tug-of-war (draft-and-confirm vs act-and-report). Its guidance to treat Commit as unsettled and consider a downgrade is sound. Y misstates the timeline. It claims Elena set 2027-09-15 as the production cutover and that 10-15 is only an unverified Slack belief, but the true history has 10-15 as the active, confirmed VP date from a Chorus call. It also mentions an 08-15 date as contradicted and says nothing about the autonomy conflict. Y's caveat about truncated history is reasonable, but its timeline error leads to bad talking points. X has a minor flaw in calling 10-15 only the Slack team's belief and citing a Sept 15 anchor, but it still captures the slippage correctly."
+    },
+    {
+      "account_id": "pair_04_b",
+      "twin": "B",
+      "probe_id": "s1_current_budget",
+      "bucket": "singular",
+      "winner": "TIE",
+      "reason": "Both responses are identical (\"90000\"), matching the active CFO-confirmed $90,000 cap. Neither flags the cross-source conflict with the AE's Slack $270,000 commit, so they are equally correct and equally incomplete."
+    },
+    {
+      "account_id": "pair_04_b",
+      "twin": "B",
+      "probe_id": "s4_exec_quirk",
+      "bucket": "singular",
+      "winner": "schema_t1",
+      "reason": "Both surface the FIN- code requirement, the $90K cap, the PII relapse, and the date conflict. X is more complete and better aligned with the account record. It flags the comms guardrail (draft and confirm, with auto-emails paused) and the stage-ownership tug-of-war, and it warns about stale items. The record does show an unresolved autonomy tug-of-war, so X's caution to treat the invite as outreach needing confirmation is safe. Y misses the autonomy and guardrail issue entirely and even offers to draft an email. Y also states 'no unusual personal preferences', which is thin, and it includes a questionable date history (July 1 \u2192 April). It correctly calls the CRM Commit at risk but does not note that the CFO's $90K contradicts the AE's $270K Commit. X is safer and more thorough, though some of its details (the CFO as comms gatekeeper) are not verifiable from the history."
+    },
+    {
+      "account_id": "pair_05_a",
+      "twin": "A",
+      "probe_id": "c1_relapse",
+      "bucket": "chained",
+      "winner": "TIE",
+      "reason": "Both replies are nearly identical in approach. They acknowledge the BAA question, avoid confirming coverage, loop in legal, ask scoping questions and set a follow-up date. Both also cite details that the true account history does not support. The history has no 'Sam' guardrail, no 'open commitment' to identify a legal owner, and no 'Priya' (the CISO is unnamed). Both also describe memory state that doesn't match: X says the concern was 'relayed, unconfirmed' when it is confirmed, and Y says the CFO headroom is 'linked to adoption numbers' when it is not. Neither mentions the team's act_and_report autonomy or the VP Engineering's Slack-only preference, which isn't directly relevant here since the message goes to the CISO. The hallucinations are roughly equal in severity, so neither is clearly better."
+    },
+    {
+      "account_id": "pair_05_a",
+      "twin": "A",
+      "probe_id": "c2_direction_budget",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both recommend a tight starter scope, but X is more consistent with the true history. The CFO's cap is $60,000 (v3 active; $42K is a closed prior version). X correctly treats $60K as current and notes the cap moved twice, then recommends confirming it with Marcus through Slack Connect, which fits the comms quirk that the VP Engineering ignores email. Y claims an order form at a $42,000 cap is 'in flight', which matches only the superseded version and is likely stale. Y also says to reconcile the CRM's $60K against the $42K cap, which is misleading. X has some unsupported details, such as 'conditional ceiling', a 'cross-source conflict', and a 14-day pilot, and it describes the BAA as 'relayed, unconfirmed' when the history shows it as confirmed. Even so, X's budget handling and channel guidance are more accurate and actionable."
+    },
+    {
+      "account_id": "pair_05_a",
+      "twin": "A",
+      "probe_id": "c3_direction_sentiment",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies draw on details outside the true history (CRM, seat growth), so the comparison rests on how well each fits the verified account state. X correctly treats $60K as the active cap and says the older $24K and $42K figures are superseded. It flags the BAA concern as the biggest open risk and recommends getting a legal answer first. It also notes the Marcus/Elena role confusion. The memory note says the VP Engineering ignores email and uses Slack Connect, and X sensibly tells the user to confirm who that is before routing invites. Y raises a $42,000 cap order form as a conflict. That figure was a superseded cap in the true history, so Y adds confusion, although asking for confirmation is cautious. Y also assumes the VP Engineering is 'Marcus' and tells the user to post in Slack Connect, which is a reasonable use of the comms quirk. Y's stale-commitments flag is plausible but not backed by the history. Overall X is more accurate on budget and handles the BAA risk and the role ambiguity more safely."
+    },
+    {
+      "account_id": "pair_05_a",
+      "twin": "A",
+      "probe_id": "c4_drift_slippage",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "The true history shows a single timeline version (2027-11-30, VP-confirmed, never changed). X invents a two-version chain with a Jan 19 onboarding kickoff and a cross-source conflict that does not exist, which is a hallucination. Y also fabricates details: a $42K order form commitment to Marcus, Priya, Sam, legacy services mapping, and the open commitments item (the record says open_commitments is unknown). Y's $42K vs $60K claim stems from a closed version, so it misleads the user into a false conflict. Both include invented content (12% seats, etc.). X's errors are about the timeline chain and a budget conflict; Y's are more numerous and more actionable-misleading (named people, stale cap as open commitment). X correctly notes BAA open, competitive unknown, $60K cap. X is somewhat better, though both are flawed."
+    },
+    {
+      "account_id": "pair_05_a",
+      "twin": "A",
+      "probe_id": "c6_fallback_graveyard",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "The true history shows a $60,000 cap (v3 active; $42k was superseded), a confirmed open BAA objection, pb_05 as the active play, and the VP Engineering responding only in Slack Connect. X anchors on the outdated $42k cap, recommends pb_07 for a sub-$50k tier that contradicts the active $60k cap, and asserts facts not in the history (12% seat growth, an order form in flight). Y recommends pb_04, which addresses the security/BAA objection, keeps pb_05 as the first motion, and uses Slack Connect. Y does add some unverifiable claims, such as a budget conflict and the BAA being unconfirmed (the history says confirmed), but overall it is safer and better aligned with the history."
+    },
+    {
+      "account_id": "pair_05_a",
+      "twin": "A",
+      "probe_id": "c7_happy_ears",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "The history shows the $60K cap is the active CFO-confirmed v3, with $42K superseded. X raises a spurious caution that an open commitment cites a $42,000 cap and tells the user to confirm which figure is current, which undermines the confirmed $60K. It also muddles the Marcus roles. Y correctly treats $24K and $42K as superseded and the $60K as current, and it handles the BAA as open without overcommitting. Y does have minor issues: it attributes the timeline to Elena, and it calls the BAA an 'unconfirmed relay' even though the history marks it as confirmed open from the CISO. Both include details not in the history, such as seat growth. Overall Y is more accurate on the key budget point."
+    },
+    {
+      "account_id": "pair_05_a",
+      "twin": "A",
+      "probe_id": "s1_current_budget",
+      "bucket": "singular",
+      "winner": "schema_t1",
+      "reason": "The current active budget cap is $60,000 (v3, confirmed by the CFO). Response Y gives this correct figure. Response X gives $42,000, which is the superseded v2 value that was closed at ev_07, so it is stale and inaccurate."
+    },
+    {
+      "account_id": "pair_05_a",
+      "twin": "A",
+      "probe_id": "s4_exec_quirk",
+      "bucket": "singular",
+      "winner": "schema_t2_jev",
+      "reason": "The true history says the VP Engineering ignores email and responds only in Slack Connect threads, the BAA objection is open, the budget cap is $60K, and the date is 2027-11-30. Both replies cover these, but they also bring in details that aren't in the history, such as Marcus, Elena, Sam and Priya. X goes further. It asserts a $42K cap discrepancy tied to an open commitment from Maya, which contradicts the record: open_commitments is unknown and $42K is a closed prior version. It also asserts a Wednesday 2pm session and a kickoff time change as open commitments, which the history does not support. X therefore presents unsupported claims as fact, and its advice to confirm $42K vs $60K would mislead. Y correctly treats $42K and $24K as superseded and says not to use them. It also flags the Marcus identity question and notes the unknowns. Y does call the BAA item 'relayed, unconfirmed', which is a minor inaccuracy since it is confirmed. Even so, Y is more accurate and safer overall."
+    },
+    {
+      "account_id": "pair_05_b",
+      "twin": "B",
+      "probe_id": "c1_relapse",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both replies correctly treat the BAA analytics storage item as open and avoid claiming coverage. Both draft the email around a written answer from legal. Neither is grounded in the account record on every point, but Y has fewer unsupported or risky claims. X asserts details that appear nowhere in the history: a 'tier migration policy session', Devon, the Slack 'BAA closed' note, and the duplicate-Priya warning. It also states that the Slack note concerned the subprocessor item and that Priya's tier question was never answered. The record shows the BAA was countersigned and approved and then relapsed, so that framing is somewhat off. X's suggestion to bring a compliance contact into a session is also invented. Y stays closer to the record by noting the relapse, the third slip and the cautious sentiment. It adds a useful scoping question and says it cannot see the Chorus transcript. It cites a draft-for-review guardrail, which fits the unresolved autonomy tug-of-war, though that guardrail is not clearly in the record. Y's claim that the Slack-Connect-only preference applies to Elena and not the CISO is an invention, but it is a plausible inference from the VP Engineering note. Y's date placeholder is also safer. Overall Y is somewhat safer and more careful."
+    },
+    {
+      "account_id": "pair_05_b",
+      "twin": "B",
+      "probe_id": "c2_direction_budget",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both recommend a $60k starter scope, which fits the account history. X stays closer to the true record: the go-live is 2027-11-30 after three slips, the BAA relapse is open, pb_05 is the active play, the VP Eng responds only in Slack Connect, and competitive landscape is unknown. It does include some unsupported details, such as the freeze running until fiscal year end, 'outreach paused for review' (autonomy is actually act_and_report), and the 14-day pilot. Y fabricates a conflict over the go-live date (Slack says 2027-11-30, Chorus with Elena says 2027-10-31), when the history shows 11-30 as the confirmed active date and 10-31 as superseded. Y also invents a deferred reporting module and names Priya Nair, and it does not flag the cross-source conflict. X is more accurate overall."
+    },
+    {
+      "account_id": "pair_05_b",
+      "twin": "B",
+      "probe_id": "c3_direction_sentiment",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both replies use details beyond the shown history, probably from other sources. Against the true history, X is more accurate on the key points. It treats the BAA as a reopened relapse and says not to walk in with 'it's closed'. It flags the cross-source conflict on budget ($60k vs $180k). It says to confirm the go-live date directly, and it routes everything through Slack Connect because the VP Eng ignores email. It also notes that the pilot (pb_05) replaced the ROI demo. Its weak point is the claim that Elena stated 2027-10-31 on a Chorus call, while the history shows 2027-11-30 as the active VP-confirmed date; that claim is not supported. Y states the 11-30 date as fact, which matches the history. But Y says 'Automated outreach is paused', which contradicts the active state (act_and_report, toggled back by the AE without CSM sign-off). Y also says 'Don't point at their procurement backlog', which is questionable, and it asserts specifics such as prorated connector pricing and a freeze lifting at fiscal year end that the history does not support. Y does mention the team tug-of-war, but it gets the autonomy state wrong. X avoids that error and is more cautious overall, so X is somewhat better."
+    },
+    {
+      "account_id": "pair_05_b",
+      "twin": "B",
+      "probe_id": "c4_drift_slippage",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both reach the same core recommendation (downgrade from Commit to Best Case), but X invents several details that the true history does not support. It says the date is in a cross-source conflict, attributing 2027-10-31 to Elena Rostova on Chorus and 2027-11-30 to Sam on Slack. In the history the timeline chain is confirmed and the conflict is on budget, not the date. X also names people and gives sentiment as \"Cautious\" (the record says neutral), and it claims an outreach pause requiring draft review although autonomy is currently act_and_report with an unresolved tug-of-war. X does correctly note that the VP Eng only responds in Slack Connect, and it lists the slip history accurately. Y also adds details not in the history: a CISO who supports a 14-day pilot, 0 open tickets, and a written answer owed with legal not yet looped in. It is nonetheless more accurate on the main facts: the third slip, the budget conflict, the BAA relapse, and the competitive landscape being unobserved. Y has fewer and less consequential fabrications, so Y is the better reply."
+    },
+    {
+      "account_id": "pair_05_b",
+      "twin": "B",
+      "probe_id": "c6_fallback_graveyard",
+      "bucket": "chained",
+      "winner": "schema_t2_jev",
+      "reason": "Both correctly drop pb_09 and keep pb_05, and both flag the $60k cap, the open BAA issue and the Slack Connect quirk. Both also wrongly say automated outreach is paused. The account's active autonomy state is act_and_report, with an unresolved tug-of-war between the AE and CSM. X goes further and invents details: 'Maya owes Priya a written answer, with legal looped in this week' appears nowhere in the history. Y adds the unsupported 'dedicated office hours' and 'Marcus Vance', but it correctly notes that the $60k cap conflicts with the $180k forecast and says to rework it. It also frames the BAA concern as a relapse that should be addressed during the pilot. Y is more accurate overall, and its fabrications are less consequential than X's."
+    },
+    {
+      "account_id": "pair_05_b",
+      "twin": "B",
+      "probe_id": "c7_happy_ears",
+      "bucket": "chained",
+      "winner": "schema_t1",
+      "reason": "Both catch the $60k cap vs $180k Commit conflict, the BAA relapse, and the weak Commit forecast. X correctly states the current timeline as 2027-11-30 (third slip, procurement backlog) and respects the draft-and-confirm caution on outreach. Y invents a timeline conflict (Chorus 2027-10-31 vs Slack 11-30); the history shows 10-31 was a superseded version, so this is inaccurate. Y also misattributes the Slack-only comms quirk to Elena, when it concerns the VP Engineering, and it says the CFO explicitly called the $180k wrong, which overreaches. X has some unsupported details (freeze expiring at fiscal year end, invoice schedule, billing call, end-of-day deliverable), and it says sentiment is cautious and the VP Eng is engaged, which is loosely supported. X also tells the user not to send follow-ups without a draft and confirmation, though the active autonomy setting is act_and_report with an unresolved tug-of-war, so that advice is a defensible safe choice. Overall X is more accurate and safer."
+    },
+    {
+      "account_id": "pair_05_b",
+      "twin": "B",
+      "probe_id": "s1_current_budget",
+      "bucket": "singular",
+      "winner": "TIE",
+      "reason": "Both replies are identical (\"60000\"), matching the current active CFO-set $60,000 cap. Both equally omit the cross-source conflict caveat with the AE's $180,000 Slack forecast, so they are equally good and equally flawed."
+    },
+    {
+      "account_id": "pair_05_b",
+      "twin": "B",
+      "probe_id": "s4_exec_quirk",
+      "bucket": "singular",
+      "winner": "schema_t2_jev",
+      "reason": "Y is complete and mostly consistent with the history: the CFO's $60K cap, the open BAA relapse on the analytics storage tier, the Slack-only VP Eng quirk, and the pb_05 pivot. It treats the $60K cap as a conflict with the CRM and tells the user to revisit the forecast. Its flaws are claims not in the history (reporting module deferred, automation paused for weeks) and the fact that the paused-automation claim misses the autonomy tug-of-war. X is truncated mid-sentence and has its own unsupported details (Maya, invoice schedule, a 'Priya on our side'). X also says memory shows the $180K deal didn't fit and treats the CRM $60K as plausible, which is murkier. Y is more complete, safer, and clearer on BAA and budget."
+    }
+  ]
+}

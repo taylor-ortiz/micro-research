@@ -15,3 +15,8 @@ __pycache__/
 # Study 03: dry-run outputs and local embedding cache
 03-memory-autopsy/data/dry/
 03-memory-autopsy/data/embeddings/
+
+# Study 04: dry-run outputs and per-account raw snapshots/trial logs
+04-schema-memory/data/dry/
+04-schema-memory/data/runs/*/snapshots/
+04-schema-memory/data/runs/*/results.jsonl

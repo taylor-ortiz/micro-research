@@ -1,0 +1,33 @@
+{
+  "avg_rows_per_account": 20.4,
+  "budget_conflict": {
+    "pred": [
+      "pair_00_b",
+      "pair_01_b",
+      "pair_02_b",
+      "pair_03_b",
+      "pair_04_b",
+      "pair_05_b"
+    ],
+    "prf": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "chronic_slippage": {
+    "pred": [
+      "pair_00_b",
+      "pair_01_b",
+      "pair_02_b",
+      "pair_03_b",
+      "pair_04_b",
+      "pair_05_b"
+    ],
+    "prf": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}
