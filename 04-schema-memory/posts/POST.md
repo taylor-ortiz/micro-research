@@ -1,4 +1,8 @@
-# The Cost of Overwriting Agent Memory: Testing SCD Type 2
+# Schema-Driven Type 2 Memory for Enterprise Agents
+
+*The cost of overwriting agent memory: most frameworks rip and replace old facts or pile up loose notes. I borrowed Slowly Changing Dimensions from data warehousing to track a dimension's memory over time.*
+
+![Schema-Driven Type 2 Memory](hero.jpg)
 
 ## Why I looked at this
 
