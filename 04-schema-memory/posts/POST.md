@@ -12,7 +12,9 @@ Today, most memory frameworks handle changing facts in one of two ways: they eit
 
 ## What I found
 
-I simulated two enterprise systems to pull memory from: Slack and Chorus. When comparing a decision model selecting Type 2 memory against dumping all raw conversation data into the prompt context, selective memory achieved 78% accuracy across 144 test questions, 3 points above raw context dumps, while using 88% fewer tokens. On simple current-fact lookups, selective Type 2 matched overwrite-only Type 1 (88% each), while on history-dependent decisions it beat Type 1 (49%) by 24 points at 73%.
+Across 144 test questions drawn from simulated Slack threads and Chorus calls, selective Type 2 memory (routed by a lightweight decision model, Jev) reached 78% accuracy. That matched and slightly beat dumping every raw transcript straight into the prompt (75%) while using 88% fewer tokens. On simple current-fact lookups, it tied overwrite-only Type 1 (88% each), while on history-dependent decisions it beat Type 1 by 24 points (73% vs. 49%).
+
+Beyond the scores, three practical lessons stood out. First, preserving change history does not just give an agent more facts; it changes how the agent reasons when two accounts look identical on the surface. Second, Type 2 memory only pays off when paired with selective routing and a strong offline writer, since raw history dumps crowd out current context and sloppy writes stick around forever. Third, standardizing memory on the way in (schema-on-write) turns messy conversations into structured tables you can query with plain SQL across accounts, avoiding a continual LLM traversal tax.
 
 ## What I expected
 
