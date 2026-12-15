@@ -24,7 +24,7 @@ I believed that a fixed, standardized schema would outpace an unstructured list 
 
 We are currently focused on building GTM agents that impact top and bottom line (like everyone else), so an account planning agent experience felt right. I started with 12 simulated companies, grouped into 6 twin pairs. Each pair shared identical CRM records and identical Type 1 values (standard overwrite-only memory). The only thing different between the twins was their historical trail. For example, one trail showed an increasing budget and the other showed a decreasing one, each captured through unstructured conversation as Type 2 attributes on that account. There were 10 conversations per company (120 total), made up of 6 Slack threads and 4 Chorus call transcripts, including one off-topic chatter thread per company to evaluate which approaches saved junk.
 
-I defined an 11-slot conversation-only schema (plus an overflow bucket for one-off quirks) that memory was extracted into. This was a bit tricky because I did not want to track fields that would normally live in a CRM database, while still choosing signals worth passively capturing from everyone:
+I defined an 11-slot conversation-only schema (plus an overflow bucket for one-off quirks) that memory was extracted into. This was a bit tricky because I did not want to track fields that would normally live in a CRM database, while still choosing signals worth passively capturing from everyone. I landed on the following:
 
 * Champion and power map
 * Competitive landscape
