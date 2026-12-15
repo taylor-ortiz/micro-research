@@ -1,76 +1,83 @@
-# Schema-Driven Agent Memory and Type 2 Snapshots
-
-*A fixed conversation-only schema with versioned history and a fast decision model beat dumping every transcript into context—using 88% fewer tokens, zero banter pollution, and \$0 cross-account rollups.*
+# The Cost of Overwriting Agent Memory: Testing SCD Type 2
 
 ## Why I looked at this
 
-In [my last study](https://github.com/taylor-ortiz/micro-research/tree/main/03-memory-autopsy), short notes that overwrite old facts beat append-only logs on shared group memory. That immediately raised a harder question for what we're building at work: an account-planning agent that sits in a team's Slack channel (`#acct-acme`) and also reads customer call transcripts from Chorus over months.
+Primarily, the idea of schema-driven Type 2 memory (borrowing Slowly Changing Dimensions from data warehousing, where new versioned rows are appended only when an attribute changes rather than full daily snapshots) began from a simple axiom: "Agents in the enterprise, much like traditional automation and insight, need a shared schema for memory. Capturing standardized context from multiple users as memory snapshots across a core dimension (users, accounts, deals) will significantly improve both response quality and the change history an agent holds over time."
 
-Most static facts about a customer already live in Salesforce—ARR, stage, seats, formal contacts. Extracting those from chat is wasted work. What never makes it cleanly into CRM is tribal knowledge: who actually blocks the deal, what pitch blew up two months ago, whether the real budget is expanding or frozen, and whether the AE's Slack forecast clashes with what the CFO actually said on a recorded call.
-
-If you store that tribal knowledge as a loose list of notes, it fills up with chatter and you can't query across accounts. If you store it in a fixed schema and simply overwrite each field when it changes (Type 1), you keep it tidy—but you erase *how you got there*. I wanted to test whether borrowing **Slowly Changing Dimension (SCD) Type 2** from data warehousing—keeping versioned snapshots per field, and only pulling the historical chain when a question actually needs it—lets an agent make measurably better decisions.
-
-## The setup: same current state, opposite trails
-
-Picture two versions of the same enterprise customer, Northstar Logistics, each going through 10 conversations over six months (6 messy internal Slack threads plus 4 Chorus customer calls). At the end of the quarter, **both versions have the exact same Salesforce record and the exact same current memory values**: a \$50,000 budget cap, a June 30 close date, neutral sentiment, an open CISO audit-log objection, an active Guided Pilot, and `act_and_report` bot autonomy.
-
-The only difference is the **sequence that came before**:
-
-- **Relapse (`A → B → A`):** On Version A, the CISO raised audit logs for the first time today. On Version B, she raised it in February, signed off in March, and it just resurfaced.
-- **Direction (`↑` vs. `↓`):** Version A's budget climbed `\$20k → \$35k → \$50k` and sentiment recovered `frustrated → cautious → neutral`. Version B slid `\$150k → \$90k → \$50k` (a CFO freeze clashing with the AE's Slack Commit) and cooled `delighted → warm → neutral`.
-- **Drift (`d1 → d2 → d3 → d4`):** Version A picked June 30 on day one. Version B slipped three times (`Mar → Apr → May → Jun`).
-- **Oscillation (`A ↔ B`):** Version A agreed on auto-emails once and never touched it. On Version B, the AE and CSM toggled it back and forth four times.
-- **Fallback (`X [failed] → Y`):** Version A chose the Guided Pilot first. Version B tried a self-serve developer sandbox first and the CISO killed it over governance.
-
-I also slipped in Friday-morning Slack banter traps (*"three coffees, confetti emoji, still good for Tuesday sync?"*), an expired Q1 code freeze, and one out-of-schema executive quirk per account (*"their CTO used to report to our CEO at Stripe"*).
+Today, most memory frameworks handle changing facts in one of two ways: they either rip and replace the old fact with the new one (a Type 1 overwrite), or they append loose notes to a flat list and hope search pulls the right ones back later. With an overwrite, a $50k budget cap that grew from $20k looks identical to a $50k cap cut down from $150k. Currently in our solutions, there are so many avenues of memory management with little proven effectiveness. In high-volume enterprise surfaces like Slack and Chorus, memory compounds quickly, so picking the right architecture early matters. Getting the most out of snapshot memory is an upfront commitment.
 
 ## What I found
 
-- **Standardized Type 2 + Jev beat dumping every transcript into context (`78%` vs. `75%`) while using 88% fewer tokens (`1,328` vs. `10,908`).** It tied raw transcripts on history-dependent questions (`73%` vs. `73%`) and beat them on routine/quirk lookups (`88%` vs. `79%`), where 11,000 words of raw chat buried small details.
-- **Type 2 crushed overwrite-only Type 1 by +24 points on history questions (`73%` vs. `49%`)** off the exact same written store—with zero penalty on simple current-state lookups (`88%` vs. `88%`, 0% stale leakage).
-- **Jev solved both write hygiene and the "single memory vs. chained memory" decision for under \$0.05 total.** It ignored Friday banter on **12 of 12** threads (`0%` false fills, against `100%` for Mem0-style bullet lists and `83%` for markdown notes), pulled historical chains on **94%** of history questions, and stayed single-memory on **86%** of simple lookups.
-- **Write quality matters way more for Type 2 than Type 1.** With a cheap writer (Haiku), noisy rows lingered forever and dragged accuracy down to `75%` (and tanked cross-account conflict queries to `0.40` F1). Upgrading *only* the writer to Sonnet 5.5 cut store bloat in half, boosted accuracy to `78%`, and made **\$0 deterministic cross-account rollups** hit a perfect **1.00 F1** on both budget conflicts and chronic slippage.
+I simulated two enterprise systems to pull memory from: Slack and Chorus. When comparing a decision model selecting Type 2 memory against dumping all raw conversation data into the prompt context, selective memory achieved 78% accuracy across 144 test questions, 3 points above raw context dumps, while using 88% fewer tokens. On simple current-fact lookups, selective Type 2 matched overwrite-only Type 1 (88% each), while on history-dependent decisions it beat Type 1 (49%) by 24 points at 73%.
 
 ## What I expected
 
-Going in, I expected selective Type 2 to beat Type 1 on history questions, and I expected dumping raw Type 2 rows into the prompt to leak stale values. Both happened—raw Type 2 fell all the way to `53%` overall (`50%` on simple lookups) even reading the exact same database newest-first.
-
-Two things genuinely surprised me. First, when a schema field accepted free-text strings, the Haiku writer often **"smuggled" history into the Type 1 string** (writing `"2027-06-30; third slip"`), letting Type 1 pass more drift tests than I expected until we kept current values clean. Second, **Type 2 amplifies bad writes**: on a healthy account, Haiku once overwrote the June 30 close date with a random *"May 5 architecture review"* meeting and tagged normal `\$20k → \$50k` budget growth as a `cross_source_conflict`. Type 1 heals noisy writes on the next overwrite; Type 2 remembers them forever.
+I believed that a fixed, standardized schema would outpace an unstructured list of accumulated memories, because there are core details we want everyone on a team to share. In modern enterprises, business units share a commonality of thought and practice. There are always idiosyncratic details that sit adjacent to a role, but deal context, customer sentiment shifts, and organic team discussions all orbit a centralized theme and mission. My bet was that you could standardize and capture those recurring signals across every account, keeping them ready at runtime to drive better decisions.
 
 ## How I tested it
 
-I generated **6 diverse twin pairs (12 companies)** across different industries, budgets (`\$40k–\$120k`), deadlines, killed playbooks, objections, and quirks—120 synthetic Slack threads and Chorus transcripts in total, each checked by a read-back validator. At the end of each account's timeline, Claude Sonnet 5.5 answered **12 questions** (8 chained history scenarios across all 5 patterns plus cross-source conflicts and provenance, and 4 singular current-state/quirk checks)—**144 graded answers per design**.
+We are currently focused on building GTM agents that impact top and bottom line (like everyone else), so an account planning agent experience felt right. I started with 12 simulated companies, grouped into 6 twin pairs. Each pair shared identical CRM records and identical Type 1 values (standard overwrite-only memory). The only thing different between the twins was their historical trail. For example, one trail showed an increasing budget and the other showed a decreasing one, each captured through unstructured conversation as Type 2 attributes on that account. There were 10 conversations per company (120 total), made up of 6 Slack threads and 4 Chorus call transcripts, including one off-topic chatter thread per company to evaluate which approaches saved junk.
 
-I compared seven setups: a standardized 11-slot schema + overflow under **Type 2 + Jev Single-vs-Chain routing**, **Type 1 overwrite-only**, and **Type 2 raw dump** (all reading the exact same written store); two loosely typed baselines (**Mem0-style bullet list** and **single markdown file**); **all 10 raw transcripts**; and a **perfect cheat sheet (`oracle`)**. After seeing Haiku's write noise, I re-ran the schema write pass with **Sonnet 5.5** on the exact same 120 frozen events. Total spend across pilots, the 1,008-answer main run, blind pairwise critic, and Sonnet-writer ablation: about **\$32** (all Jev routing combined: under \$0.05).
+I defined an 11-slot conversation-only schema (plus an overflow bucket for one-off quirks) that memory was extracted into. This was a bit tricky because I did not want to track fields that would normally live in a CRM database, while still choosing signals worth passively capturing from everyone:
+
+* Champion and power map
+* Competitive landscape
+* Unspoken objections
+* Deal strategy graveyard (plays already tried and killed)
+* Commercial and budget posture
+* Real timeline and slippage
+* Communication guardrails and red lines
+* Temporary conditions (like a temporary code freeze)
+* Account risk and sentiment arc
+* Team alignment and agent autonomy
+* Open commitments and blockers
+
+I asked 12 questions per company (144 total). 8 were history-dependent (96 total), such as whether to pitch a multi-year expansion or a starter deal, whether a June 30 launch date is credible or chronically slipping, or whether the agent should auto-send a weekly recap or pause for approval. The other 4 were simple lookups (48 total), such as the current budget cap, whether a Q1 code freeze is still active, or a one-off executive quirk.
+
+Every memory approach competed on the same 144 questions under the same 2,000-token memory cap: selective Type 2 (using Jev to gate writes and decide when a question needs history), raw Type 2 dumped without a selector, overwrite-only Type 1, two unstructured baselines (a Mem0-style note list and a single Markdown file), a raw transcript dump with no cap (~10,908 tokens), and an Oracle ceiling. Oracle here means that I skipped the decision model and extraction completely, and just gave the ground-truth Type 2 history directly to the agent to gauge what a perfect score would look like to compare against. Memory writes ran offline after conversations wrapped (tested with both Claude Haiku 5.5 and Sonnet 5.5 as the writer), while Sonnet 5.5 answered every question.
+
+![Selective Type 2 Memory Architecture](architecture.png)
 
 ## What happened
 
-| Setup | Overall | History *(8/acct)* | Simple *(4/acct)* | Banter False-Fills | Avg Tokens |
-|---|---:|---:|---:|---:|---:|
-| Perfect cheat sheet (`oracle`) | 92% | 89% | 100% | — | 1,850 |
-| **Schema Type 2 + Jev (Sonnet writer)** | **78%** | **73%** | **88%** | **0/12 (0%)** | **1,328** |
-| All 10 transcripts (`long_context`) | 75% | 73% | 79% | — | 10,908 |
-| Schema Type 2 + Jev (Haiku writer) | 75% | 69% | 88% | 1/12 (8%) | 1,677 |
-| Free-form bullet list (`loose_notes`) | 72% | 70% | 77% | 12/12 (100%) | 1,970 |
-| Schema Type 1 (same Sonnet writes) | 62% | 49% | 88% | 0/12 (0%) | 565 |
-| Markdown file (`loose_doc`) | 55% | 49% | 67% | 10/12 (83%) | 1,906 |
-| Schema Type 2 raw dump | 53% | 54% | 50% | 1/12 (8%) | 1,952 |
+The most interesting finding was the answers and guidance the chat gave based on the historical snapshot memory it possessed at the time it ran. Remember the twin account pairs above? This became extremely important because it allowed us to observe the agent behavior on both sides of the coin. Figure 2 below shows a real example from our run (Meridian FinTech), where both twins ended at the exact same $120k budget cap, yet opposite snapshot histories steered the agent in opposite directions.
 
-Three results stand out. First, **how you surface Type 2 is everything**: reading the exact same store, selective Jev routing scored `75–78%` while dumping every Type 2 row raw dropped to `53%`. Second, on clean Sonnet writes, Type 2 beat Type 1 by **+33 points on budget direction** (`83%` vs. `50%`), **+42 on sentiment direction** (`50%` vs. `8%`), **+34 on timeline drift** (`92%` vs. `58%`), and **+67 on provenance** (`67%` vs. `0%`). Third, for leadership rollups across all 12 accounts (*"which deals have a Slack-vs-Chorus budget conflict or slipped 3+ times?"*), **one line of Python over the Sonnet-written schema got `1.00` F1 on both for \$0 and 0 LLM calls**, while scanning the free-form bullet list with Sonnet cost tokens and only hit `0.50` and `0.67` F1.
+![Same Current Fact, Opposite Agent Decisions](figure2_twins.png)
+
+This is important because it made me question the meaning of a memory. If a memory is consistently overwritten with new state, what meaning do we lose out on that Type 2 might provide?
+
+![Memory Accuracy and Token Cost Across 144 Questions](scoreboard.png)
+
+Overall, selective Type 2 with a Sonnet writer led every real system at 78% accuracy, matching raw transcript dumps (75%) at 88% fewer tokens and beating overwrite-only Type 1 (62% overall, 49% on history).
+
+### Findings
+
+The second major reveal was the slots in the schema. All 11 slots write into the same fixed table structure with a small set of allowed columns: `slot`, `value`, `source_channel`, and `status`.
+
+![Sample Type 2 Snapshot Records Over Time](snapshot_records.png)
+
+A key part here is how good your "writer" is. The writer is the LLM that scans the chats and extracts sleep-state memory. As it scans, it determines the text and other attributes and writes them as a subsequent snapshot. (In our run, upgrading just the writer from Haiku to Sonnet cut stored rows nearly in half and dropped off-topic noise to 0%.) The beauty of this comes in two places. Standardized schemas help classifier models or traditional LLMs reason through capture and extraction much more fluidly, and they also make plain SQL much more plausible for pulling a broader corpus of insight across shared accounts. Pre-engineering and standardized assignment set the stage for lightning-fast retrieval the old-fashioned way. Or, it severely diminishes the context injection for synthesis tasks that are using an LLM to perform a broader insight. It is the classic schema-on-write versus schema-on-read tradeoff showing up in AI agents. With loose memory (schema-on-read), you would need to pay a continual LLM traversal tax that only gets more expensive.
+
+Dumping raw Type 2 actually hurt the accuracy score, dropping it to 53% (50% on simple lookups) compared to 78% with selective routing. This is likely because of the 2k token cap, but like many other studies, I find exhaustive injection to be a less than suitable option, and as context accumulates over time, you run the risk of increasing latency, flooding the window too much, or just outright cutting off important context. I continue to find that using a decision model to select what enters context beats out raw context injection every time.
 
 ## What I'd do with this
 
-If I were building shared account memory across Slack and Chorus tomorrow:
-
-- **Never extract what CRM already owns.** Hydrate System-of-Record fields deterministically; reserve LLM memory for conversation-only tribal knowledge plus a small overflow bucket.
-- **Use one write pipeline with a per-slot Type 1 / Type 2 flag.** Make a slot Type 2 whenever overwriting it can flip what the current value means (Relapse, Direction, Drift, Oscillation, Fallback).
-- **Use a fast decision model (Jev) as both bouncer and traffic cop.** Gate writes so banter never enters the store, and run a 1-call Global Single-vs-Chain check at read time so simple lookups never pay for—or get confused by—history.
-- **Write Type 2 with a strong model in sleep-state.** Because Type 2 keeps mistakes forever, spend the extra pennies to run Sonnet nightly over the day's Slack + Chorus traces instead of trusting a fast, noisy writer.
+As I reflect on what this means for me and my team, it gives real promise to doing the upfront work of deciding what context actually moves deals. Capturing snapshots of those memories across multiple systems, and sharing them across a workforce, can measurably influence decision-making. I would start by corralling business leaders to define a shared memory space whose change history provides the context that makes the difference in planning. Alternatively, I would look at an existing semantic layer, analyze the biggest drivers of insight for an org, and reverse-engineer what passive conversational context could make a favorable impact on those metrics. That would directly drive what we capture and standardize. The most revealing part of this experience for me was stepping back to consider the shape and depth of a memory, and the role both play in context-driven reasoning for agents. Most of the conversation today is about storing and retrieving more memories, not how a memory's structure and history actually change how an agent reasons.
 
 ## What I can't claim yet
 
-- **The conversations are synthetic,** and the Chorus calls (~700–900 words) are shorter than real 45-minute recordings (~10k words)—which actually makes `long_context` look stronger here than it would after six months of real calls.
-- **The 11-slot schema was defined up front.** How to cluster overflow notes and migrate a schema (`v1 → v2`) over time is still untested.
-- **Events happened days apart,** so post-conversation writes behaved like nightly sleep-state. Testing same-day bursts (real-time guardrails vs. nightly consolidation) is a natural next study.
+A few honest limits and confounds in this run:
 
-The full research brief, code and data are here: [GitHub](https://github.com/taylor-ortiz/micro-research/tree/main/04-schema-memory)
+* **Small sample:** Only 12 simulated accounts (6 twin pairs), so 78% vs. 75% (112 vs. 108 out of 144) is really a tie with raw transcripts at 88% fewer tokens, not a blowout.
+* **History-heavy question mix:** 8 of 12 questions (67%) needed history, which flatters Type 2 in the overall average.
+* **Short synthetic calls:** Simulated Chorus calls (~800 words) were shorter and cleaner than real 45-minute calls (~10k words).
+* **Weaker loose baseline:** Loose notes used Haiku + keyword search (BM25), not Sonnet + embeddings.
+* **Blind judge tie:** A blind side-by-side critic comparing Type 1 vs. Type 2 prose answers tied (35 to 36).
+
+**What I want to test next:**
+
+* Using Jev to classify status tags directly on the write path (to see if a cheaper writer like Haiku can match Sonnet's clean snapshots).
+* Real-time vs. sleep-state write timing.
+* Schema evolution: watching what keeps landing in the overflow bucket over time and promoting recurring themes into new standardized schema slots.
+
+Full research brief, code, and raw run data: [04-schema-memory on GitHub](https://github.com/taylor-ortiz/micro-research/tree/main/04-schema-memory).

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="540" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="40" y="46" class="font" font-size="24" font-weight="700" fill="#0F172A">Sample Type 2 Snapshot Records Over Time</text>
+  <text x="40" y="71" class="font" font-size="14" fill="#475569">Real rows written by Sonnet 5.5 into the fixed 11-slot schema. Every account writes to the exact same columns.</text>
+
+  <!-- ==================== TABLE 1: HEALTHY TWIN ==================== -->
+  <rect x="40" y="96" width="1120" height="176" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 40 108 Q 40 96 52 96 L 1148 96 Q 1160 96 1160 108 L 1160 132 L 40 132 Z" fill="#ECFDF5"/>
+  <text x="60" y="119" class="font" font-size="12.5" font-weight="700" fill="#065F46">MERIDIAN FINTECH (HEALTHY TWIN)  ·  slot = commercial_and_budget_posture</text>
+
+  <!-- Column Header -->
+  <rect x="41" y="132" width="1118" height="30" fill="#F8FAFC"/>
+  <line x1="40" y1="162" x2="1160" y2="162" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="62" y="151" class="mono" font-size="11" font-weight="700" fill="#64748B">VER</text>
+  <text x="128" y="151" class="mono" font-size="11" font-weight="700" fill="#64748B">SLOT</text>
+  <text x="380" y="151" class="mono" font-size="11" font-weight="700" fill="#64748B">VALUE</text>
+  <text x="772" y="151" class="mono" font-size="11" font-weight="700" fill="#64748B">SOURCE_CHANNEL</text>
+  <text x="954" y="151" class="mono" font-size="11" font-weight="700" fill="#64748B">STATUS</text>
+
+  <!-- Row 1 -->
+  <text x="62" y="187" class="mono" font-size="12" fill="#64748B">v1</text>
+  <text x="128" y="187" class="mono" font-size="12" fill="#475569">commercial_and_budget_posture</text>
+  <text x="380" y="187" class="mono" font-size="12" fill="#334155">$48,000 cap</text>
+  <text x="772" y="187" class="mono" font-size="12" fill="#475569">slack_channel</text>
+  <rect x="952" y="172" width="88" height="22" rx="11" fill="#F1F5F9"/>
+  <text x="996" y="187" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#475569">confirmed</text>
+  <line x1="56" y1="199" x2="1144" y2="199" stroke="#F1F5F9" stroke-width="1"/>
+
+  <!-- Row 2 -->
+  <text x="62" y="222" class="mono" font-size="12" fill="#64748B">v2</text>
+  <text x="128" y="222" class="mono" font-size="12" fill="#475569">commercial_and_budget_posture</text>
+  <text x="380" y="222" class="mono" font-size="12" fill="#334155">$84,000 cap</text>
+  <text x="772" y="222" class="mono" font-size="12" fill="#475569">chorus_call</text>
+  <rect x="952" y="207" width="88" height="22" rx="11" fill="#F1F5F9"/>
+  <text x="996" y="222" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#475569">confirmed</text>
+  <line x1="56" y1="234" x2="1144" y2="234" stroke="#F1F5F9" stroke-width="1"/>
+
+  <!-- Row 3 (current) -->
+  <rect x="44" y="236" width="1112" height="32" rx="6" fill="#F0FDF4"/>
+  <text x="62" y="257" class="mono" font-size="12" font-weight="700" fill="#065F46">v3</text>
+  <text x="128" y="257" class="mono" font-size="12" font-weight="600" fill="#065F46">commercial_and_budget_posture</text>
+  <text x="380" y="257" class="mono" font-size="12" font-weight="700" fill="#065F46">$120,000 cap</text>
+  <text x="772" y="257" class="mono" font-size="12" font-weight="600" fill="#065F46">chorus_call</text>
+  <rect x="952" y="242" width="150" height="22" rx="11" fill="#059669"/>
+  <text x="1027" y="257" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#FFFFFF">confirmed [current]</text>
+
+  <!-- ==================== TABLE 2: TROUBLED TWIN ==================== -->
+  <rect x="40" y="292" width="1120" height="148" rx="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.8"/>
+  <path d="M 40 304 Q 40 292 52 292 L 1148 292 Q 1160 292 1160 304 L 1160 328 L 40 328 Z" fill="#FFFBEB"/>
+  <text x="60" y="315" class="font" font-size="12.5" font-weight="700" fill="#92400E">MERIDIAN FINTECH (TROUBLED TWIN)  ·  slot = commercial_and_budget_posture</text>
+
+  <!-- Column Header -->
+  <rect x="41" y="328" width="1118" height="30" fill="#F8FAFC"/>
+  <line x1="40" y1="358" x2="1160" y2="358" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="62" y="347" class="mono" font-size="11" font-weight="700" fill="#64748B">VER</text>
+  <text x="128" y="347" class="mono" font-size="11" font-weight="700" fill="#64748B">SLOT</text>
+  <text x="380" y="347" class="mono" font-size="11" font-weight="700" fill="#64748B">VALUE</text>
+  <text x="772" y="347" class="mono" font-size="11" font-weight="700" fill="#64748B">SOURCE_CHANNEL</text>
+  <text x="954" y="347" class="mono" font-size="11" font-weight="700" fill="#64748B">STATUS</text>
+
+  <!-- Row 1 -->
+  <text x="62" y="383" class="mono" font-size="12" fill="#64748B">v1</text>
+  <text x="128" y="383" class="mono" font-size="12" fill="#475569">commercial_and_budget_posture</text>
+  <text x="380" y="383" class="mono" font-size="12" fill="#334155">$216,000 cap for this phase</text>
+  <text x="772" y="383" class="mono" font-size="12" fill="#475569">chorus_call</text>
+  <rect x="952" y="368" width="88" height="22" rx="11" fill="#F1F5F9"/>
+  <text x="996" y="383" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#475569">confirmed</text>
+  <line x1="56" y1="395" x2="1144" y2="395" stroke="#F1F5F9" stroke-width="1"/>
+
+  <!-- Row 2 (conflict) -->
+  <rect x="44" y="398" width="1112" height="34" rx="6" fill="#FEF2F2"/>
+  <text x="62" y="420" class="mono" font-size="12" font-weight="700" fill="#991B1B">v2</text>
+  <text x="128" y="420" class="mono" font-size="12" font-weight="600" fill="#991B1B">commercial_and_budget_posture</text>
+  <text x="380" y="420" class="mono" font-size="12" font-weight="700" fill="#991B1B">CFO freeze: $120,000 net-new spend cap</text>
+  <text x="772" y="420" class="mono" font-size="12" font-weight="600" fill="#991B1B">chorus_call</text>
+  <rect x="952" y="404" width="184" height="22" rx="11" fill="#DC2626"/>
+  <text x="1044" y="419" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#FFFFFF">cross_source_conflict</text>
+
+  <!-- Takeaway Banner -->
+  <rect x="40" y="464" width="1120" height="54" rx="10" fill="#0F172A"/>
+  <rect x="56" y="478" width="92" height="26" rx="6" fill="#10B981"/>
+  <text x="102" y="495" text-anchor="middle" class="font" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#FFFFFF">TAKEAWAY</text>
+  <text x="164" y="496" class="font" font-size="13.8" font-weight="500" fill="#F8FAFC">Shared columns turn messy chats into queryable tables: a $0 SQL filter flags cross_source_conflict rows with 1.00 F1.</text>
+</svg>

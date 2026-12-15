@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 684" width="1200" height="684">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="684" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="40" y="46" class="font" font-size="24" font-weight="700" fill="#0F172A">Selective Type 2 Memory Architecture</text>
+  <text x="40" y="71" class="font" font-size="14" fill="#475569">Capture standardized snapshots over time, then let a lightweight selector pull history only when a question needs it.</text>
+
+  <!-- ==================== LANE 1: WRITE PATH ==================== -->
+  <rect x="40" y="92" width="1120" height="232" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="60" y="118" class="font" font-size="11" font-weight="700" letter-spacing="1.1" fill="#64748B">1. WRITE PATH  ·  SLEEP-STATE / OFFLINE AFTER CONVERSATIONS</text>
+
+  <!-- Box 1: Enterprise Sources -->
+  <rect x="64" y="142" width="196" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="162" y="172" text-anchor="middle" class="font" font-size="15" font-weight="700" fill="#0F172A">Enterprise Sources</text>
+  <text x="162" y="198" text-anchor="middle" class="font" font-size="13" fill="#334155">Slack threads</text>
+  <text x="162" y="218" text-anchor="middle" class="font" font-size="13" fill="#334155">Chorus call transcripts</text>
+  <text x="162" y="238" text-anchor="middle" class="font" font-size="12" fill="#94A3B8">(+ off-topic chatter)</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="260" y1="199" x2="310" y2="199" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Box 2: Jev Write Gate -->
+  <rect x="314" y="142" width="204" height="114" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.8"/>
+  <text x="416" y="172" text-anchor="middle" class="font" font-size="15" font-weight="700" fill="#312E81">Jev Write Gate</text>
+  <text x="416" y="196" text-anchor="middle" class="font" font-size="12.5" fill="#4338CA">Lightweight decision model</text>
+  <text x="416" y="218" text-anchor="middle" class="font" font-size="12.5" fill="#334155">Checks if conversation</text>
+  <text x="416" y="236" text-anchor="middle" class="font" font-size="12.5" fill="#334155">maps to a schema slot</text>
+
+  <!-- Noise drop arrow & pill -->
+  <line x1="416" y1="256" x2="416" y2="278" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="3,3" marker-end="url(#arrow-red)"/>
+  <rect x="304" y="282" width="224" height="28" rx="14" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="416" y="300" text-anchor="middle" class="font" font-size="11.5" font-weight="600" fill="#B91C1C">Off-topic noise dropped (0% saved)</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="518" y1="199" x2="568" y2="199" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Box 3: Memory Writer LLM -->
+  <rect x="572" y="142" width="208" height="114" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+  <text x="676" y="172" text-anchor="middle" class="font" font-size="15" font-weight="700" fill="#78350F">Memory Writer LLM</text>
+  <text x="676" y="198" text-anchor="middle" class="font" font-size="12.5" fill="#334155">Extracts clean update into</text>
+  <text x="676" y="216" text-anchor="middle" class="font" font-size="12.5" fill="#334155">a standardized slot and</text>
+  <text x="676" y="234" text-anchor="middle" class="font" font-size="12.5" fill="#334155">appends a new snapshot</text>
+
+  <!-- Writer quality note pill -->
+  <rect x="550" y="282" width="252" height="28" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="676" y="300" text-anchor="middle" class="font" font-size="11.5" font-weight="600" fill="#92400E">Offline strong writer (Sonnet &gt; Haiku)</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="780" y1="199" x2="830" y2="199" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Box 4: 11-Slot Type 2 Store -->
+  <rect x="834" y="128" width="302" height="182" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+  <path d="M 834 138 Q 834 128 844 128 L 1126 128 Q 1136 128 1136 138 L 1136 164 L 834 164 Z" fill="#0F766E"/>
+  <text x="985" y="151" text-anchor="middle" class="font" font-size="13.5" font-weight="700" fill="#FFFFFF">11-Slot Type 2 Store (+ Overflow)</text>
+
+  <text x="850" y="185" class="mono" font-size="11.5" font-weight="700" fill="#475569">slot: budget_posture</text>
+
+  <rect x="848" y="194" width="274" height="24" rx="4" fill="#F8FAFC"/>
+  <text x="856" y="210" class="mono" font-size="11.5" fill="#64748B">v1  Jan   $20k   Slack</text>
+
+  <rect x="848" y="222" width="274" height="24" rx="4" fill="#F8FAFC"/>
+  <text x="856" y="238" class="mono" font-size="11.5" fill="#64748B">v2  Feb   $35k   Chorus</text>
+
+  <rect x="848" y="250" width="274" height="26" rx="4" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="856" y="267" class="mono" font-size="11.5" font-weight="700" fill="#065F46">v3  Mar   $50k   Chorus  [current]</text>
+
+  <text x="985" y="298" text-anchor="middle" class="font" font-size="11.5" fill="#64748B">History stays intact instead of overwriting</text>
+
+  <!-- ==================== LANE 2: READ PATH ==================== -->
+  <rect x="40" y="346" width="1120" height="244" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="60" y="372" class="font" font-size="11" font-weight="700" letter-spacing="1.1" fill="#64748B">2. READ PATH  ·  LIVE AT QUESTION TIME</text>
+
+  <!-- Dashed Store-to-Read connector -->
+  <path d="M 885 310 L 885 335 L 708 335 L 708 380" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-teal)"/>
+  <rect x="748" y="324" width="118" height="20" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="807" y="338" text-anchor="middle" class="font" font-size="10.5" font-weight="600" fill="#0F766E">reads from store</text>
+
+  <!-- Box 5: Account Question -->
+  <rect x="64" y="416" width="196" height="116" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="162" y="446" text-anchor="middle" class="font" font-size="15" font-weight="700" fill="#0F172A">Account Question</text>
+  <text x="162" y="472" text-anchor="middle" class="font" font-size="12" fill="#334155">"What is today's cap?"</text>
+  <text x="162" y="492" text-anchor="middle" class="font" font-size="11.5" fill="#94A3B8">or</text>
+  <text x="162" y="512" text-anchor="middle" class="font" font-size="12" fill="#334155">"Pitch multi-year or starter?"</text>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="260" y1="474" x2="310" y2="474" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Box 6: Jev History Selector -->
+  <rect x="314" y="416" width="204" height="116" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.8"/>
+  <text x="416" y="446" text-anchor="middle" class="font" font-size="15" font-weight="700" fill="#312E81">Jev History Selector</text>
+  <text x="416" y="468" text-anchor="middle" class="font" font-size="12" fill="#4338CA">1-call lightweight gate</text>
+  <text x="416" y="494" text-anchor="middle" class="font" font-size="12.5" font-weight="600" fill="#1E293B">"Does this question</text>
+  <text x="416" y="512" text-anchor="middle" class="font" font-size="12.5" font-weight="600" fill="#1E293B">need past history?"</text>
+
+  <!-- Split arrows from Box 6 to Branches -->
+  <path d="M 518 456 L 548 456 L 548 424 L 576 424" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <path d="M 518 492 L 548 492 L 548 526 L 576 526" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Branch A: Current Card Only -->
+  <rect x="580" y="384" width="256" height="80" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="596" y="405" class="font" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#64748B">NO  ·  ROUTINE LOOKUP (86%)</text>
+  <text x="596" y="427" class="font" font-size="14.5" font-weight="700" fill="#0F172A">Current Card Only</text>
+  <text x="596" y="448" class="font" font-size="12" fill="#475569">Injects latest value (v3: $50k) only</text>
+
+  <!-- Branch B: Full Snapshot Chain -->
+  <rect x="580" y="482" width="256" height="88" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="596" y="503" class="font" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#047857">YES  ·  HISTORY NEEDED (94%)</text>
+  <text x="596" y="525" class="font" font-size="14.5" font-weight="700" fill="#064E3B">Expanded Type 2 Chain</text>
+  <text x="596" y="545" class="mono" font-size="11.5" font-weight="600" fill="#065F46">v1 $20k -&gt; v2 $35k -&gt; v3 $50k</text>
+  <text x="596" y="562" class="font" font-size="11" fill="#047857">Average memory size: ~1,328 tokens</text>
+
+  <!-- Converging arrows to Agent Response -->
+  <path d="M 836 424 L 864 424 L 864 456 L 892 456" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <path d="M 836 526 L 864 526 L 864 492 L 892 492" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Box 7: Agent Response -->
+  <rect x="896" y="408" width="240" height="132" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <text x="1016" y="438" text-anchor="middle" class="font" font-size="15.5" font-weight="700" fill="#0F172A">Agent Response</text>
+  <text x="1016" y="462" text-anchor="middle" class="font" font-size="12.5" fill="#334155">Matches dumping all 10 raw</text>
+  <text x="1016" y="480" text-anchor="middle" class="font" font-size="12.5" fill="#334155">transcripts (~10,908 tokens)</text>
+
+  <rect x="906" y="494" width="220" height="32" rx="8" fill="#059669"/>
+  <text x="1016" y="514" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#FFFFFF">78% accuracy · 88% fewer tokens</text>
+
+  <!-- ==================== TAKEAWAY BANNER ==================== -->
+  <rect x="40" y="608" width="1120" height="54" rx="10" fill="#0F172A"/>
+  <rect x="56" y="622" width="92" height="26" rx="6" fill="#10B981"/>
+  <text x="102" y="639" text-anchor="middle" class="font" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#FFFFFF">TAKEAWAY</text>
+  <text x="164" y="640" class="font" font-size="14" font-weight="500" fill="#F8FAFC">Keep routine lookups cheap with today's card, and expand the Type 2 history chain only when the path changes the answer.</text>
+</svg>

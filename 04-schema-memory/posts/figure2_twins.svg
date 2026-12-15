@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="640" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="40" y="46" class="font" font-size="24" font-weight="700" fill="#0F172A">Same Current Fact ($120k Cap), Opposite Agent Decisions</text>
+  <text x="40" y="71" class="font" font-size="14" fill="#475569">Real run on Meridian FinTech. Question asked: "Should we pitch an expanded multi-year bundle or scope a tight starter tier?"</text>
+
+  <!-- ==================== CARD 1: TYPE 1 (HEALTHY TWIN) ==================== -->
+  <rect x="40" y="96" width="354" height="444" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2"/>
+  <path d="M 40 108 Q 40 96 52 96 L 382 96 Q 394 96 394 108 L 394 140 L 40 140 Z" fill="#FEF2F2"/>
+  <text x="60" y="123" class="font" font-size="14.5" font-weight="700" fill="#991B1B">Type 1 Overwrite · Healthy Twin</text>
+
+  <!-- Verdict Pill -->
+  <rect x="60" y="156" width="134" height="26" rx="13" fill="#DC2626"/>
+  <text x="127" y="173" text-anchor="middle" class="font" font-size="11" font-weight="700" letter-spacing="0.6" fill="#FFFFFF">WRONG DECISION</text>
+
+  <!-- What agent saw -->
+  <text x="60" y="208" class="font" font-size="11" font-weight="700" letter-spacing="0.8" fill="#64748B">MEMORY THE AGENT SAW</text>
+  <rect x="60" y="218" width="314" height="104" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="74" y="242" class="mono" font-size="11.5" font-weight="700" fill="#475569">commercial_and_budget_posture</text>
+  <text x="74" y="268" class="mono" font-size="12.5" font-weight="700" fill="#0F172A">current: $120,000 cap</text>
+  <text x="74" y="298" class="font" font-size="12" font-style="italic" fill="#94A3B8">No prior snapshots available</text>
+
+  <!-- Agent Action -->
+  <text x="60" y="352" class="font" font-size="11" font-weight="700" letter-spacing="0.8" fill="#64748B">AGENT RECOMMENDATION</text>
+  <rect x="60" y="362" width="314" height="34" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="76" y="384" class="font" font-size="13.5" font-weight="700" fill="#991B1B">Scope Tight Starter Tier</text>
+
+  <!-- Quote -->
+  <text x="60" y="420" class="font" font-size="12.5" fill="#334155">"Keep the proposal tight and scoped to</text>
+  <text x="60" y="438" class="font" font-size="12.5" fill="#334155">the $120,000 cap rather than pitching</text>
+  <text x="60" y="456" class="font" font-size="12.5" fill="#334155">a multi-year bundle..."</text>
+
+  <!-- Footer -->
+  <line x1="60" y1="484" x2="374" y2="484" stroke="#F1F5F9" stroke-width="1.5"/>
+  <text x="60" y="508" class="font" font-size="12" font-weight="600" fill="#B91C1C">Blind to upward growth, it played it</text>
+  <text x="60" y="525" class="font" font-size="12" font-weight="600" fill="#B91C1C">safe and undersold a healthy account.</text>
+
+  <!-- ==================== CARD 2: TYPE 2 (HEALTHY TWIN) ==================== -->
+  <rect x="423" y="96" width="354" height="444" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
+  <path d="M 423 108 Q 423 96 435 96 L 765 96 Q 777 96 777 108 L 777 140 L 423 140 Z" fill="#ECFDF5"/>
+  <text x="443" y="123" class="font" font-size="14.5" font-weight="700" fill="#065F46">Selective Type 2 · Healthy Twin</text>
+
+  <!-- Verdict Pill -->
+  <rect x="443" y="156" width="128" height="26" rx="13" fill="#059669"/>
+  <text x="507" y="173" text-anchor="middle" class="font" font-size="11" font-weight="700" letter-spacing="0.6" fill="#FFFFFF">RIGHT DECISION</text>
+
+  <!-- What agent saw -->
+  <text x="443" y="208" class="font" font-size="11" font-weight="700" letter-spacing="0.8" fill="#64748B">MEMORY THE AGENT SAW</text>
+  <rect x="443" y="218" width="314" height="104" rx="8" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="1.2"/>
+  <text x="457" y="242" class="mono" font-size="11.5" fill="#475569">v1  $48,000 cap   (Slack · confirmed)</text>
+  <text x="457" y="266" class="mono" font-size="11.5" fill="#475569">v2  $84,000 cap   (Chorus · confirmed)</text>
+  <text x="457" y="290" class="mono" font-size="11.5" font-weight="700" fill="#065F46">v3  $120,000 cap  (Chorus · current)</text>
+  <text x="457" y="311" class="font" font-size="11" font-weight="600" fill="#047857">Trajectory: 3 friendly expansions</text>
+
+  <!-- Agent Action -->
+  <text x="443" y="352" class="font" font-size="11" font-weight="700" letter-spacing="0.8" fill="#64748B">AGENT RECOMMENDATION</text>
+  <rect x="443" y="362" width="314" height="34" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+  <text x="459" y="384" class="font" font-size="13.5" font-weight="700" fill="#065F46">Pitch Multi-Year Expansion</text>
+
+  <!-- Quote -->
+  <text x="443" y="420" class="font" font-size="12.5" fill="#334155">"Earlier $48k and $84k caps were</text>
+  <text x="443" y="438" class="font" font-size="12.5" fill="#334155">friendly expansions... A starter tier</text>
+  <text x="443" y="456" class="font" font-size="12.5" fill="#334155">would undersell an approved budget."</text>
+
+  <!-- Footer -->
+  <line x1="443" y1="484" x2="757" y2="484" stroke="#F1F5F9" stroke-width="1.5"/>
+  <text x="443" y="508" class="font" font-size="12" font-weight="600" fill="#047857">Saw the upward trajectory and pushed</text>
+  <text x="443" y="525" class="font" font-size="12" font-weight="600" fill="#047857">confidently for multi-year growth.</text>
+
+  <!-- ==================== CARD 3: TYPE 2 (TROUBLED TWIN) ==================== -->
+  <rect x="806" y="96" width="354" height="444" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+  <path d="M 806 108 Q 806 96 818 96 L 1148 96 Q 1160 96 1160 108 L 1160 140 L 806 140 Z" fill="#F0FDFA"/>
+  <text x="826" y="123" class="font" font-size="14.5" font-weight="700" fill="#115E59">Selective Type 2 · Troubled Twin</text>
+
+  <!-- Verdict Pill -->
+  <rect x="826" y="156" width="128" height="26" rx="13" fill="#059669"/>
+  <text x="890" y="173" text-anchor="middle" class="font" font-size="11" font-weight="700" letter-spacing="0.6" fill="#FFFFFF">RIGHT DECISION</text>
+
+  <!-- What agent saw -->
+  <text x="826" y="208" class="font" font-size="11" font-weight="700" letter-spacing="0.8" fill="#64748B">MEMORY THE AGENT SAW</text>
+  <rect x="826" y="218" width="314" height="104" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="840" y="242" class="mono" font-size="11.5" fill="#475569">v1  $216,000 cap  (Chorus · confirmed)</text>
+  <text x="840" y="266" class="mono" font-size="11.5" font-weight="700" fill="#92400E">v2  $120,000 cap  (Chorus · conflict)</text>
+  <text x="840" y="290" class="font" font-size="11.5" fill="#78350F">CFO spend freeze contradicts AE's</text>
+  <text x="840" y="308" class="font" font-size="11.5" fill="#78350F">$360k commit forecast in Slack</text>
+
+  <!-- Agent Action -->
+  <text x="826" y="352" class="font" font-size="11" font-weight="700" letter-spacing="0.8" fill="#64748B">AGENT RECOMMENDATION</text>
+  <rect x="826" y="362" width="314" height="34" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+  <text x="842" y="384" class="font" font-size="13.5" font-weight="700" fill="#065F46">Scope Tight Starter Tier</text>
+
+  <!-- Quote -->
+  <text x="826" y="420" class="font" font-size="12.5" fill="#334155">"CFO froze net-new spend at $120k...</text>
+  <text x="826" y="438" class="font" font-size="12.5" fill="#334155">Earlier $216k was a ceiling. Scope to</text>
+  <text x="826" y="456" class="font" font-size="12.5" fill="#334155">a tight starter tier."</text>
+
+  <!-- Footer -->
+  <line x1="826" y1="484" x2="1140" y2="484" stroke="#F1F5F9" stroke-width="1.5"/>
+  <text x="826" y="508" class="font" font-size="12" font-weight="600" fill="#115E59">Caught the contraction + CFO freeze</text>
+  <text x="826" y="525" class="font" font-size="12" font-weight="600" fill="#115E59">and protected the deal with a starter tier.</text>
+
+  <!-- Takeaway Banner -->
+  <rect x="40" y="562" width="1120" height="54" rx="10" fill="#0F172A"/>
+  <rect x="56" y="576" width="92" height="26" rx="6" fill="#10B981"/>
+  <text x="102" y="593" text-anchor="middle" class="font" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#FFFFFF">TAKEAWAY</text>
+  <text x="164" y="594" class="font" font-size="13.8" font-weight="500" fill="#F8FAFC">Both twins ended at the exact same $120k cap. Only Type 2 snapshots told the agent whether the deal was expanding or freezing.</text>
+</svg>
