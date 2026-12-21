@@ -1,6 +1,8 @@
-# Baking Agent Skills Into Model Weights: Parametric vs. Context Memory
+# Can a SKILL.md Live in Model Weights Instead?
 
 *Most agents read `SKILL.md` manuals out of the prompt on every turn. I fine-tuned 16 enterprise skills straight into a free local 8B model's weights using verified multi-turn trajectories, deleted every `SKILL.md` file from the prompt, and mapped out where weights win and where context still has to take over.*
+
+![Can a SKILL.md Live in Model Weights Instead?](hero.jpg)
 
 ## Why I looked at this
 
@@ -78,7 +80,7 @@ The biggest objection to fine-tuning is that company rules change. To test that,
 
 ### Why bother if frontier models already hit 100%?
 
-Our frontier teacher (`DeepSeek-V4.1-Flash`) scored 100% on the 48 core tests with all 16 `SKILL.md` files in context, so big paid models can already read skill files just fine. The case for baking skills into weights is cost and ownership at scale: running 100,000 tasks with 16 skills in context costs roughly $7,000 uncached on a Sonnet-class model (about $1,770 even with 90% KV caching), whereas generating the training traces cost $1.64 once and running `Qwen3-8B` locally costs $0 per call forever.
+Our frontier teacher (`DeepSeek-V4.1-Flash`) scored 100% on the 48 core tests with all 16 `SKILL.md` files in context, so big paid models can already read skill files just fine. The case for baking skills into weights is cost and ownership at scale: running 100,000 tasks with 16 skills in context costs roughly $7,000 uncached on a Sonnet-class model (about $1,770 even with 90% KV caching), whereas generating the training traces cost $1.64 once and running `Qwen3-8B` locally costs $0 per call forever. Of course, 85% and 100% are not an equal reliability swap yet: in enterprise ops, one leaked revenue figure in public Slack costs far more than $1,770 in API tokens, so a compiled 8B model only makes sense once that gap closes (or when paired with deterministic guardrails in code).
 
 ## What I'd do with this
 
@@ -88,16 +90,16 @@ Honestly? Probably nothing right now. The biggest unknown for me is which way th
 
 A few honest limits and confounds in this run:
 
-* **Teacher distillation vs. pure self-distillation:** I generated the 2,484 training trajectories with `DeepSeek-V4.1-Flash` (which hit 100% on the core skills) and fine-tuned `Qwen3-8B`. Part of the jump over the 1-skill oracle (58% to 85%) comes from distilling a stronger teacher's trajectories, so this proves teacher-distilled skill compilation into a small model, not pure self-distillation.
-* **Frontier models don't have the 8B context bottleneck:** Frontier models already read 16 `SKILL.md` files in context at near-100% accuracy. This approach is about cost, speed, privacy, and making small local models reliable, not beating frontier accuracy.
-* **Small sample on live overrides:** The 90% vs. 60% drop on one-off overrides (9/10 vs. 6/10, p = 0.375) showed clear habit stubbornness in the traces, though 10 cases is too small to call statistically significant on its own.
-* **Simulated workspace and single student model:** All 35 connectors were deterministic local Python mocks, and every test ran on a single 8B model (`Qwen3-8B` QLoRA on Colab L4). Messy real-world APIs and larger open models (32B to 70B) could shift where the gap sits.
-* **Weak multi-skill chaining:** Training on single-skill trajectories did not generalize cleanly to combining two skills in one request (0% on the LoRA alone, 33% on Hybrid).
+* **Teacher distillation and a missing "distilled skill-reader" control:** Generating the 2,484 training traces with `DeepSeek-V4.1-Flash` (100% core accuracy) means part of the jump from 58% to 85% comes from distilling a stronger teacher. I did not test fine-tuning `Qwen3-8B` on those exact same traces while keeping `SKILL.md` in context, which would cleanly separate "weights beat prompts" from "distillation improved `Qwen3-8B`'s tool calling."
+* **Hard guardrails belong in code, not weights:** The 8B LoRA's riskiest misses (redacting dollar amounts in Slack and $499 vs. $500 spend thresholds) are strict compliance checks that belong in deterministic middleware or tool code, leaving weights to handle fuzzy intent routing and multi-step orchestration.
+* **Tool schemas still take half the prompt:** Even with zero `SKILL.md` text, 35 tool schemas across ~4 turns still used 10.2k prompt tokens. With 90% KV prefix caching on cloud APIs, local privacy, zero API spend, and making small models reliable matter more than raw token savings alone.
+* **Small override sample and weak two-skill chaining:** The 90% vs. 60% drop on one-off overrides (9/10 vs. 6/10, p = 0.375) showed clear habit stubbornness in the traces, though 10 cases is too small for statistical significance, and pure imitation training (SFT) on single skills did not generalize to chaining two skills back-to-back (0% LoRA alone, 33% Hybrid).
+* **Simulated workspace and single 8B student:** All 35 connectors were deterministic Python mocks, and every run used `Qwen3-8B` (QLoRA on Colab L4). Frontier models already read 16 `SKILL.md` files at near-100%, and larger open models (32B to 70B) could narrow the gap.
 
 **What I want to test next:**
 
-* Running a pure self-distillation control where `Qwen3-8B` generates its own verifier-filtered trajectories from one `SKILL.md` at a time, removing any teacher advantage.
-* Mixing explicit user-override examples (about 5% to 10% of training traces) into the LoRA to see if trained weights can stay accurate on default workflows while still obeying one-off exceptions.
-* Adding multi-skill compositional trajectories and testing a real routing layer that sends stable domain workflows to a local fine-tuned 8B model while escalating ambiguous or fluid requests to a frontier model.
+* Running both a pure self-distillation control (`Qwen3-8B` generating its own verified traces) and a "distilled skill-reader" control (training on the same DeepSeek traces while keeping `SKILL.md` in context).
+* Running a lightweight reinforcement learning pass (such as GRPO) against our existing Python verifier on overrides, redaction, and two-skill combos to fix SFT rigidity.
+* Testing a routing layer that sends stable domain workflows to a local fine-tuned 8B model while escalating ambiguous or fluid requests to a frontier model.
 
 Full research brief, code, and raw run data: [05-parametric-skills on GitHub](https://github.com/taylor-ortiz/micro-research/tree/main/05-parametric-skills).
