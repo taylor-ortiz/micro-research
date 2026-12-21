@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Accuracy vs. prompt tokens on Qwen3-8B</title>
+<style>
+body { margin: 0; background: #ffffff; }
+.viz-root {
+  width: 1120px;
+  padding: 28px 34px 26px;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: #1f1e1c;
+  background: #ffffff;
+}
+h1 {
+  font-size: 27px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
+}
+.sub {
+  font-size: 16px;
+  color: #6b6a65;
+  margin: 0 0 18px;
+}
+.leg {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  color: #3f3e3a;
+  margin-bottom: 10px;
+}
+.leg-item { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.sq  { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+.foot {
+  margin-top: 12px;
+  font-size: 13.5px;
+  color: #6b6a65;
+  line-height: 1.45;
+}
+</style></head>
+<body><div class="viz-root">
+  <h1>Trajectory LoRA hit 85% with zero SKILL.md on Qwen3-8B</h1>
+  <p class="sub">Correct multi-step tool execution across 48 unseen workflow tests, against average prompt tokens read per task.</p>
+  <div class="leg">
+    <span class="leg-item"><span class="sq" style="background:#6f6d66;"></span>Stock Qwen3-8B (no LoRA)</span>
+    <span class="leg-item"><span class="dot" style="background:#c96442;"></span>LoRA on written SKILL.md text</span>
+    <span class="leg-item"><span class="dot" style="background:#2d6eb5;"></span>Trajectory LoRA (zero SKILL.md)</span>
+  </div>
+
+  <svg viewBox="0 0 1060 475" width="1052" height="471" xmlns="http://www.w3.org/2000/svg">
+    <!-- Horizontal gridlines -->
+    <line x1="95" y1="420.0" x2="1015" y2="420.0" stroke="#e6e4dc" stroke-width="1.2"/><text x="82" y="425.0" text-anchor="end" font-size="13.5" fill="#6b6a65">0%</text><line x1="95" y1="348.0" x2="1015" y2="348.0" stroke="#e6e4dc" stroke-width="1.2"/><text x="82" y="353.0" text-anchor="end" font-size="13.5" fill="#6b6a65">20%</text><line x1="95" y1="276.0" x2="1015" y2="276.0" stroke="#e6e4dc" stroke-width="1.2"/><text x="82" y="281.0" text-anchor="end" font-size="13.5" fill="#6b6a65">40%</text><line x1="95" y1="204.0" x2="1015" y2="204.0" stroke="#e6e4dc" stroke-width="1.2"/><text x="82" y="209.0" text-anchor="end" font-size="13.5" fill="#6b6a65">60%</text><line x1="95" y1="132.0" x2="1015" y2="132.0" stroke="#e6e4dc" stroke-width="1.2"/><text x="82" y="137.0" text-anchor="end" font-size="13.5" fill="#6b6a65">80%</text><line x1="95" y1="60.0" x2="1015" y2="60.0" stroke="#e6e4dc" stroke-width="1.2"/><text x="82" y="65.0" text-anchor="end" font-size="13.5" fill="#6b6a65">100%</text>
+
+    <!-- X axis & ticks -->
+    <line x1="95" y1="420" x2="1015" y2="420" stroke="#bdbbb2" stroke-width="1.5"/>
+    <line x1="95.0" y1="420" x2="95.0" y2="427" stroke="#bdbbb2" stroke-width="1.5"/><text x="95.0" y="446" text-anchor="middle" font-size="13.5" fill="#6b6a65">0k</text><line x1="286.7" y1="420" x2="286.7" y2="427" stroke="#bdbbb2" stroke-width="1.5"/><text x="286.7" y="446" text-anchor="middle" font-size="13.5" fill="#6b6a65">5k</text><line x1="478.3" y1="420" x2="478.3" y2="427" stroke="#bdbbb2" stroke-width="1.5"/><text x="478.3" y="446" text-anchor="middle" font-size="13.5" fill="#6b6a65">10k</text><line x1="670.0" y1="420" x2="670.0" y2="427" stroke="#bdbbb2" stroke-width="1.5"/><text x="670.0" y="446" text-anchor="middle" font-size="13.5" fill="#6b6a65">15k</text><line x1="861.7" y1="420" x2="861.7" y2="427" stroke="#bdbbb2" stroke-width="1.5"/><text x="861.7" y="446" text-anchor="middle" font-size="13.5" fill="#6b6a65">20k</text>
+    <text x="555" y="470" text-anchor="middle" font-size="14" fill="#6b6a65">Average prompt tokens read per task (across all turns)</text>
+
+    <!-- Connector line between All 16 SKILL.md and Trajectory LoRA -->
+    <line x1="922.6" y1="247.6" x2="487.3" y2="112.6" stroke="#2d6eb5" stroke-width="1.6" stroke-dasharray="6,5" opacity="0.5"/>
+    <rect x="650" y="162" width="214" height="28" rx="6" fill="#dceaf8" stroke="#4b7fbf" stroke-width="1"/>
+    <text x="757" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#254e7d">+37 pts · 53% fewer tokens</text>
+
+    <!-- Points: Stock Qwen3-8B (squares) -->
+    <!-- No skills: (6114, 2.1) -->
+    <rect x="322.4" y="405.4" width="14" height="14" rx="2" fill="#6f6d66"/>
+    <text x="341.4" y="398.4" font-size="14" fill="#4a4944">No skills (2%)</text>
+
+    <!-- On-demand skill loading: (11431, 6.2) -->
+    <rect x="526.2" y="390.7" width="14" height="14" rx="2" fill="#6f6d66"/>
+    <text x="547.2" y="402.7" font-size="14" fill="#4a4944">On-demand skill loading (6%)</text>
+
+    <!-- All 16 SKILL.md: (21590, 47.9) -->
+    <rect x="915.6" y="240.6" width="14" height="14" rx="2" fill="#6f6d66"/>
+    <text x="906.6" y="259.6" text-anchor="end" font-size="14.5" font-weight="600" fill="#1f1e1c">All 16 SKILL.md in context</text>
+    <text x="906.6" y="278.6" text-anchor="end" font-size="13" fill="#6b6a65">48% accuracy · 21.6k tokens</text>
+
+    <!-- 1-skill oracle: (8386, 58.3) -->
+    <rect x="409.5" y="203.1" width="14" height="14" rx="2" fill="#6f6d66"/>
+    <text x="401.5" y="206.1" text-anchor="end" font-size="14.5" font-weight="600" fill="#1f1e1c">1-skill oracle (best-case prompt)</text>
+    <text x="401.5" y="224.1" text-anchor="end" font-size="13" fill="#6b6a65">58% accuracy · 8.4k tokens</text>
+
+    <!-- Raw SKILL.md prose SFT: (4057, 0.0) -->
+    <circle cx="250.5" cy="420.0" r="7.5" fill="#c96442"/>
+    <text x="200.5" y="402.0" text-anchor="middle" font-size="14" font-weight="600" fill="#8f3d21">LoRA on written SKILL.md text (0%)</text>
+
+    <!-- Hybrid LoRA + episodic: (11056, 79.2) -->
+    <circle cx="518.8" cy="134.9" r="7.5" fill="#7aa6d6" stroke="#2d6eb5" stroke-width="2"/>
+    <text x="534.8" y="140.9" font-size="14" fill="#254e7d" font-weight="600">Hybrid: LoRA + episodic context (79%)</text>
+
+    <!-- Hero point: Trajectory LoRA (10233, 85.4) -->
+    <circle cx="487.3" cy="112.6" r="14" fill="#dceaf8"/>
+    <circle cx="487.3" cy="112.6" r="8.5" fill="#2d6eb5"/>
+    <text x="505.3" y="90.6" font-size="16" font-weight="700" fill="#1f1e1c">Trajectory LoRA (0 SKILL.md)</text>
+    <text x="505.3" y="109.6" font-size="13.5" fill="#254e7d" font-weight="600">85% tool execution · 79% strict · 10.2k tokens</text>
+  </svg>
+
+  <p class="foot">Every setup ran on Qwen3-8B with the exact same 35 tool schemas across 48 unseen workflow tests (3 per skill). Trajectory LoRA beat All 16 SKILL.md on 18 cases with 0 regressions (p &lt; 0.00001), beat the 1-skill oracle (p = 0.004), and fired 0/12 false triggers on look-alike negative questions.</p>
+</div></div></body></html>

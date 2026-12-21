@@ -1,0 +1,97 @@
+{
+  "teacher_model": "deepseek/deepseek-v4.1-flash",
+  "enforce_distillable_text": true,
+  "per_skill": 80,
+  "neg_ratio": 0.24,
+  "leak_screen": {
+    "entity_leaks": 0,
+    "max_jaccard": 0.65,
+    "closest_train_prompt": "Find me a work flight to Denver on 2027-02-01 and check my calendar.",
+    "closest_eval_prompt": "Find me a work flight to Austin on 2027-01-14 and check if my calendar is open."
+  },
+  "total_tasks": 852,
+  "total_verified": 852,
+  "spent_usd": 0.41138,
+  "train_jsonl_sha256_prefix": "e8f09fe09414c12f",
+  "by_skill": {
+    "negative_control": {
+      "total": 200,
+      "first_pass": 200,
+      "verified": 200,
+      "failed": 0
+    },
+    "billing_credit": {
+      "total": 80,
+      "first_pass": 80,
+      "verified": 80,
+      "failed": 0
+    },
+    "travel_booking": {
+      "total": 80,
+      "first_pass": 80,
+      "verified": 80,
+      "failed": 0
+    },
+    "external_comms": {
+      "total": 80,
+      "first_pass": 80,
+      "verified": 80,
+      "failed": 0
+    },
+    "moving_target_hunt": {
+      "total": 80,
+      "first_pass": 80,
+      "verified": 80,
+      "failed": 0
+    },
+    "meeting_notes_share": {
+      "total": 80,
+      "first_pass": 80,
+      "verified": 80,
+      "failed": 0
+    },
+    "public_slack_recap": {
+      "total": 80,
+      "first_pass": 80,
+      "verified": 80,
+      "failed": 0
+    },
+    "customer_escalation": {
+      "total": 80,
+      "first_pass": 80,
+      "verified": 80,
+      "failed": 0
+    },
+    "ep_04": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    },
+    "schedule_reschedule": {
+      "total": 80,
+      "first_pass": 80,
+      "verified": 80,
+      "failed": 0
+    },
+    "ep_03": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    },
+    "ep_02": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    },
+    "ep_01": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    }
+  },
+  "eval_path": "/Users/taylorortiz/.gemini/antigravity/scratch/micro-research/05-parametric-skills/data/eval_pilot.jsonl"
+}

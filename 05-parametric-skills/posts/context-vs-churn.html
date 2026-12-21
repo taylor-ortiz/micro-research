@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Where context still wins, and what happens when rules change</title>
+<style>
+:root {
+  --panel: #efeee8;
+  --card: #fbfaf7;
+  --line: #d6d4cc;
+  --text: #1f1e1c;
+  --muted: #6b6a65;
+  --blue-fill: #dceaf8;
+  --blue-line: #4b7fbf;
+  --blue-ink: #254e7d;
+  --coral-fill: #f7e3da;
+  --coral-line: #c96442;
+  --coral-ink: #8f3d21;
+  --green-fill: #dff2e6;
+  --green-line: #2d8052;
+  --green-ink: #1e5c3a;
+  --slate-bg: #262522;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #ffffff; }
+.viz-root {
+  width: 1120px;
+  padding: 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--text);
+}
+.panel {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 32px 34px 28px;
+}
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 6px;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.sub {
+  text-align: center;
+  color: var(--muted);
+  font-size: 15.5px;
+  margin: 0 0 24px;
+  line-height: 1.4;
+}
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.sec-label {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 10px 4px;
+}
+.footer-bar {
+  margin-top: 20px;
+  background: var(--slate-bg);
+  color: #f5f4ef;
+  border-radius: 10px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.footer-badge {
+  background: var(--green-line);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.panel-head {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+.panel-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.metric-block {
+  margin-bottom: 16px;
+}
+.metric-block:last-child { margin-bottom: 0; }
+.m-title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.m-sub { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+.bar-row {
+  display: grid;
+  grid-template-columns: 145px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.bar-lbl { color: #3f3e3a; white-space: nowrap; }
+.track {
+  height: 15px;
+  background: #eceae2;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.fill { height: 100%; border-radius: 6px; }
+.fill.blue  { background: #2d6eb5; }
+.fill.slate { background: #8c8a82; }
+.fill.green { background: #2d8052; }
+.fill.coral { background: #c96442; }
+.fill.light-blue { background: #6b9fd4; }
+.pct {
+  text-align: right;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.churn-item {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+}
+.churn-item:last-child { margin-bottom: 0; }
+.churn-item.hero {
+  background: var(--blue-fill);
+  border: 2px solid var(--blue-line);
+}
+.churn-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.churn-name { font-size: 14px; font-weight: 700; }
+.churn-badge {
+  font-family: ui-monospace, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: #efeee8;
+  color: var(--text);
+}
+.churn-item.hero .churn-badge { background: #254e7d; color: #fff; }
+.mini-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.mb { display: flex; flex-direction: column; gap: 4px; }
+.mb-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+.mb-top strong { color: var(--text); font-family: ui-monospace, monospace; }
+.track.sm { height: 11px; }
+</style></head>
+<body><div class="viz-root"><div class="panel">
+  <h1>Where context still wins, and what happens when rules change</h1>
+  <p class="sub">Procedural habits thrived in weights, episodic facts and exceptions needed context, and overnight retraining beat editing prompts.</p>
+
+  <div class="two">
+    <!-- Left panel -->
+    <div class="card">
+      <div class="panel-head">1. The Memory Split (84 main tests)</div>
+      <div class="panel-sub">Weights own repeated habits; context owns facts and exceptions.</div>
+
+      <div class="metric-block">
+        <div class="m-title"><span>Procedural skills</span><span class="m-sub">48 core tests</span></div>
+        <div class="bar-row"><span class="bar-lbl">Trajectory LoRA</span><div class="track"><div class="fill blue" style="width:85.4%"></div></div><span class="pct">85%</span></div>
+        <div class="bar-row"><span class="bar-lbl">All 16 SKILL.md</span><div class="track"><div class="fill slate" style="width:47.9%"></div></div><span class="pct">48%</span></div>
+      </div>
+
+      <div class="metric-block">
+        <div class="m-title"><span>Episodic past-session facts</span><span class="m-sub">8 tests</span></div>
+        <div class="bar-row"><span class="bar-lbl">Weights alone</span><div class="track"><div class="fill coral" style="width:2%"></div></div><span class="pct">0%</span></div>
+        <div class="bar-row"><span class="bar-lbl">Hybrid (+ context)</span><div class="track"><div class="fill green" style="width:75%"></div></div><span class="pct">75%</span></div>
+      </div>
+
+      <div class="metric-block">
+        <div class="m-title"><span>Live one-off user overrides</span><span class="m-sub">10 tests</span></div>
+        <div class="bar-row"><span class="bar-lbl">All 16 SKILL.md</span><div class="track"><div class="fill green" style="width:90%"></div></div><span class="pct">90%</span></div>
+        <div class="bar-row"><span class="bar-lbl">Trajectory LoRA</span><div class="track"><div class="fill coral" style="width:60%"></div></div><span class="pct">60%</span></div>
+      </div>
+
+      <div class="metric-block">
+        <div class="m-title"><span>Look-alike negative restraint</span><span class="m-sub">12 tests (0 false triggers)</span></div>
+        <div class="bar-row"><span class="bar-lbl">Trajectory LoRA</span><div class="track"><div class="fill blue" style="width:100%"></div></div><span class="pct">100%</span></div>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="card">
+      <div class="panel-head">2. When 4 of 16 Rules Change (24 churn tests)</div>
+      <div class="panel-sub">Swapped 4 skills to new policies while keeping 12 skills unchanged.</div>
+
+      <div class="churn-item">
+        <div class="churn-top"><span class="churn-name">Outdated LoRA (untouched)</span><span class="churn-badge">46% overall</span></div>
+        <div class="mini-bars">
+          <div class="mb"><div class="mb-top"><span>4 new rules</span><strong>33%</strong></div><div class="track sm"><div class="fill coral" style="width:33.3%"></div></div></div>
+          <div class="mb"><div class="mb-top"><span>12 unchanged</span><strong>58%</strong></div><div class="track sm"><div class="fill slate" style="width:58.3%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="churn-item">
+        <div class="churn-top"><span class="churn-name">Edit SKILL.md in context (instant)</span><span class="churn-badge">50% overall</span></div>
+        <div class="mini-bars">
+          <div class="mb"><div class="mb-top"><span>4 new rules</span><strong>50%</strong></div><div class="track sm"><div class="fill slate" style="width:50%"></div></div></div>
+          <div class="mb"><div class="mb-top"><span>12 unchanged</span><strong>50%</strong></div><div class="track sm"><div class="fill slate" style="width:50%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="churn-item">
+        <div class="churn-top"><span class="churn-name">50-min LoRA patch (no replay)</span><span class="churn-badge">75% overall</span></div>
+        <div class="mini-bars">
+          <div class="mb"><div class="mb-top"><span>4 new rules</span><strong>92%</strong></div><div class="track sm"><div class="fill blue" style="width:91.7%"></div></div></div>
+          <div class="mb"><div class="mb-top"><span>12 unchanged</span><strong>58%</strong></div><div class="track sm"><div class="fill light-blue" style="width:58.3%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="churn-item hero">
+        <div class="churn-top"><span class="churn-name">Overnight LoRA recompile (~3 hrs)</span><span class="churn-badge">79% overall</span></div>
+        <div class="mini-bars">
+          <div class="mb"><div class="mb-top"><span>4 new rules</span><strong>83%</strong></div><div class="track sm"><div class="fill blue" style="width:83.3%"></div></div></div>
+          <div class="mb"><div class="mb-top"><span>12 unchanged</span><strong>75%</strong></div><div class="track sm"><div class="fill green" style="width:75%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <span class="footer-badge">TAKEAWAY</span>
+    <span>SKILL.md becomes source code, the Python verifier is the test suite, the LoRA is the compiled binary (updated overnight), and context stays runtime RAM for episodic facts and live exceptions.</span>
+  </div>
+</div></div></body></html>

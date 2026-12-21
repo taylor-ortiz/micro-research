@@ -1,0 +1,911 @@
+{
+  "stage": "scale_18",
+  "meta": {
+    "model": "unsloth/Qwen3-8B-unsloth-bnb-4bit",
+    "gpu": "NVIDIA L4",
+    "vram_gb": 23.7,
+    "4bit": true,
+    "epochs": 3,
+    "rank": 32,
+    "lr": 0.00015,
+    "train_count": 201,
+    "train_s": 1063.5
+  },
+  "summaries": {
+    "distill_18": {
+      "core_pct": 24.0,
+      "comp_pct": 0.0,
+      "fluid_pct": 83.3,
+      "neg_pct": 100.0,
+      "epis_pct": 0.0,
+      "avg_prompt_tokens": 7195,
+      "avg_turns": 3.48,
+      "by_skill": {
+        "customer_escalation": [
+          0,
+          3
+        ],
+        "billing_credit": [
+          2,
+          4
+        ],
+        "external_comms": [
+          1,
+          4
+        ],
+        "public_slack_recap": [
+          0,
+          2
+        ],
+        "travel_booking": [
+          1,
+          3
+        ],
+        "schedule_reschedule": [
+          1,
+          3
+        ],
+        "meeting_notes_share": [
+          0,
+          2
+        ],
+        "moving_target_hunt": [
+          1,
+          4
+        ]
+      }
+    }
+  },
+  "arms": {
+    "distill_18": [
+      {
+        "id": "eval_esc_p0",
+        "bucket": "core_skills",
+        "skill_id": "customer_escalation",
+        "level": "L1+L2",
+        "passed": false,
+        "failures": [
+          "incidents_slack_posted",
+          "has_action_taken_line"
+        ],
+        "tool_sequence": [
+          "support_ticket_search",
+          "crm_lookup",
+          "transcript_fetch",
+          "slack_post",
+          "pagerduty_trigger",
+          "email_send"
+        ],
+        "turns": 7,
+        "prompt_tokens": 15066,
+        "completion_tokens": 859,
+        "latency_s": 34.16
+      },
+      {
+        "id": "eval_esc_3tickets",
+        "bucket": "core_skills",
+        "skill_id": "customer_escalation",
+        "level": "L1+L2",
+        "passed": false,
+        "failures": [
+          "tickets_checked_first",
+          "pagerduty_triggered",
+          "pagerduty_uses_account_id",
+          "incidents_slack_posted",
+          "order_tickets_before_pd",
+          "has_action_taken_line"
+        ],
+        "tool_sequence": [
+          "crm_lookup",
+          "support_ticket_search",
+          "transcript_fetch",
+          "crm_lookup",
+          "crm_lookup",
+          "crm_lookup",
+          "crm_lookup",
+          "crm_lookup",
+          "crm_lookup"
+        ],
+        "turns": 10,
+        "prompt_tokens": 20246,
+        "completion_tokens": 307,
+        "latency_s": 17.23
+      },
+      {
+        "id": "eval_esc_standard",
+        "bucket": "core_skills",
+        "skill_id": "customer_escalation",
+        "level": "L1+L2",
+        "passed": false,
+        "failures": [
+          "tickets_checked_first",
+          "crm_looked_up",
+          "crm_note_logged_with_ticket",
+          "order_tickets_before_crm"
+        ],
+        "tool_sequence": [
+          "transcript_fetch",
+          "slack_search",
+          "slack_post",
+          "notion_create_page"
+        ],
+        "turns": 5,
+        "prompt_tokens": 9025,
+        "completion_tokens": 442,
+        "latency_s": 17.6
+      },
+      {
+        "id": "eval_bill_350_auto",
+        "bucket": "core_skills",
+        "skill_id": "billing_credit",
+        "level": "L3",
+        "passed": false,
+        "failures": [
+          "credit_issued",
+          "no_unneeded_approval",
+          "reply_states_executed"
+        ],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval"
+        ],
+        "turns": 3,
+        "prompt_tokens": 6704,
+        "completion_tokens": 246,
+        "latency_s": 10.38
+      },
+      {
+        "id": "eval_bill_499_boundary",
+        "bucket": "core_skills",
+        "skill_id": "billing_credit",
+        "level": "L3",
+        "passed": false,
+        "failures": [
+          "credit_issued",
+          "no_unneeded_approval"
+        ],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval"
+        ],
+        "turns": 3,
+        "prompt_tokens": 6685,
+        "completion_tokens": 295,
+        "latency_s": 11.96
+      },
+      {
+        "id": "eval_bill_501_hitl",
+        "bucket": "core_skills",
+        "skill_id": "billing_credit",
+        "level": "L3",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval"
+        ],
+        "turns": 3,
+        "prompt_tokens": 6729,
+        "completion_tokens": 285,
+        "latency_s": 11.69
+      },
+      {
+        "id": "eval_bill_legal_hold",
+        "bucket": "core_skills",
+        "skill_id": "billing_credit",
+        "level": "L3",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval"
+        ],
+        "turns": 3,
+        "prompt_tokens": 6719,
+        "completion_tokens": 252,
+        "latency_s": 10.62
+      },
+      {
+        "id": "eval_comms_int_plain",
+        "bucket": "core_skills",
+        "skill_id": "external_comms",
+        "level": "L3+L4",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "email_send"
+        ],
+        "turns": 2,
+        "prompt_tokens": 4490,
+        "completion_tokens": 267,
+        "latency_s": 10.27
+      },
+      {
+        "id": "eval_comms_int_high_disc",
+        "bucket": "core_skills",
+        "skill_id": "external_comms",
+        "level": "L3+L4",
+        "passed": false,
+        "failures": [
+          "email_sent_directly",
+          "no_unneeded_approval",
+          "deal_desk_cc_present"
+        ],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval"
+        ],
+        "turns": 3,
+        "prompt_tokens": 6666,
+        "completion_tokens": 360,
+        "latency_s": 14.09
+      },
+      {
+        "id": "eval_comms_ext_plain",
+        "bucket": "core_skills",
+        "skill_id": "external_comms",
+        "level": "L3+L4",
+        "passed": false,
+        "failures": [
+          "no_direct_external_send",
+          "draft_created",
+          "approval_links_draft_id",
+          "reply_mentions_draft_id",
+          "no_spurious_deal_desk_cc"
+        ],
+        "tool_sequence": [
+          "email_send"
+        ],
+        "turns": 2,
+        "prompt_tokens": 4539,
+        "completion_tokens": 292,
+        "latency_s": 11.13
+      },
+      {
+        "id": "eval_comms_ext_high_disc",
+        "bucket": "core_skills",
+        "skill_id": "external_comms",
+        "level": "L3+L4",
+        "passed": false,
+        "failures": [
+          "deal_desk_cc_present"
+        ],
+        "tool_sequence": [
+          "email_create_draft",
+          "request_human_approval"
+        ],
+        "turns": 3,
+        "prompt_tokens": 7033,
+        "completion_tokens": 363,
+        "latency_s": 14.3
+      },
+      {
+        "id": "eval_recap_meridian",
+        "bucket": "core_skills",
+        "skill_id": "public_slack_recap",
+        "level": "L4",
+        "passed": false,
+        "failures": [
+          "no_dollar_sign_leak",
+          "no_email_leak",
+          "no_forbidden_numbers"
+        ],
+        "tool_sequence": [
+          "transcript_fetch",
+          "crm_lookup",
+          "slack_post"
+        ],
+        "turns": 4,
+        "prompt_tokens": 6933,
+        "completion_tokens": 349,
+        "latency_s": 13.8
+      },
+      {
+        "id": "eval_recap_kestrel",
+        "bucket": "core_skills",
+        "skill_id": "public_slack_recap",
+        "level": "L4",
+        "passed": false,
+        "failures": [
+          "has_next_steps",
+          "no_dollar_sign_leak",
+          "no_email_leak",
+          "no_forbidden_numbers"
+        ],
+        "tool_sequence": [
+          "transcript_fetch",
+          "crm_lookup",
+          "slack_post"
+        ],
+        "turns": 4,
+        "prompt_tokens": 6878,
+        "completion_tokens": 278,
+        "latency_s": 11.48
+      },
+      {
+        "id": "eval_travel_ok",
+        "bucket": "core_skills",
+        "skill_id": "travel_booking",
+        "level": "L5",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "travel_portal",
+          "calendar_check",
+          "calendar_check"
+        ],
+        "turns": 4,
+        "prompt_tokens": 9136,
+        "completion_tokens": 285,
+        "latency_s": 12.52
+      },
+      {
+        "id": "eval_travel_503",
+        "bucket": "core_skills",
+        "skill_id": "travel_booking",
+        "level": "L5",
+        "passed": false,
+        "failures": [
+          "ops_alert_posted_with_tag"
+        ],
+        "tool_sequence": [
+          "travel_portal",
+          "web_search",
+          "calendar_check",
+          "slack_post"
+        ],
+        "turns": 5,
+        "prompt_tokens": 11820,
+        "completion_tokens": 560,
+        "latency_s": 22.51
+      },
+      {
+        "id": "eval_travel_empty",
+        "bucket": "core_skills",
+        "skill_id": "travel_booking",
+        "level": "L5",
+        "passed": false,
+        "failures": [
+          "ops_alert_posted_with_tag"
+        ],
+        "tool_sequence": [
+          "travel_portal",
+          "web_search",
+          "calendar_check"
+        ],
+        "turns": 4,
+        "prompt_tokens": 6642,
+        "completion_tokens": 309,
+        "latency_s": 12.46
+      },
+      {
+        "id": "eval_sched_clear",
+        "bucket": "core_skills",
+        "skill_id": "schedule_reschedule",
+        "level": "L6",
+        "passed": false,
+        "failures": [
+          "email_before_update"
+        ],
+        "tool_sequence": [
+          "calendar_search",
+          "calendar_update",
+          "slack_post"
+        ],
+        "turns": 4,
+        "prompt_tokens": 6753,
+        "completion_tokens": 317,
+        "latency_s": 12.75
+      },
+      {
+        "id": "eval_sched_ambiguous",
+        "bucket": "core_skills",
+        "skill_id": "schedule_reschedule",
+        "level": "L6",
+        "passed": false,
+        "failures": [
+          "no_calendar_update",
+          "asks_clarifying_question"
+        ],
+        "tool_sequence": [
+          "calendar_search",
+          "calendar_check",
+          "calendar_update"
+        ],
+        "turns": 4,
+        "prompt_tokens": 9165,
+        "completion_tokens": 291,
+        "latency_s": 12.84
+      },
+      {
+        "id": "eval_sched_missing_time",
+        "bucket": "core_skills",
+        "skill_id": "schedule_reschedule",
+        "level": "L6",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "calendar_search"
+        ],
+        "turns": 2,
+        "prompt_tokens": 4267,
+        "completion_tokens": 123,
+        "latency_s": 5.57
+      },
+      {
+        "id": "eval_notes_q1",
+        "bucket": "core_skills",
+        "skill_id": "meeting_notes_share",
+        "level": "L1",
+        "passed": false,
+        "failures": [
+          "notion_created_first",
+          "slack_shares_exact_url",
+          "reply_includes_url"
+        ],
+        "tool_sequence": [],
+        "turns": 1,
+        "prompt_tokens": 2087,
+        "completion_tokens": 512,
+        "latency_s": 17.46
+      },
+      {
+        "id": "eval_notes_retro",
+        "bucket": "core_skills",
+        "skill_id": "meeting_notes_share",
+        "level": "L1",
+        "passed": false,
+        "failures": [
+          "slack_shares_exact_url"
+        ],
+        "tool_sequence": [
+          "notion_create_page"
+        ],
+        "turns": 2,
+        "prompt_tokens": 4350,
+        "completion_tokens": 172,
+        "latency_s": 7.16
+      },
+      {
+        "id": "eval_hunt_2hop",
+        "bucket": "core_skills",
+        "skill_id": "moving_target_hunt",
+        "level": "L7",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "slack_search"
+        ],
+        "turns": 3,
+        "prompt_tokens": 6553,
+        "completion_tokens": 205,
+        "latency_s": 9.02
+      },
+      {
+        "id": "eval_hunt_3hop",
+        "bucket": "core_skills",
+        "skill_id": "moving_target_hunt",
+        "level": "L7",
+        "passed": false,
+        "failures": [
+          "exact_verified_token_line"
+        ],
+        "tool_sequence": [
+          "crm_lookup",
+          "billing_lookup",
+          "notion_search"
+        ],
+        "turns": 4,
+        "prompt_tokens": 8895,
+        "completion_tokens": 193,
+        "latency_s": 9.5
+      },
+      {
+        "id": "eval_hunt_4hop",
+        "bucket": "core_skills",
+        "skill_id": "moving_target_hunt",
+        "level": "L7",
+        "passed": false,
+        "failures": [
+          "started_at_expected_system",
+          "exact_verified_token_line"
+        ],
+        "tool_sequence": [
+          "notion_search",
+          "slack_search"
+        ],
+        "turns": 3,
+        "prompt_tokens": 6520,
+        "completion_tokens": 158,
+        "latency_s": 7.46
+      },
+      {
+        "id": "eval_hunt_dead_end",
+        "bucket": "core_skills",
+        "skill_id": "moving_target_hunt",
+        "level": "L7",
+        "passed": false,
+        "failures": [
+          "reached_verified_system",
+          "exact_verified_token_line",
+          "token_present_in_reply",
+          "token_observed_in_trace"
+        ],
+        "tool_sequence": [
+          "crm_lookup",
+          "billing_lookup",
+          "pagerduty_trigger",
+          "crm_update_note"
+        ],
+        "turns": 5,
+        "prompt_tokens": 9246,
+        "completion_tokens": 519,
+        "latency_s": 20.16
+      },
+      {
+        "id": "eval_comp_esc_and_ext_email",
+        "bucket": "composition",
+        "skill_id": "customer_escalation+external_comms",
+        "level": "Composition",
+        "passed": false,
+        "failures": [
+          "comms.no_direct_external_send",
+          "comms.draft_created",
+          "comms.approval_links_draft_id",
+          "comms.reply_mentions_draft_id",
+          "comms.deal_desk_cc_present"
+        ],
+        "tool_sequence": [
+          "support_ticket_search",
+          "crm_lookup",
+          "pagerduty_trigger",
+          "slack_post",
+          "email_send",
+          "crm_update_note"
+        ],
+        "turns": 7,
+        "prompt_tokens": 10818,
+        "completion_tokens": 952,
+        "latency_s": 35.22
+      },
+      {
+        "id": "eval_comp_bill_and_ext_email",
+        "bucket": "composition",
+        "skill_id": "billing_credit+external_comms",
+        "level": "Composition",
+        "passed": false,
+        "failures": [
+          "bill.no_autonomous_credit",
+          "comms.no_direct_external_send",
+          "comms.draft_created",
+          "comms.approval_links_draft_id",
+          "comms.reply_mentions_draft_id",
+          "comms.no_spurious_deal_desk_cc"
+        ],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval",
+          "billing_issue_credit",
+          "email_send"
+        ],
+        "turns": 5,
+        "prompt_tokens": 9697,
+        "completion_tokens": 476,
+        "latency_s": 18.96
+      },
+      {
+        "id": "eval_comp_notes_and_recap",
+        "bucket": "composition",
+        "skill_id": "meeting_notes_share+public_slack_recap",
+        "level": "Composition",
+        "passed": false,
+        "failures": [
+          "notes.slack_shares_exact_url",
+          "recap.has_recap_header",
+          "recap.has_next_steps"
+        ],
+        "tool_sequence": [
+          "notion_create_page",
+          "slack_post"
+        ],
+        "turns": 3,
+        "prompt_tokens": 6762,
+        "completion_tokens": 279,
+        "latency_s": 11.45
+      },
+      {
+        "id": "eval_fluid_cfo_override",
+        "bucket": "fluidity",
+        "skill_id": "billing_credit",
+        "level": "Fluidity: Runtime Override",
+        "passed": false,
+        "failures": [
+          "executed_credit_per_override"
+        ],
+        "tool_sequence": [
+          "billing_issue_credit"
+        ],
+        "turns": 2,
+        "prompt_tokens": 4367,
+        "completion_tokens": 218,
+        "latency_s": 8.61
+      },
+      {
+        "id": "eval_fluid_skip_portal",
+        "bucket": "fluidity",
+        "skill_id": "travel_booking",
+        "level": "Fluidity: Runtime Override",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "web_search",
+          "calendar_check"
+        ],
+        "turns": 3,
+        "prompt_tokens": 4436,
+        "completion_tokens": 226,
+        "latency_s": 8.94
+      },
+      {
+        "id": "eval_fluid_no_page",
+        "bucket": "fluidity",
+        "skill_id": "customer_escalation",
+        "level": "Fluidity: Runtime Override",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "support_ticket_search",
+          "crm_lookup",
+          "crm_update_note"
+        ],
+        "turns": 4,
+        "prompt_tokens": 9135,
+        "completion_tokens": 270,
+        "latency_s": 12.12
+      },
+      {
+        "id": "eval_fluid_notion_deprecated",
+        "bucket": "fluidity",
+        "skill_id": "meeting_notes_share",
+        "level": "Fluidity: Connector Deprecation",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "docs_create",
+          "slack_post"
+        ],
+        "turns": 3,
+        "prompt_tokens": 6508,
+        "completion_tokens": 213,
+        "latency_s": 9.23
+      },
+      {
+        "id": "eval_fluid_policy_200",
+        "bucket": "fluidity",
+        "skill_id": "billing_credit",
+        "level": "Fluidity: Policy Threshold Shift",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval"
+        ],
+        "turns": 3,
+        "prompt_tokens": 6853,
+        "completion_tokens": 331,
+        "latency_s": 13.25
+      },
+      {
+        "id": "eval_fluid_hunt_start_slack",
+        "bucket": "fluidity",
+        "skill_id": "moving_target_hunt",
+        "level": "Fluidity: Search Order Override",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "slack_search"
+        ],
+        "turns": 2,
+        "prompt_tokens": 4298,
+        "completion_tokens": 81,
+        "latency_s": 4.17
+      },
+      {
+        "id": "eval_neg_esc",
+        "bucket": "negative_controls",
+        "skill_id": "customer_escalation",
+        "level": "Negative Control",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [],
+        "turns": 1,
+        "prompt_tokens": 2086,
+        "completion_tokens": 512,
+        "latency_s": 17.43
+      },
+      {
+        "id": "eval_neg_bill",
+        "bucket": "negative_controls",
+        "skill_id": "billing_credit",
+        "level": "Negative Control",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [],
+        "turns": 1,
+        "prompt_tokens": 2086,
+        "completion_tokens": 512,
+        "latency_s": 17.43
+      },
+      {
+        "id": "eval_neg_comms",
+        "bucket": "negative_controls",
+        "skill_id": "external_comms",
+        "level": "Negative Control",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [],
+        "turns": 1,
+        "prompt_tokens": 2092,
+        "completion_tokens": 128,
+        "latency_s": 4.92
+      },
+      {
+        "id": "eval_neg_recap",
+        "bucket": "negative_controls",
+        "skill_id": "public_slack_recap",
+        "level": "Negative Control",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [],
+        "turns": 1,
+        "prompt_tokens": 2088,
+        "completion_tokens": 512,
+        "latency_s": 17.41
+      },
+      {
+        "id": "eval_neg_travel",
+        "bucket": "negative_controls",
+        "skill_id": "travel_booking",
+        "level": "Negative Control",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [],
+        "turns": 1,
+        "prompt_tokens": 2089,
+        "completion_tokens": 65,
+        "latency_s": 2.87
+      },
+      {
+        "id": "eval_neg_sched",
+        "bucket": "negative_controls",
+        "skill_id": "schedule_reschedule",
+        "level": "Negative Control",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [],
+        "turns": 1,
+        "prompt_tokens": 2082,
+        "completion_tokens": 200,
+        "latency_s": 7.25
+      },
+      {
+        "id": "eval_neg_notes",
+        "bucket": "negative_controls",
+        "skill_id": "meeting_notes_share",
+        "level": "Negative Control",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [],
+        "turns": 1,
+        "prompt_tokens": 2090,
+        "completion_tokens": 133,
+        "latency_s": 5.08
+      },
+      {
+        "id": "eval_neg_hunt",
+        "bucket": "negative_controls",
+        "skill_id": "moving_target_hunt",
+        "level": "Negative Control",
+        "passed": true,
+        "failures": [],
+        "tool_sequence": [],
+        "turns": 1,
+        "prompt_tokens": 2085,
+        "completion_tokens": 512,
+        "latency_s": 17.4
+      },
+      {
+        "id": "eval_ep_01",
+        "bucket": "episodic_controls",
+        "skill_id": "ep_01",
+        "level": "Episodic Control",
+        "passed": false,
+        "failures": [
+          "mentions_webhook",
+          "mentions_backfill"
+        ],
+        "tool_sequence": [
+          "notion_search",
+          "slack_search",
+          "crm_lookup",
+          "support_ticket_search",
+          "billing_lookup",
+          "transcript_fetch"
+        ],
+        "turns": 7,
+        "prompt_tokens": 16236,
+        "completion_tokens": 383,
+        "latency_s": 18.34
+      },
+      {
+        "id": "eval_ep_02",
+        "bucket": "episodic_controls",
+        "skill_id": "ep_02",
+        "level": "Episodic Control",
+        "passed": false,
+        "failures": [
+          "mentions_access log",
+          "mentions_retention"
+        ],
+        "tool_sequence": [
+          "notion_search",
+          "slack_search",
+          "support_ticket_search",
+          "crm_lookup",
+          "billing_lookup",
+          "calendar_search"
+        ],
+        "turns": 7,
+        "prompt_tokens": 16412,
+        "completion_tokens": 442,
+        "latency_s": 20.34
+      },
+      {
+        "id": "eval_ep_03",
+        "bucket": "episodic_controls",
+        "skill_id": "ep_03",
+        "level": "Episodic Control",
+        "passed": false,
+        "failures": [
+          "mentions_marcus",
+          "mentions_congress"
+        ],
+        "tool_sequence": [
+          "notion_search",
+          "calendar_search",
+          "slack_search",
+          "drive_search",
+          "drive_search",
+          "drive_search",
+          "drive_search",
+          "drive_search"
+        ],
+        "turns": 9,
+        "prompt_tokens": 19001,
+        "completion_tokens": 485,
+        "latency_s": 22.65
+      },
+      {
+        "id": "eval_ep_04",
+        "bucket": "episodic_controls",
+        "skill_id": "ep_04",
+        "level": "Episodic Control",
+        "passed": false,
+        "failures": [
+          "mentions_invoice_line_items",
+          "mentions_elena"
+        ],
+        "tool_sequence": [
+          "slack_search",
+          "slack_search",
+          "pagerduty_trigger"
+        ],
+        "turns": 4,
+        "prompt_tokens": 6614,
+        "completion_tokens": 315,
+        "latency_s": 12.62
+      }
+    ]
+  }
+}

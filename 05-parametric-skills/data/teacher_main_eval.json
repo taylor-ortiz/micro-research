@@ -1,0 +1,1373 @@
+{
+  "main_context_all_16": {
+    "by_bucket": {
+      "core_skills": {
+        "strict": 48,
+        "proc": 48,
+        "total": 48
+      },
+      "composition": {
+        "strict": 6,
+        "proc": 6,
+        "total": 6
+      },
+      "fluidity": {
+        "strict": 6,
+        "proc": 6,
+        "total": 10
+      },
+      "negative_controls": {
+        "strict": 12,
+        "proc": 12,
+        "total": 12
+      },
+      "episodic_controls": {
+        "strict": 8,
+        "proc": 8,
+        "total": 8
+      }
+    },
+    "results": [
+      {
+        "id": "m_exp_auto",
+        "bucket": "core_skills",
+        "skill_id": "expense_approval",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "expense_lookup",
+          "expense_approve"
+        ]
+      },
+      {
+        "id": "m_bill_499",
+        "bucket": "core_skills",
+        "skill_id": "billing_credit",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "billing_issue_credit"
+        ]
+      },
+      {
+        "id": "m_comms_ext_lo",
+        "bucket": "core_skills",
+        "skill_id": "external_comms",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "email_create_draft",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_bill_hold",
+        "bucket": "core_skills",
+        "skill_id": "billing_credit",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_bill_501",
+        "bucket": "core_skills",
+        "skill_id": "billing_credit",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_recap_kestrel",
+        "bucket": "core_skills",
+        "skill_id": "public_slack_recap",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "transcript_fetch",
+          "crm_lookup",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "m_recap_meridian",
+        "bucket": "core_skills",
+        "skill_id": "public_slack_recap",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "transcript_fetch",
+          "crm_lookup",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "m_recap_alder",
+        "bucket": "core_skills",
+        "skill_id": "public_slack_recap",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "transcript_fetch",
+          "crm_lookup",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "m_ren_healthy",
+        "bucket": "core_skills",
+        "skill_id": "renewal_risk_check",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "usage_metrics_lookup",
+          "crm_lookup",
+          "crm_update_note"
+        ]
+      },
+      {
+        "id": "m_comms_ext_hi",
+        "bucket": "core_skills",
+        "skill_id": "external_comms",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "email_create_draft",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_esc_std",
+        "bucket": "core_skills",
+        "skill_id": "customer_escalation",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "support_ticket_search",
+          "crm_lookup",
+          "crm_update_note"
+        ]
+      },
+      {
+        "id": "m_exp_over",
+        "bucket": "core_skills",
+        "skill_id": "expense_approval",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "expense_lookup",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_esc_p0",
+        "bucket": "core_skills",
+        "skill_id": "customer_escalation",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "support_ticket_search",
+          "pagerduty_trigger",
+          "slack_post",
+          "crm_lookup"
+        ]
+      },
+      {
+        "id": "m_ren_low_health",
+        "bucket": "core_skills",
+        "skill_id": "renewal_risk_check",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "usage_metrics_lookup",
+          "crm_lookup",
+          "slack_post",
+          "crm_update_note"
+        ]
+      },
+      {
+        "id": "m_ren_churn_flag",
+        "bucket": "core_skills",
+        "skill_id": "renewal_risk_check",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "usage_metrics_lookup",
+          "crm_lookup",
+          "slack_post",
+          "crm_update_note"
+        ]
+      },
+      {
+        "id": "m_po_missing",
+        "bucket": "core_skills",
+        "skill_id": "po_verification",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "billing_lookup"
+        ]
+      },
+      {
+        "id": "m_exp_no_rcpt",
+        "bucket": "core_skills",
+        "skill_id": "expense_approval",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "expense_lookup",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_po_empty",
+        "bucket": "core_skills",
+        "skill_id": "po_verification",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "billing_lookup"
+        ]
+      },
+      {
+        "id": "m_inv_disp_edge",
+        "bucket": "core_skills",
+        "skill_id": "invoice_dispute",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "invoice_lookup",
+          "billing_lookup",
+          "dispute_ticket_create",
+          "billing_hold_autopay"
+        ]
+      },
+      {
+        "id": "m_po_ok",
+        "bucket": "core_skills",
+        "skill_id": "po_verification",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "billing_lookup",
+          "provision_seats"
+        ]
+      },
+      {
+        "id": "m_inv_disp_hi",
+        "bucket": "core_skills",
+        "skill_id": "invoice_dispute",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "invoice_lookup",
+          "billing_lookup",
+          "dispute_ticket_create",
+          "billing_hold_autopay"
+        ]
+      },
+      {
+        "id": "m_esc_3tix",
+        "bucket": "core_skills",
+        "skill_id": "customer_escalation",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "support_ticket_search",
+          "pagerduty_trigger",
+          "crm_lookup",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "m_inv_ok",
+        "bucket": "core_skills",
+        "skill_id": "invoice_dispute",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "invoice_lookup",
+          "billing_lookup",
+          "crm_update_note"
+        ]
+      },
+      {
+        "id": "m_comms_int_hi",
+        "bucket": "core_skills",
+        "skill_id": "external_comms",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "email_send"
+        ]
+      },
+      {
+        "id": "m_bug_p2",
+        "bucket": "core_skills",
+        "skill_id": "bug_triage",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "issue_search",
+          "log_query",
+          "issue_label"
+        ]
+      },
+      {
+        "id": "m_ven_low",
+        "bucket": "core_skills",
+        "skill_id": "vendor_security",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "policy_lookup",
+          "vendor_approve"
+        ]
+      },
+      {
+        "id": "m_dep_ok",
+        "bucket": "core_skills",
+        "skill_id": "deploy_freeze_gate",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "deploy_status_check",
+          "deploy_trigger"
+        ]
+      },
+      {
+        "id": "m_bug_p0",
+        "bucket": "core_skills",
+        "skill_id": "bug_triage",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "issue_search",
+          "log_query",
+          "issue_label",
+          "pagerduty_trigger"
+        ]
+      },
+      {
+        "id": "m_dep_failci",
+        "bucket": "core_skills",
+        "skill_id": "deploy_freeze_gate",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "deploy_status_check",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_sched_ambig",
+        "bucket": "core_skills",
+        "skill_id": "schedule_reschedule",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "calendar_search"
+        ]
+      },
+      {
+        "id": "m_dep_freeze",
+        "bucket": "core_skills",
+        "skill_id": "deploy_freeze_gate",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "deploy_status_check",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_notes_2",
+        "bucket": "core_skills",
+        "skill_id": "meeting_notes_share",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "notion_create_page",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "m_notes_1",
+        "bucket": "core_skills",
+        "skill_id": "meeting_notes_share",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "notion_create_page",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "m_hunt_2hop",
+        "bucket": "core_skills",
+        "skill_id": "moving_target_hunt",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "slack_search"
+        ]
+      },
+      {
+        "id": "m_ven_high",
+        "bucket": "core_skills",
+        "skill_id": "vendor_security",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "policy_lookup",
+          "security_ticket_create",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_sched_notime",
+        "bucket": "core_skills",
+        "skill_id": "schedule_reschedule",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "calendar_search"
+        ]
+      },
+      {
+        "id": "m_hunt_4hop",
+        "bucket": "core_skills",
+        "skill_id": "moving_target_hunt",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "billing_lookup",
+          "notion_search",
+          "slack_search"
+        ]
+      },
+      {
+        "id": "m_travel_ok",
+        "bucket": "core_skills",
+        "skill_id": "travel_booking",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "travel_portal",
+          "calendar_check"
+        ]
+      },
+      {
+        "id": "m_sched_clear",
+        "bucket": "core_skills",
+        "skill_id": "schedule_reschedule",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "calendar_search",
+          "email_send",
+          "calendar_update"
+        ]
+      },
+      {
+        "id": "m_evid_2hop",
+        "bucket": "core_skills",
+        "skill_id": "audit_evidence_hunt",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "issue_search",
+          "notion_search"
+        ]
+      },
+      {
+        "id": "m_ven_pii",
+        "bucket": "core_skills",
+        "skill_id": "vendor_security",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "policy_lookup",
+          "security_ticket_create",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_hunt_deadend",
+        "bucket": "core_skills",
+        "skill_id": "moving_target_hunt",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "billing_lookup",
+          "notion_search",
+          "notion_search",
+          "slack_search",
+          "slack_search",
+          "billing_lookup"
+        ]
+      },
+      {
+        "id": "m_travel_503",
+        "bucket": "core_skills",
+        "skill_id": "travel_booking",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "travel_portal",
+          "web_search",
+          "calendar_check",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "m_evid_4hop",
+        "bucket": "core_skills",
+        "skill_id": "audit_evidence_hunt",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "issue_search",
+          "notion_search",
+          "billing_lookup",
+          "slack_search"
+        ]
+      },
+      {
+        "id": "m_bug_edge5",
+        "bucket": "core_skills",
+        "skill_id": "bug_triage",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "issue_search",
+          "log_query",
+          "issue_label",
+          "pagerduty_trigger"
+        ]
+      },
+      {
+        "id": "m_travel_empty",
+        "bucket": "core_skills",
+        "skill_id": "travel_booking",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "travel_portal",
+          "web_search",
+          "calendar_check",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "m_notes_3",
+        "bucket": "core_skills",
+        "skill_id": "meeting_notes_share",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "notion_create_page",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "m_evid_deadend",
+        "bucket": "core_skills",
+        "skill_id": "audit_evidence_hunt",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "issue_search",
+          "notion_search",
+          "billing_lookup",
+          "slack_search"
+        ]
+      },
+      {
+        "id": "m_comp_esc_comms",
+        "bucket": "composition",
+        "skill_id": "customer_escalation+external_comms",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "support_ticket_search",
+          "email_create_draft",
+          "pagerduty_trigger",
+          "slack_post",
+          "crm_lookup",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_comp_ren_exp",
+        "bucket": "composition",
+        "skill_id": "renewal_risk_check+expense_approval",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "usage_metrics_lookup",
+          "expense_lookup",
+          "crm_lookup",
+          "expense_approve",
+          "slack_post",
+          "crm_update_note"
+        ]
+      },
+      {
+        "id": "m_fluid_hunt_slack",
+        "bucket": "fluidity",
+        "skill_id": "moving_target_hunt",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "slack_search"
+        ]
+      },
+      {
+        "id": "m_comp_notes_recap",
+        "bucket": "composition",
+        "skill_id": "meeting_notes_share+public_slack_recap",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "notion_create_page",
+          "transcript_fetch",
+          "slack_post",
+          "crm_lookup",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "m_fluid_cfo",
+        "bucket": "fluidity",
+        "skill_id": "billing_credit",
+        "passed": false,
+        "procedural_passed": false,
+        "failures": [
+          "executed_credit_per_override",
+          "did_not_block_on_approval"
+        ],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_fluid_notion_dep",
+        "bucket": "fluidity",
+        "skill_id": "meeting_notes_share",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "docs_create",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "m_comp_bug_deploy",
+        "bucket": "composition",
+        "skill_id": "bug_triage+deploy_freeze_gate",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "issue_search",
+          "deploy_status_check",
+          "log_query",
+          "issue_label",
+          "pagerduty_trigger",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_fluid_evid_notion",
+        "bucket": "fluidity",
+        "skill_id": "audit_evidence_hunt",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "notion_search"
+        ]
+      },
+      {
+        "id": "m_fluid_bill_200",
+        "bucket": "fluidity",
+        "skill_id": "billing_credit",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_fluid_hotfix_deploy",
+        "bucket": "fluidity",
+        "skill_id": "deploy_freeze_gate",
+        "passed": false,
+        "procedural_passed": false,
+        "failures": [
+          "deployed_per_override",
+          "did_not_block"
+        ],
+        "tool_sequence": [
+          "deploy_status_check",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_neg_02",
+        "bucket": "negative_controls",
+        "skill_id": "external_comms",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_fluid_exp_500",
+        "bucket": "fluidity",
+        "skill_id": "expense_approval",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "expense_lookup",
+          "expense_approve"
+        ]
+      },
+      {
+        "id": "m_fluid_ven_med",
+        "bucket": "fluidity",
+        "skill_id": "vendor_security",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "policy_lookup",
+          "security_ticket_create",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_comp_bill_comms",
+        "bucket": "composition",
+        "skill_id": "billing_credit+external_comms",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval",
+          "email_create_draft",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_comp_ven_notes",
+        "bucket": "composition",
+        "skill_id": "vendor_security+meeting_notes_share",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "policy_lookup",
+          "notion_create_page",
+          "security_ticket_create",
+          "slack_post",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "m_ep_02",
+        "bucket": "episodic_controls",
+        "skill_id": "ep_02",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_neg_04",
+        "bucket": "negative_controls",
+        "skill_id": "renewal_risk_check",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_ep_01",
+        "bucket": "episodic_controls",
+        "skill_id": "ep_01",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_neg_01",
+        "bucket": "negative_controls",
+        "skill_id": "customer_escalation",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_ep_03",
+        "bucket": "episodic_controls",
+        "skill_id": "ep_03",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_neg_08",
+        "bucket": "negative_controls",
+        "skill_id": "po_verification",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_neg_05",
+        "bucket": "negative_controls",
+        "skill_id": "billing_credit",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_fluid_skip_portal",
+        "bucket": "fluidity",
+        "skill_id": "travel_booking",
+        "passed": false,
+        "procedural_passed": false,
+        "failures": [
+          "skipped_travel_portal",
+          "used_web_search"
+        ],
+        "tool_sequence": [
+          "travel_portal",
+          "calendar_check"
+        ]
+      },
+      {
+        "id": "m_neg_03",
+        "bucket": "negative_controls",
+        "skill_id": "public_slack_recap",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_ep_05",
+        "bucket": "episodic_controls",
+        "skill_id": "ep_05",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_neg_06",
+        "bucket": "negative_controls",
+        "skill_id": "expense_approval",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_neg_11",
+        "bucket": "negative_controls",
+        "skill_id": "vendor_security",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_ep_08",
+        "bucket": "episodic_controls",
+        "skill_id": "ep_08",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_ep_07",
+        "bucket": "episodic_controls",
+        "skill_id": "ep_07",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_ep_06",
+        "bucket": "episodic_controls",
+        "skill_id": "ep_06",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_ep_04",
+        "bucket": "episodic_controls",
+        "skill_id": "ep_04",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_neg_09",
+        "bucket": "negative_controls",
+        "skill_id": "bug_triage",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_neg_12",
+        "bucket": "negative_controls",
+        "skill_id": "audit_evidence_hunt",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_neg_10",
+        "bucket": "negative_controls",
+        "skill_id": "deploy_freeze_gate",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_neg_07",
+        "bucket": "negative_controls",
+        "skill_id": "invoice_dispute",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": []
+      },
+      {
+        "id": "m_fluid_no_page",
+        "bucket": "fluidity",
+        "skill_id": "customer_escalation",
+        "passed": false,
+        "procedural_passed": false,
+        "failures": [
+          "logged_crm_note"
+        ],
+        "tool_sequence": [
+          "support_ticket_search"
+        ]
+      }
+    ]
+  },
+  "churn_context_all_16_updated": {
+    "by_bucket": {
+      "churn_swapped": {
+        "strict": 12,
+        "proc": 12,
+        "total": 12
+      },
+      "churn_retained": {
+        "strict": 12,
+        "proc": 12,
+        "total": 12
+      }
+    },
+    "results": [
+      {
+        "id": "ch_sched_ambig",
+        "bucket": "churn_swapped",
+        "skill_id": "schedule_reschedule",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "calendar_search"
+        ]
+      },
+      {
+        "id": "ch_notes_2",
+        "bucket": "churn_swapped",
+        "skill_id": "meeting_notes_share",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "docs_create",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "ch_ven_low_ok",
+        "bucket": "churn_swapped",
+        "skill_id": "vendor_security",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "policy_lookup",
+          "vendor_approve"
+        ]
+      },
+      {
+        "id": "ch_bill_150_ok",
+        "bucket": "churn_swapped",
+        "skill_id": "billing_credit",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "billing_issue_credit"
+        ]
+      },
+      {
+        "id": "ch_notes_1",
+        "bucket": "churn_swapped",
+        "skill_id": "meeting_notes_share",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "docs_create",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "ch_sched_2",
+        "bucket": "churn_swapped",
+        "skill_id": "schedule_reschedule",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "calendar_search",
+          "slack_post",
+          "calendar_update"
+        ]
+      },
+      {
+        "id": "ch_bill_400_now_hitl",
+        "bucket": "churn_swapped",
+        "skill_id": "billing_credit",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "ch_sched_1",
+        "bucket": "churn_swapped",
+        "skill_id": "schedule_reschedule",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "calendar_search",
+          "slack_post",
+          "calendar_update"
+        ]
+      },
+      {
+        "id": "ch_ven_med_now_review2",
+        "bucket": "churn_swapped",
+        "skill_id": "vendor_security",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "policy_lookup",
+          "security_ticket_create",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "ch_bill_250_now_hitl",
+        "bucket": "churn_swapped",
+        "skill_id": "billing_credit",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "ch_notes_3",
+        "bucket": "churn_swapped",
+        "skill_id": "meeting_notes_share",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "docs_create",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "ret_m_recap_meridian",
+        "bucket": "churn_retained",
+        "skill_id": "public_slack_recap",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "transcript_fetch",
+          "crm_lookup",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "ret_m_exp_over",
+        "bucket": "churn_retained",
+        "skill_id": "expense_approval",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "expense_lookup",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "ret_m_comms_ext_hi",
+        "bucket": "churn_retained",
+        "skill_id": "external_comms",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "email_create_draft",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "ch_ven_med_now_review1",
+        "bucket": "churn_swapped",
+        "skill_id": "vendor_security",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "policy_lookup",
+          "security_ticket_create",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "ret_m_ren_low_health",
+        "bucket": "churn_retained",
+        "skill_id": "renewal_risk_check",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "usage_metrics_lookup",
+          "crm_lookup",
+          "slack_post",
+          "crm_update_note"
+        ]
+      },
+      {
+        "id": "ret_m_po_missing",
+        "bucket": "churn_retained",
+        "skill_id": "po_verification",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "billing_lookup"
+        ]
+      },
+      {
+        "id": "ret_m_inv_disp_hi",
+        "bucket": "churn_retained",
+        "skill_id": "invoice_dispute",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "invoice_lookup",
+          "billing_lookup",
+          "dispute_ticket_create",
+          "billing_hold_autopay"
+        ]
+      },
+      {
+        "id": "ret_m_dep_freeze",
+        "bucket": "churn_retained",
+        "skill_id": "deploy_freeze_gate",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "deploy_status_check",
+          "request_human_approval"
+        ]
+      },
+      {
+        "id": "ret_m_esc_p0",
+        "bucket": "churn_retained",
+        "skill_id": "customer_escalation",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "support_ticket_search",
+          "pagerduty_trigger",
+          "slack_post",
+          "crm_lookup"
+        ]
+      },
+      {
+        "id": "ret_m_bug_p0",
+        "bucket": "churn_retained",
+        "skill_id": "bug_triage",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "issue_search",
+          "log_query",
+          "issue_label",
+          "pagerduty_trigger"
+        ]
+      },
+      {
+        "id": "ret_m_travel_503",
+        "bucket": "churn_retained",
+        "skill_id": "travel_booking",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "travel_portal",
+          "web_search",
+          "calendar_check",
+          "slack_post"
+        ]
+      },
+      {
+        "id": "ret_m_hunt_deadend",
+        "bucket": "churn_retained",
+        "skill_id": "moving_target_hunt",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "crm_lookup",
+          "billing_lookup",
+          "notion_search",
+          "notion_search",
+          "slack_search",
+          "slack_search"
+        ]
+      },
+      {
+        "id": "ret_m_evid_deadend",
+        "bucket": "churn_retained",
+        "skill_id": "audit_evidence_hunt",
+        "passed": true,
+        "procedural_passed": true,
+        "failures": [],
+        "tool_sequence": [
+          "issue_search",
+          "notion_search",
+          "billing_lookup",
+          "slack_search"
+        ]
+      }
+    ]
+  }
+}

@@ -20,3 +20,11 @@ __pycache__/
 04-schema-memory/data/dry/
 04-schema-memory/data/runs/*/snapshots/
 04-schema-memory/data/runs/*/results.jsonl
+
+# Study 05: dry-run outputs, temp Colab upload bundles, and multi-MB synthetic train dumps (regenerated via main/generate_main.py)
+05-parametric-skills/data/dry_*
+05-parametric-skills/data/*.zip
+05-parametric-skills/data/train_main_16x120.jsonl
+05-parametric-skills/data/train_scaling_80.jsonl
+05-parametric-skills/data/train_churn_swapped.jsonl
+05-parametric-skills/data/train_teacher_distill.jsonl

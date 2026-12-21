@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How I built and tested the 7 setups</title>
+<style>
+:root {
+  --panel: #efeee8;
+  --card: #fbfaf7;
+  --line: #d6d4cc;
+  --text: #1f1e1c;
+  --muted: #6b6a65;
+  --blue-fill: #dceaf8;
+  --blue-line: #4b7fbf;
+  --blue-ink: #254e7d;
+  --coral-fill: #f7e3da;
+  --coral-line: #c96442;
+  --coral-ink: #8f3d21;
+  --green-fill: #dff2e6;
+  --green-line: #2d8052;
+  --green-ink: #1e5c3a;
+  --slate-bg: #262522;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #ffffff; }
+.viz-root {
+  width: 1120px;
+  padding: 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--text);
+}
+.panel {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 32px 34px 28px;
+}
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 6px;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.sub {
+  text-align: center;
+  color: var(--muted);
+  font-size: 15.5px;
+  margin: 0 0 24px;
+  line-height: 1.4;
+}
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.sec-label {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 10px 4px;
+}
+.footer-bar {
+  margin-top: 20px;
+  background: var(--slate-bg);
+  color: #f5f4ef;
+  border-radius: 10px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.footer-badge {
+  background: var(--green-line);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr;
+  align-items: stretch;
+  gap: 0;
+  margin-bottom: 24px;
+}
+.step {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.step.coral { background: var(--coral-fill); border-color: var(--coral-line); }
+.step.blue  { background: var(--blue-fill);  border-color: var(--blue-line); }
+.step-num {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.step.coral .step-num { color: var(--coral-ink); }
+.step.blue  .step-num { color: var(--blue-ink); }
+.step-title { font-size: 15.5px; font-weight: 700; line-height: 1.25; }
+.step-body  { font-size: 13px; color: #3f3e3a; line-height: 1.4; }
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8c8a82;
+  font-size: 20px;
+  font-weight: 700;
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--line);
+}
+.col-title { font-size: 17px; font-weight: 700; }
+.pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+}
+.pill.blue { background: var(--blue-fill); border-color: var(--blue-line); color: var(--blue-ink); }
+.setup-list { display: flex; flex-direction: column; gap: 10px; }
+.setup {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.setup.hero {
+  background: var(--blue-fill);
+  border: 2px solid var(--blue-line);
+}
+.setup.ablation {
+  background: #faf6f4;
+  border: 1.5px dashed var(--coral-line);
+}
+.setup-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.setup-name { font-size: 14.5px; font-weight: 700; }
+.setup-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #efeee8;
+  color: #4f4e49;
+}
+.setup.hero .setup-tag { background: #254e7d; color: #fff; }
+.setup.ablation .setup-tag { background: var(--coral-fill); color: var(--coral-ink); }
+.setup-desc { font-size: 13px; color: var(--muted); line-height: 1.38; }
+.eval-strip {
+  margin-top: 18px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+}
+.eval-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.echip {
+  background: #fff;
+  border: 1.5px solid #9b9990;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+</style></head>
+<body><div class="viz-root"><div class="panel">
+  <h1>How I built the LoRA and tested all 7 setups</h1>
+  <p class="sub">Every setup ran on the exact same Qwen3-8B model, the exact same 35 stateful mock tools, and 84 brand-new tests.</p>
+
+  <p class="sec-label">Step 1: Compiling verified trajectories into a LoRA ($1.64 data cost, ~4 hrs on Colab L4)</p>
+  <div class="flow">
+    <div class="step">
+      <div class="step-num">1. Generate runs</div>
+      <div class="step-title">16 SKILL.md files</div>
+      <div class="step-body">Open-weight DeepSeek runs 120 synthetic scenarios per skill (1,920 multi-turn traces).</div>
+    </div>
+    <div class="arrow">&#8594;</div>
+    <div class="step coral">
+      <div class="step-num">2. Verify upfront</div>
+      <div class="step-title">Python test suite</div>
+      <div class="step-body">Every trace must pass exact tool order, safety gate, and payload checks before training.</div>
+    </div>
+    <div class="arrow">&#8594;</div>
+    <div class="step blue">
+      <div class="step-num">3. Strip &amp; mix</div>
+      <div class="step-title">Remove SKILL.md</div>
+      <div class="step-body">Delete all skill text from prompts; mix in 540 normal chats + 24 episodic (2,484 total).</div>
+    </div>
+    <div class="arrow">&#8594;</div>
+    <div class="step">
+      <div class="step-num">4. Fine-tune</div>
+      <div class="step-title">Qwen3-8B LoRA</div>
+      <div class="step-body">Train ~1% of weights strictly on the assistant's tool calls and replies.</div>
+    </div>
+  </div>
+
+  <p class="sec-label">Step 2: Seven setups competing head-to-head on the same 84 unseen scenarios</p>
+  <div class="cols">
+    <div class="card">
+      <div class="col-head">
+        <span class="col-title">Stock Qwen3-8B</span>
+        <span class="pill">No LoRA (prompt only)</span>
+      </div>
+      <div class="setup-list">
+        <div class="setup">
+          <div class="setup-top"><span class="setup-name">1. No skills</span><span class="setup-tag">Floor</span></div>
+          <div class="setup-desc">35 tool schemas only. Zero workflow instructions anywhere.</div>
+        </div>
+        <div class="setup">
+          <div class="setup-top"><span class="setup-name">2. On-demand skill loading</span><span class="setup-tag">Standard agent</span></div>
+          <div class="setup-desc">Menu of 16 skill names + a tool to look up and load SKILL.md mid-chat.</div>
+        </div>
+        <div class="setup">
+          <div class="setup-top"><span class="setup-name">3. All 16 SKILL.md in context</span><span class="setup-tag">Prompt stuffing</span></div>
+          <div class="setup-desc">Every skill manual pasted straight into the system prompt on every turn.</div>
+        </div>
+        <div class="setup">
+          <div class="setup-top"><span class="setup-name">4. 1-skill oracle</span><span class="setup-tag">Best-case prompt</span></div>
+          <div class="setup-desc">Cheating baseline: handed only the single exact SKILL.md needed for that test.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="col-head">
+        <span class="col-title">Fine-tuned Qwen3-8B</span>
+        <span class="pill blue">LoRA (zero SKILL.md in prompt)</span>
+      </div>
+      <div class="setup-list">
+        <div class="setup ablation">
+          <div class="setup-top"><span class="setup-name">5. LoRA on written SKILL.md text</span><span class="setup-tag">Markdown ablation</span></div>
+          <div class="setup-desc">LoRA trained directly on written SKILL.md docs, with no multi-turn traces.</div>
+        </div>
+        <div class="setup hero">
+          <div class="setup-top"><span class="setup-name">6. Trajectory LoRA</span><span class="setup-tag">Main test</span></div>
+          <div class="setup-desc">LoRA trained on the 2,484 verified multi-turn traces. Zero SKILL.md in prompt.</div>
+        </div>
+        <div class="setup">
+          <div class="setup-top"><span class="setup-name">7. Hybrid (LoRA + episodic context)</span><span class="setup-tag">Split memory</span></div>
+          <div class="setup-desc">Same Trajectory LoRA for workflows, while keeping one-off past facts in context.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="eval-strip">
+    <strong>84 brand-new test scenarios (0 overlap with training):</strong>
+    <div class="eval-chips">
+      <span class="echip">48 core skills (3 each)</span>
+      <span class="echip">12 look-alike negatives</span>
+      <span class="echip">10 one-off overrides</span>
+      <span class="echip">8 episodic facts</span>
+      <span class="echip">6 two-skill combos</span>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <span class="footer-badge">GRADED BY CODE</span>
+    <span>Every run was checked deterministically in Python against the actual tool sequence, workspace state mutations, and safety rules (no LLM judge). A separate 24-case test swapped 4 of the 16 skills to measure policy changes.</span>
+  </div>
+</div></div></body></html>

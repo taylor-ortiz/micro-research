@@ -1,0 +1,68 @@
+{
+  "study": "05-parametric-skills-pilot",
+  "date": "2026-12-19",
+  "student_model": "unsloth/Qwen3-8B-unsloth-bnb-4bit",
+  "teacher_model": "deepseek/deepseek-v4.1-flash",
+  "gpu": "Tesla T4 (15.6 GB)",
+  "train_traces": 168,
+  "eval_cases": 46,
+  "arms": {
+    "no_skills": {
+      "core_pct": 8.0, "comp_pct": 0.0, "fluid_pct": 66.7, "neg_pct": 87.5, "epis_pct": 0.0,
+      "avg_prompt_tokens": 4207, "avg_turns": 2.09,
+      "by_skill": {
+        "customer_escalation": [0, 3], "billing_credit": [0, 4], "external_comms": [1, 4],
+        "public_slack_recap": [0, 2], "travel_booking": [1, 3], "schedule_reschedule": [0, 3],
+        "meeting_notes_share": [0, 2], "moving_target_hunt": [0, 4]
+      }
+    },
+    "parametric_raw_sft": {
+      "core_pct": 8.0, "comp_pct": 0.0, "fluid_pct": 50.0, "neg_pct": 100.0, "epis_pct": 0.0,
+      "avg_prompt_tokens": 4918, "avg_turns": 2.46,
+      "by_skill": {
+        "customer_escalation": [0, 3], "billing_credit": [0, 4], "external_comms": [1, 4],
+        "public_slack_recap": [0, 2], "travel_booking": [1, 3], "schedule_reschedule": [0, 3],
+        "meeting_notes_share": [0, 2], "moving_target_hunt": [0, 4]
+      }
+    },
+    "context_skill_harness": {
+      "core_pct": 12.0, "comp_pct": 0.0, "fluid_pct": 66.7, "neg_pct": 100.0, "epis_pct": 100.0,
+      "avg_prompt_tokens": 7117, "avg_turns": 2.63,
+      "by_skill": {
+        "customer_escalation": [0, 3], "billing_credit": [1, 4], "external_comms": [0, 4],
+        "public_slack_recap": [0, 2], "travel_booking": [1, 3], "schedule_reschedule": [0, 3],
+        "meeting_notes_share": [0, 2], "moving_target_hunt": [1, 4]
+      }
+    },
+    "context_all_skills": {
+      "core_pct": 48.0, "comp_pct": 0.0, "fluid_pct": 66.7, "neg_pct": 100.0, "epis_pct": 75.0,
+      "avg_prompt_tokens": 13156, "avg_turns": 3.00,
+      "by_skill": {
+        "customer_escalation": [1, 3], "billing_credit": [3, 4], "external_comms": [1, 4],
+        "public_slack_recap": [0, 2], "travel_booking": [3, 3], "schedule_reschedule": [2, 3],
+        "meeting_notes_share": [1, 2], "moving_target_hunt": [1, 4]
+      }
+    },
+    "parametric_teacher_distill": {
+      "core_pct": 36.0, "comp_pct": 0.0, "fluid_pct": 83.3, "neg_pct": 75.0, "epis_pct": 0.0,
+      "avg_prompt_tokens": 6957, "avg_turns": 3.67,
+      "by_skill": {
+        "customer_escalation": [0, 3], "billing_credit": [2, 4], "external_comms": [1, 4],
+        "public_slack_recap": [0, 2], "travel_booking": [1, 3], "schedule_reschedule": [2, 3],
+        "meeting_notes_share": [0, 2], "moving_target_hunt": [3, 4]
+      }
+    },
+    "hybrid": {
+      "core_pct": 44.0, "comp_pct": 0.0, "fluid_pct": 83.3, "neg_pct": 87.5, "epis_pct": 75.0,
+      "avg_prompt_tokens": 7077, "avg_turns": 3.15,
+      "by_skill": {
+        "customer_escalation": [0, 3], "billing_credit": [3, 4], "external_comms": [1, 4],
+        "public_slack_recap": [0, 2], "travel_booking": [1, 3], "schedule_reschedule": [2, 3],
+        "meeting_notes_share": [0, 2], "moving_target_hunt": [4, 4]
+      }
+    },
+    "teacher_deepseek_context_all": {
+      "core_pct": 100.0, "comp_pct": 100.0, "fluid_pct": 66.7, "neg_pct": 100.0, "epis_pct": 100.0
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "teacher_model": "deepseek/deepseek-v4.1-flash",
+  "enforce_distillable_text": true,
+  "total_tasks": 168,
+  "total_verified": 168,
+  "spent_usd": 0.15076,
+  "train_jsonl_sha256_prefix": "913f9061a2e99688",
+  "by_skill": {
+    "billing_credit": {
+      "total": 18,
+      "first_pass": 18,
+      "verified": 18,
+      "failed": 0
+    },
+    "meeting_notes_share": {
+      "total": 18,
+      "first_pass": 18,
+      "verified": 18,
+      "failed": 0
+    },
+    "travel_booking": {
+      "total": 18,
+      "first_pass": 18,
+      "verified": 18,
+      "failed": 0
+    },
+    "external_comms": {
+      "total": 18,
+      "first_pass": 18,
+      "verified": 18,
+      "failed": 0
+    },
+    "negative_control": {
+      "total": 12,
+      "first_pass": 12,
+      "verified": 12,
+      "failed": 0
+    },
+    "moving_target_hunt": {
+      "total": 18,
+      "first_pass": 18,
+      "verified": 18,
+      "failed": 0
+    },
+    "customer_escalation": {
+      "total": 18,
+      "first_pass": 18,
+      "verified": 18,
+      "failed": 0
+    },
+    "ep_01": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    },
+    "public_slack_recap": {
+      "total": 18,
+      "first_pass": 18,
+      "verified": 18,
+      "failed": 0
+    },
+    "schedule_reschedule": {
+      "total": 18,
+      "first_pass": 18,
+      "verified": 18,
+      "failed": 0
+    },
+    "ep_03": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    },
+    "ep_04": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    },
+    "ep_02": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    }
+  },
+  "eval_path": "/Users/taylorortiz/.gemini/antigravity/scratch/micro-research/05-parametric-skills/data/eval_pilot.jsonl"
+}

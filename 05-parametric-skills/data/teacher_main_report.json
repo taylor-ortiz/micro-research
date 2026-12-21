@@ -1,0 +1,197 @@
+{
+  "teacher_model": "deepseek/deepseek-v4.1-flash",
+  "enforce_distillable_text": true,
+  "leak_main": {
+    "entity_leaks": 0,
+    "checked_train": 2484,
+    "checked_eval": 108
+  },
+  "leak_churn": {
+    "entity_leaks": 0,
+    "checked_train": 320,
+    "checked_eval": 108
+  },
+  "spent_usd": 1.63861,
+  "main_sha256": "127fbda8931ffb1d",
+  "churn_sha256": "90bf88131153a45c",
+  "main_stats": {
+    "negative_control": {
+      "total": 540,
+      "first_pass": 540,
+      "verified": 540,
+      "failed": 0
+    },
+    "external_comms": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "deploy_freeze_gate": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "bug_triage": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "billing_credit": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "moving_target_hunt": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "schedule_reschedule": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "travel_booking": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "expense_approval": {
+      "total": 120,
+      "first_pass": 119,
+      "verified": 120,
+      "failed": 0
+    },
+    "vendor_security": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "renewal_risk_check": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "meeting_notes_share": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "customer_escalation": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "po_verification": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "public_slack_recap": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "audit_evidence_hunt": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "invoice_dispute": {
+      "total": 120,
+      "first_pass": 120,
+      "verified": 120,
+      "failed": 0
+    },
+    "ep_02": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    },
+    "ep_08": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    },
+    "ep_05": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    },
+    "ep_07": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    },
+    "ep_06": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    },
+    "ep_04": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    },
+    "ep_01": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    },
+    "ep_03": {
+      "total": 3,
+      "first_pass": 3,
+      "verified": 3,
+      "failed": 0
+    }
+  },
+  "churn_stats": {
+    "meeting_notes_share": {
+      "total": 80,
+      "first_pass": 80,
+      "verified": 80,
+      "failed": 0
+    },
+    "schedule_reschedule": {
+      "total": 80,
+      "first_pass": 78,
+      "verified": 80,
+      "failed": 0
+    },
+    "vendor_security": {
+      "total": 80,
+      "first_pass": 80,
+      "verified": 80,
+      "failed": 0
+    },
+    "billing_credit": {
+      "total": 80,
+      "first_pass": 80,
+      "verified": 80,
+      "failed": 0
+    }
+  },
+  "eval_main_path": "/Users/taylorortiz/.gemini/antigravity/scratch/micro-research/05-parametric-skills/data/eval_main.jsonl",
+  "eval_churn_path": "/Users/taylorortiz/.gemini/antigravity/scratch/micro-research/05-parametric-skills/data/eval_churn.jsonl"
+}
